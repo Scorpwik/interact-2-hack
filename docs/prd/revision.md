@@ -1,9 +1,9 @@
 # Revisión del PRD
 
-**Equipo:** Joshua Lozada y Raymond Portilla · **Fecha:** 23 de noviembre de 2026 · **Corrección de referencias y de MoSCoW:** 25 de noviembre de 2026
+**Equipo:** Joshua Lozada y Raymond Portilla · **Fecha:** 23 de noviembre de 2026 · **Correcciones del 25 de noviembre (filas 34–42)**
 **Fuentes:** docs/fuentes/descripcion-proyecto.md y docs/cliente/preguntas.md
 
-> Las filas 1–24 son del revisor con IA (Paso 3a). Las filas 25–33 son una segunda revisión con IA, hecha después de que el equipo resolviera los supuestos (23-nov, D-S-xx) y aplicada en el commit «docs(prd): supuestos resueltos por el equipo». Las filas 34–36 son la corrección del 25 de noviembre de 2026: referencias cruzadas que apuntaban a otra regla. La fila 37 es la priorización MoSCoW del mismo día. Cada cita de las filas 1–33 se comprobó contra `docs/cliente/preguntas.md`. La columna «Frase exacta del PRD» en esas filas cita el borrador (commit «docs(prd): borrador generado con IA»), así que los números de regla de la columna «Corrección» son los de esa pasada, no un índice del PRD actual.
+> Las filas 1–24 son del revisor con IA (Paso 3a). Las filas 25–33 son una segunda revisión con IA, hecha después de que el equipo resolviera los supuestos (23-nov, D-S-xx) y aplicada en el commit «docs(prd): supuestos resueltos por el equipo». Las filas 34–36 son la corrección del 25 de noviembre de 2026: referencias cruzadas que apuntaban a otra regla. La fila 37 es la priorización MoSCoW del mismo día. Las filas 38–42 son correcciones del 25 de noviembre (origen «Corrección 25-nov»): objetivos comprobables para el cliente, aclaración de R13 y R17, lectura provisional de las decisiones del equipo y orden de recorte. Cada cita de las filas 1–33 se comprobó contra `docs/cliente/preguntas.md`. La columna «Frase exacta del PRD» en esas filas cita el borrador (commit «docs(prd): borrador generado con IA»), así que los números de regla de la columna «Corrección» son los de esa pasada, no un índice del PRD actual.
 >
 > No quedaron filas vacías de «revisión del equipo». Lo que el equipo decidió está en la sección 6 de `docs/cliente/preguntas.md` (D-S-xx) y en la sección 8.1 del PRD.
 >
@@ -32,9 +32,9 @@
 | 17 | 6. R4 | «cada usuario puede cambiar la suya dentro de la herramienta (N-12, P-04).» | 5 | media | IA | P-04 no cubre el caso de olvidarla sin poder entrar | Aceptado | R4 + [SUPUESTO S-16]: la cambia un administrador. |
 | 18 | 2. Perfiles | «Es un administrador que no se puede eliminar (N-13).» | 6 | media | IA | N-12 «Puedo cambiar las contraseñas de todos» choca con proteger al super admin | Aceptado | R3 + [SUPUESTO S-03, S-04]. |
 | 19 | 6. R17 | «Una tarea urgente se asigna a todos los estudiantes (N-16).» | 6 | media | IA | En las notas, «Marcar como urgente» está bajo «Panel de estudiantes»; no dice quién marca ni si son todos o solo los disponibles | Aceptado | R27 + [SUPUESTO S-05], con pregunta. |
-| 20 | 6. Reglas | (falta P-01 «Saber mientras quien la tiene abierta») | 5 | media | IA | P-01 | Aceptado | R23 + [SUPUESTO S-29]; Should S5. |
+| 20 | 6. Reglas | (falta P-01 «Saber mientras quien la tiene abierta») | 5 | media | IA | P-01 | Aceptado | R23 + [SUPUESTO S-29]; Should SH5. |
 | 21 | 8. Supuestos | Tabla con solo 6 supuestos y trazabilidad sin columna de supuestos | 8 | alta | IA | La guía pide que cada regla apunte a P-xx o a un supuesto | Aceptado | 36 supuestos con pregunta; la trazabilidad tiene columna de supuesto. |
-| 22 | 4. Alcance | «S1. Marcar una tarea como urgente…» … «S3. Disponibilidad…» como Should | 3 | baja | IA | N-15 a N-20 piden urgencias, panel, disponibilidad e historial | Rechazado | Ya están en Should, no en Must: el 2 de diciembre no depende de ellos. Se aclaró qué significa cada prioridad para el 2 de diciembre. |
+| 22 | 4. Alcance | «SH1. Marcar una tarea como urgente…» … «SH3. Disponibilidad…» como Should | 3 | baja | IA | N-15 a N-20 piden urgencias, panel, disponibilidad e historial | Rechazado | Ya están en Should, no en Must: el 2 de diciembre no depende de ellos. Se aclaró qué significa cada prioridad para el 2 de diciembre. |
 | 23 | 4. Alcance | «completar la tarea con un gesto deliberado (N-22)» | 7 | baja | IA | N-22: «slider deslizable de izquierda a derecha» | Rechazado | Es un comportamiento que pidió el cliente, no una tecnología. Su forma visual se define en el DESIGN.md. |
 | 24 | 3. Objetivos | «En el tablero ve primero lo vencido» | 1 | baja | IA | N-21 pone «vencidas» primero | Rechazado | Sí tiene fuente (N-21); la señal de éxito sigue como [SUPUESTO S-11]. |
 | 25 | 4. Alcance | «Todo es Must» (D-S-12) | 3 | alta | IA | La guía pide que el alcance quepa en el avance funcional del 2 de diciembre | Aceptado (riesgo anotado) | Se respeta la decisión del equipo, con un aviso de riesgo en la sección 4 y en 8.3 (punto 1). |
@@ -50,6 +50,11 @@
 | 35 | 2. Administrador no puede | «asignar a quien no está disponible (D-S-35, R31)» | 8 | media | Corrección 25-nov | R31 es el orden del tablero. La disponibilidad está en R28. | Aceptado | La frase cita D-S-35 y R28. |
 | 36 | 6. R11 Completada | «la reabre (R25)» | 8 | media | Corrección 25-nov | R25 es reasignar una vencida. Reabrir una completada es R26. | Aceptado | La frase cita R26. |
 | 37 | 4. Alcance | «Todo es Must» y Should y Could vacíos (fila 25) | 3 | alta | Corrección 25-nov | D-S-12 dice «todo». La guía pide que el alcance quepa el 2 de diciembre, con una división real. | Aceptado | 15 Must, 6 Should y 2 Could. La respuesta literal «todo» se conserva en preguntas.md. Should: correo de credenciales, recuperación por correo, aviso con la herramienta cerrada, reabrir, horas que le quedan e historial. Could: el porcentaje además de «3 de 5», y ordenar por lugar. |
+| 38 | 3. Objetivos | «El equipo sabrá que la herramienta funcionó si se cumple lo siguiente:» | 2 | alta | Corrección 25-nov | El deber pide cómo lo sabrá el cliente, con criterios comprobables. | Aceptado | Intro: «El cliente (organizadores del Interact2Hack) sabrá…». Cada objetivo tiene una señal que el cliente puede ver; la cifra de 1 hora es P-12. |
+| 39 | 6. R13 | «nadie más puede entrar a ella hasta que termine (P-09: «que no puedan editar 2 personas»; D-S-23).» | 2 | media | Corrección 25-nov | No decía cuándo se libera el bloqueo. | Aceptado | El bloqueo se libera al guardar, cancelar o cerrar sesión, o tras 15 minutos sin actividad. [SUPUESTO S-48] |
+| 40 | 6. R17 | «La restricción termina cuando la tarea se completa, se reasigna, se elimina o esa persona deja de ser responsable.» | 2 | media | Corrección 25-nov | No decía qué pasa si la tarea deja de estar En ejecución. | Aceptado | La restricción también termina cuando la tarea pasa a Vencida; desde entonces el estudiante puede empezar otra. S-41 se mantiene. |
+| 41 | Encabezado | «la regla sigue la decisión del equipo» | 5 | media | Corrección 25-nov | Una decisión del equipo que choca con el cliente se leía como ya cerrada. | Aceptado | «la regla sigue provisionalmente la decisión del equipo, la diferencia queda anotada (⚠) y se confirma con el cliente (sección 8.3) antes del Avance 3». No se cambió ninguna regla. |
+| 42 | 4. Alcance | (no había orden de recorte si el 2 de diciembre no alcanza) | 8 | media | Corrección 25-nov | La priorización MoSCoW no decía qué se recorta primero. | Aceptado | Orden de recorte (decisión del equipo, no del cliente): primero CO1, CO2; luego SH3, SH1, SH2, SH4, SH5, SH6. Los Must no se recortan. |
 
 ## Para presentar
 
@@ -64,7 +69,7 @@ _(Propuesta; el equipo confirma o cambia la selección.)_
 Para el Avance 3 (2 de diciembre). Son las que siguen necesitando al cliente. Las demás las resolvió el equipo (D-S-xx, sección 8.1 del PRD).
 
 1. Si una tarea vence mientras el estudiante está dentro, ¿puede terminarla? Ustedes dijeron «Pasa a un estado de vencida y el admin puede reasignar» (P-14 frente a D-S-08).
-2. ¿Confirman el aviso de «por vencer» con la herramienta cerrada? El 25-nov el equipo lo dejó en Should (S3); el aviso dentro de la herramienta es Must (P-12 frente a D-S-15).
+2. ¿Confirman el aviso de «por vencer» con la herramienta cerrada? El 25-nov el equipo lo dejó en Should (SH3); el aviso dentro de la herramienta es Must (P-12 frente a D-S-15).
 3. En el tablero, ¿van primero las pendientes o las vencidas? (N-21 frente a D-S-32)
 4. Si alguien completa una tarea por error, ¿está bien que el administrador pueda reabrirla? (D-S-06)
 5. Una tarea urgente, ¿se asigna también a los estudiantes que no están disponibles ese día? ¿Quién la marca como urgente? ¿Alguien con una tarea abierta puede empezar una urgente? (N-15, N-16; D-S-05, D-S-26, D-S-35)
@@ -72,3 +77,4 @@ Para el Avance 3 (2 de diciembre). Son las que siguen necesitando al cliente. La
 7. ¿Está bien que se entre con cualquier correo, no solo el estudiantil, y que las credenciales lleguen solo por correo, no por WhatsApp? (P-02, P-03 frente a D-S-17, D-S-14)
 8. ¿Debemos seguir el brandboard «Señal Neón» de Interact2Hack? (P-16; el equipo decidió que sí, D-P16)
 9. ¿Cuántas tareas, estudiantes y días de evento esperan?
+10. Si un administrador deja una tarea «en edición», ¿está bien que el bloqueo se libere al guardar, cancelar o cerrar sesión, o a los 15 minutos sin actividad? (S-48; D-S-23)

@@ -122,7 +122,6 @@ export function avisar({
     ),
     {
       duration: persistente ? Infinity : 4000,
-      important: variante === "error",
     },
   );
 }

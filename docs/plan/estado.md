@@ -38,7 +38,7 @@ Cada paso tiene un responsable fijo y una ronda (PLAN.md, sección 4), así que 
 
 - Ronda 5 · **P9** · Ejecución: lista del estudiante, marcar pasos y completar · Joshua · `feat/ejecucion` — pendiente
 
-- Ronda 5 · **P10** · Componentes del tablero de cumplimiento · Raymond · `feat/ui-tablero` — pendiente
+- Ronda 5 · **P10** · Componentes del tablero de cumplimiento · Raymond · `feat/ui-tablero` — hecho
 
 - Ronda 6 · **P11** · Tablero con datos reales · Joshua · `feat/tablero` — pendiente
 

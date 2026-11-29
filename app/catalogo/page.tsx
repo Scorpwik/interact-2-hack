@@ -11,6 +11,34 @@ import {
   Insignia,
   avisar,
 } from "@/components/ui-i2h";
+import { FormularioTareaVista } from "@/components/pantallas/FormularioTareaVista";
+import type { AccionFormulario, OpcionResponsable } from "@/lib/tipos";
+
+const ACCION_CATALOGO: AccionFormulario = async () => ({ ok: true, datos: undefined });
+
+const OPCIONES_CATALOGO: OpcionResponsable[] = [
+  {
+    id: "ana",
+    nombre: "Ana Torres",
+    disponibilidadTexto: "Disponible hoy 08:00–18:00",
+    disponible: true,
+    seleccionado: true,
+  },
+  {
+    id: "luis",
+    nombre: "Luis Mena",
+    disponibilidadTexto: "No disponible sáb 20",
+    disponible: false,
+    seleccionado: false,
+  },
+  {
+    id: "sofia",
+    nombre: "Sofía Paredes",
+    disponibilidadTexto: "Disponible hoy 08:00–14:00",
+    disponible: true,
+    seleccionado: false,
+  },
+];
 
 function Seccion({
   titulo,
@@ -184,6 +212,82 @@ export default function PaginaCatalogo() {
             obligatorio
             error="Marca esta casilla para completar"
           />
+        </div>
+      </Seccion>
+
+      <Seccion titulo="Formulario de tarea">
+        <div className="flex flex-col gap-esp-8">
+          <div>
+            <h3 className="mb-esp-4 font-texto text-titulo-tarea font-semibold">
+              Vacío
+            </h3>
+            <FormularioTareaVista
+              modo="crear"
+              valores={{
+                nombre: "",
+                descripcion: "",
+                vence: "",
+                lugar: "",
+                pasos: [""],
+                urgente: false,
+              }}
+              opciones={OPCIONES_CATALOGO.map((opcion) => ({
+                ...opcion,
+                seleccionado: false,
+              }))}
+              errores={{}}
+              accion={ACCION_CATALOGO}
+            />
+          </div>
+          <div>
+            <h3 className="mb-esp-4 font-texto text-titulo-tarea font-semibold">
+              Con errores
+            </h3>
+            <FormularioTareaVista
+              modo="crear"
+              valores={{
+                nombre: "",
+                descripcion: "",
+                vence: "",
+                lugar: "",
+                pasos: [""],
+                urgente: false,
+              }}
+              opciones={OPCIONES_CATALOGO}
+              errores={{
+                nombre: "Pon el nombre de la tarea",
+                vence: "Pon la hora de vencimiento",
+                lugar: "Pon el lugar o aula",
+                pasos: "Escribe al menos un paso",
+              }}
+              accion={ACCION_CATALOGO}
+            />
+          </div>
+          <div>
+            <h3 className="mb-esp-4 font-texto text-titulo-tarea font-semibold">
+              Editar
+            </h3>
+            <FormularioTareaVista
+              modo="editar"
+              valores={{
+                nombre: "Preparar Sala 3 para mentorías",
+                descripcion: "Dejar mesas, sillas y señalética listas",
+                vence: "2026-12-02T10:00",
+                lugar: "Sala 3",
+                pasos: [
+                  "Revisar mesas",
+                  "Colocar sillas",
+                  "Pegar señalética",
+                  "Probar el proyector",
+                  "Avisar a mentores",
+                ],
+                urgente: false,
+              }}
+              opciones={OPCIONES_CATALOGO}
+              errores={{}}
+              accion={ACCION_CATALOGO}
+            />
+          </div>
         </div>
       </Seccion>
     </main>

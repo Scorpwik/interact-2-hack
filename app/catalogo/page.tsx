@@ -1,6 +1,8 @@
 "use client";
 
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
+import { MarcoApp } from "@/components/layout/MarcoApp";
+import { LoginVista } from "@/components/pantallas/LoginVista";
 
 import {
   AreaTexto,
@@ -290,6 +292,57 @@ export default function PaginaCatalogo() {
           </div>
         </div>
       </Seccion>
+
+      <Seccion titulo="Navegación y sin conexión">
+        <CatalogoMarco />
+      </Seccion>
+
+      <Seccion titulo="Inicio de sesión">
+        <div className="flex flex-col gap-esp-6">
+          <LoginVista accion={ACCION_CATALOGO} />
+          <LoginVista
+            accion={ACCION_CATALOGO}
+            error="El correo o la contraseña no coinciden."
+          />
+        </div>
+      </Seccion>
     </main>
+  );
+}
+
+function CatalogoMarco() {
+  const [sinConexion, setSinConexion] = useState(false);
+
+  return (
+    <div className="flex flex-col gap-esp-4">
+      <Casilla
+        etiqueta="Simular sin conexión"
+        name="simular-offline"
+        checked={sinConexion}
+        onChange={(evento) => setSinConexion(evento.target.checked)}
+      />
+      <div className="relative min-h-[28rem] overflow-hidden border border-borde">
+        <MarcoApp
+          rol="estudiante"
+          destinoActivo="mis-tareas"
+          nombreUsuario="Ana Torres"
+          accionCerrarSesion={async () => undefined}
+          forzarSinConexion={sinConexion}
+        >
+          <p className="font-texto text-cuerpo">Lista de tareas de ejemplo.</p>
+        </MarcoApp>
+      </div>
+      <div className="relative min-h-[12rem] overflow-hidden border border-borde">
+        <MarcoApp
+          rol="admin"
+          destinoActivo="tablero"
+          nombreUsuario="Mateo Cruz"
+          accionCerrarSesion={async () => undefined}
+          forzarSinConexion={sinConexion}
+        >
+          <p className="font-texto text-cuerpo">Tablero de ejemplo.</p>
+        </MarcoApp>
+      </div>
+    </div>
   );
 }

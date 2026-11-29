@@ -14,3 +14,7 @@ export { TarjetaTarea } from "./TarjetaTarea";
 export { TarjetaSenal } from "./TarjetaSenal";
 export { ItemChecklist } from "./ItemChecklist";
 export { DeslizarParaCompletar } from "./DeslizarParaCompletar";
+export { TotalesPorEstado } from "./TotalesPorEstado";
+export { IndicadorCumplimiento } from "./IndicadorCumplimiento";
+export { GrupoTareas } from "./GrupoTareas";
+export { PanelFiltros } from "./PanelFiltros";

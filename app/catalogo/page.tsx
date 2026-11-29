@@ -14,6 +14,7 @@ import {
   avisar,
 } from "@/components/ui-i2h";
 import { FormularioTareaVista } from "@/components/pantallas/FormularioTareaVista";
+import { TableroVista } from "@/components/pantallas/TableroVista";
 import { DetalleTareaVista } from "@/components/pantallas/DetalleTareaVista";
 import { MisTareasVista } from "@/components/pantallas/MisTareasVista";
 import { DeslizarParaCompletar } from "@/components/ui-i2h/DeslizarParaCompletar";
@@ -352,7 +353,44 @@ export default function PaginaCatalogo() {
       <Seccion titulo="Tarjetas, checklist y deslizar">
         <CatalogoTareas />
       </Seccion>
+
+      <Seccion titulo="Tablero">
+        <CatalogoTablero />
+      </Seccion>
     </main>
+  );
+}
+
+function CatalogoTablero() {
+  const [porVencer, setPorVencer] = useState(false);
+  const [orden, setOrden] = useState("vencimiento");
+
+  return (
+    <TableroVista
+      totales={{
+        sin_asignar: 4,
+        pendiente: 2,
+        en_ejecucion: 3,
+        vencida: 4,
+        completada: 18,
+        por_vencer: 1,
+        total: 29,
+      }}
+      grupos={[
+        { clave: "por_vencer", titulo: "Por vencer", tareas: [TAREA_SALA3] },
+        { clave: "en_ejecucion", titulo: "En ejecución", tareas: [TAREA_SALA3] },
+        { clave: "pendiente", titulo: "Pendiente", tareas: [] },
+        { clave: "vencida", titulo: "Vencida", tareas: [] },
+        { clave: "sin_asignar", titulo: "Sin asignar", tareas: [] },
+        { clave: "completada", titulo: "Completada", tareas: [] },
+      ]}
+      porVencer={porVencer}
+      orden={orden}
+      onCambiar={(cambio) => {
+        if (cambio.porVencer !== undefined) setPorVencer(cambio.porVencer);
+        if (cambio.orden) setOrden(cambio.orden);
+      }}
+    />
   );
 }
 

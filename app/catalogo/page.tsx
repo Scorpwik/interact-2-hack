@@ -1,0 +1,191 @@
+"use client";
+
+import type { ReactNode } from "react";
+
+import {
+  AreaTexto,
+  Boton,
+  CampoTexto,
+  Casilla,
+  ContenedorAvisos,
+  Insignia,
+  avisar,
+} from "@/components/ui-i2h";
+
+function Seccion({
+  titulo,
+  children,
+}: {
+  titulo: string;
+  children: ReactNode;
+}) {
+  return (
+    <section className="flex flex-col gap-esp-4 border-b border-borde py-esp-6">
+      <h2 className="font-display text-h2 font-black uppercase tracking-wide">
+        {titulo}
+      </h2>
+      {children}
+    </section>
+  );
+}
+
+export default function PaginaCatalogo() {
+  return (
+    <main className="mx-auto flex w-full max-w-[1200px] flex-col gap-esp-2 px-esp-4 py-esp-5">
+      <ContenedorAvisos />
+      <p className="font-texto text-kicker font-semibold uppercase tracking-[0.2em] text-accion">
+        Datos de ejemplo
+      </p>
+      <h1 className="font-display text-h1 font-black uppercase">Catálogo</h1>
+      <p className="font-texto text-meta text-texto-suave">
+        Personas, horas, teléfonos y pasos son inventados para ilustrar; no son
+        datos del cliente. Ahora: sáb 20, 09:18.
+      </p>
+
+      <Seccion titulo="Insignias de estado">
+        <div className="flex flex-wrap gap-esp-3">
+          <Insignia tipo="sin_asignar" />
+          <Insignia tipo="pendiente" />
+          <Insignia tipo="en_ejecucion" />
+          <Insignia tipo="vencida" />
+          <Insignia tipo="completada" />
+        </div>
+      </Seccion>
+
+      <Seccion titulo="Insignias de marca">
+        <div className="flex flex-wrap gap-esp-3">
+          <Insignia tipo="por_vencer" detalle="faltan 42 min" />
+          <Insignia tipo="urgente" />
+          <Insignia tipo="en_edicion" detalle="Mateo Cruz" />
+          <Insignia tipo="fuera_de_hora" />
+        </div>
+      </Seccion>
+
+      <Seccion titulo="Botones">
+        <div className="flex flex-wrap items-start gap-esp-3">
+          <Boton variante="primario">Guardar tarea</Boton>
+          <Boton variante="secundario">Cancelar</Boton>
+          <Boton variante="peligro">Eliminar</Boton>
+          <Boton variante="primario" cargando>
+            Guardar tarea
+          </Boton>
+          <Boton
+            variante="primario"
+            motivoDeshabilitado="La tarea está en ejecución"
+          >
+            Guardar tarea
+          </Boton>
+        </div>
+      </Seccion>
+
+      <Seccion titulo="Avisos">
+        <div className="flex flex-wrap gap-esp-3">
+          <Boton
+            variante="secundario"
+            onClick={() =>
+              avisar({ variante: "confirmacion", mensaje: "Paso guardado" })
+            }
+          >
+            Confirmación
+          </Boton>
+          <Boton
+            variante="secundario"
+            onClick={() =>
+              avisar({
+                variante: "error",
+                mensaje: "No se pudo guardar el paso. Revisa la conexión.",
+                accion: {
+                  texto: "Reintentar",
+                  onClick: () =>
+                    avisar({
+                      variante: "confirmacion",
+                      mensaje: "Paso guardado",
+                    }),
+                },
+              })
+            }
+          >
+            Error
+          </Boton>
+          <Boton
+            variante="secundario"
+            onClick={() =>
+              avisar({
+                variante: "por_vencer",
+                mensaje: "«Preparar Sala 3» vence en 60 min",
+                accion: { texto: "Ver tarea", href: "#catalogo-detalle" },
+              })
+            }
+          >
+            Por vencer
+          </Boton>
+          <Boton
+            variante="secundario"
+            onClick={() =>
+              avisar({
+                variante: "tarea_abierta",
+                mensaje:
+                  "Termina «Preparar Sala 3» antes de empezar otra tarea.",
+                accion: { texto: "Ir a esa tarea", href: "#catalogo-detalle" },
+              })
+            }
+          >
+            Tarea abierta
+          </Boton>
+          <Boton
+            variante="secundario"
+            onClick={() =>
+              avisar({
+                variante: "bloqueo",
+                mensaje: "No se puede editar: la tarea está en ejecución.",
+              })
+            }
+          >
+            Bloqueo
+          </Boton>
+        </div>
+      </Seccion>
+
+      <Seccion titulo="Campos">
+        <div className="flex max-w-full flex-col gap-esp-5 md:max-w-[32rem]">
+          <CampoTexto
+            etiqueta="Nombre"
+            name="nombre"
+            obligatorio
+            placeholder="Preparar Sala 3 para mentorías"
+          />
+          <CampoTexto
+            etiqueta="Lugar o aula"
+            name="lugar"
+            obligatorio
+            error="Pon el lugar o aula"
+          />
+          <CampoTexto
+            etiqueta="Fecha y hora de vencimiento"
+            name="vence"
+            obligatorio
+            ayuda="Hora de Ecuador (America/Guayaquil)"
+            defaultValue="2026-12-02T10:00"
+            type="datetime-local"
+          />
+          <AreaTexto
+            etiqueta="Descripción"
+            name="descripcion"
+            placeholder="Qué hay que dejar listo en la sala"
+          />
+          <Casilla
+            etiqueta="Marcar como urgente"
+            name="urgente"
+            ayuda="Se asigna a todos los estudiantes, estén o no disponibles"
+          />
+          <Casilla
+            etiqueta="He leído las observaciones"
+            name="observaciones-ok"
+            obligatorio
+            error="Marca esta casilla para completar"
+          />
+        </div>
+      </Seccion>
+    </main>
+  );
+}

@@ -46,7 +46,7 @@ Cada paso tiene un responsable fijo y una ronda (PLAN.md, sección 4), así que 
 
 ### Fase 2 · Resto de los Must
 
-- Ronda 6 · **P16** · PWA: manifest e íconos · Raymond · `feat/pwa` — pendiente
+- Ronda 6 · **P16** · PWA: manifest e íconos · Raymond · `feat/pwa` — hecho
 
 - Ronda 7 · **P18** · Reglas de ejecución: una tarea abierta y terminar una vencida · Joshua · `feat/reglas-ejecucion` — pendiente
 

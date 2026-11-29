@@ -34,7 +34,7 @@ Cada paso tiene un responsable fijo y una ronda (PLAN.md, sección 4), así que 
 
 - Ronda 4 · **P7** · Crear tareas y asignar responsables · Joshua · `feat/tareas-crear` — pendiente
 
-- Ronda 4 · **P8** · Componentes de tarea, checklist y deslizar para completar · Raymond · `feat/ui-tarea` — pendiente
+- Ronda 4 · **P8** · Componentes de tarea, checklist y deslizar para completar · Raymond · `feat/ui-tarea` — hecho
 
 - Ronda 5 · **P9** · Ejecución: lista del estudiante, marcar pasos y completar · Joshua · `feat/ejecucion` — pendiente
 

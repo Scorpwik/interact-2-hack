@@ -1,6 +1,8 @@
 "use client";
 
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
+import { MarcoApp } from "@/components/layout/MarcoApp";
+import { LoginVista } from "@/components/pantallas/LoginVista";
 
 import {
   AreaTexto,
@@ -11,6 +13,34 @@ import {
   Insignia,
   avisar,
 } from "@/components/ui-i2h";
+import { FormularioTareaVista } from "@/components/pantallas/FormularioTareaVista";
+import type { AccionFormulario, OpcionResponsable } from "@/lib/tipos";
+
+const ACCION_CATALOGO: AccionFormulario = async () => ({ ok: true, datos: undefined });
+
+const OPCIONES_CATALOGO: OpcionResponsable[] = [
+  {
+    id: "ana",
+    nombre: "Ana Torres",
+    disponibilidadTexto: "Disponible hoy 08:00–18:00",
+    disponible: true,
+    seleccionado: true,
+  },
+  {
+    id: "luis",
+    nombre: "Luis Mena",
+    disponibilidadTexto: "No disponible sáb 20",
+    disponible: false,
+    seleccionado: false,
+  },
+  {
+    id: "sofia",
+    nombre: "Sofía Paredes",
+    disponibilidadTexto: "Disponible hoy 08:00–14:00",
+    disponible: true,
+    seleccionado: false,
+  },
+];
 
 function Seccion({
   titulo,
@@ -186,6 +216,133 @@ export default function PaginaCatalogo() {
           />
         </div>
       </Seccion>
+
+      <Seccion titulo="Formulario de tarea">
+        <div className="flex flex-col gap-esp-8">
+          <div>
+            <h3 className="mb-esp-4 font-texto text-titulo-tarea font-semibold">
+              Vacío
+            </h3>
+            <FormularioTareaVista
+              modo="crear"
+              valores={{
+                nombre: "",
+                descripcion: "",
+                vence: "",
+                lugar: "",
+                pasos: [""],
+                urgente: false,
+              }}
+              opciones={OPCIONES_CATALOGO.map((opcion) => ({
+                ...opcion,
+                seleccionado: false,
+              }))}
+              errores={{}}
+              accion={ACCION_CATALOGO}
+            />
+          </div>
+          <div>
+            <h3 className="mb-esp-4 font-texto text-titulo-tarea font-semibold">
+              Con errores
+            </h3>
+            <FormularioTareaVista
+              modo="crear"
+              valores={{
+                nombre: "",
+                descripcion: "",
+                vence: "",
+                lugar: "",
+                pasos: [""],
+                urgente: false,
+              }}
+              opciones={OPCIONES_CATALOGO}
+              errores={{
+                nombre: "Pon el nombre de la tarea",
+                vence: "Pon la hora de vencimiento",
+                lugar: "Pon el lugar o aula",
+                pasos: "Escribe al menos un paso",
+              }}
+              accion={ACCION_CATALOGO}
+            />
+          </div>
+          <div>
+            <h3 className="mb-esp-4 font-texto text-titulo-tarea font-semibold">
+              Editar
+            </h3>
+            <FormularioTareaVista
+              modo="editar"
+              valores={{
+                nombre: "Preparar Sala 3 para mentorías",
+                descripcion: "Dejar mesas, sillas y señalética listas",
+                vence: "2026-12-02T10:00",
+                lugar: "Sala 3",
+                pasos: [
+                  "Revisar mesas",
+                  "Colocar sillas",
+                  "Pegar señalética",
+                  "Probar el proyector",
+                  "Avisar a mentores",
+                ],
+                urgente: false,
+              }}
+              opciones={OPCIONES_CATALOGO}
+              errores={{}}
+              accion={ACCION_CATALOGO}
+            />
+          </div>
+        </div>
+      </Seccion>
+
+      <Seccion titulo="Navegación y sin conexión">
+        <CatalogoMarco />
+      </Seccion>
+
+      <Seccion titulo="Inicio de sesión">
+        <div className="flex flex-col gap-esp-6">
+          <LoginVista accion={ACCION_CATALOGO} />
+          <LoginVista
+            accion={ACCION_CATALOGO}
+            error="El correo o la contraseña no coinciden."
+          />
+        </div>
+      </Seccion>
     </main>
+  );
+}
+
+function CatalogoMarco() {
+  const [sinConexion, setSinConexion] = useState(false);
+
+  return (
+    <div className="flex flex-col gap-esp-4">
+      <Casilla
+        etiqueta="Simular sin conexión"
+        name="simular-offline"
+        checked={sinConexion}
+        onChange={(evento) => setSinConexion(evento.target.checked)}
+      />
+      <div className="relative min-h-[28rem] overflow-hidden border border-borde">
+        <MarcoApp
+          rol="estudiante"
+          destinoActivo="mis-tareas"
+          nombreUsuario="Ana Torres"
+          accionCerrarSesion={async () => undefined}
+          forzarSinConexion={sinConexion}
+        >
+          <p className="font-texto text-cuerpo">Lista de tareas de ejemplo.</p>
+        </MarcoApp>
+      </div>
+      <div className="relative min-h-[12rem] overflow-hidden border border-borde">
+        <MarcoApp
+          rol="admin"
+          destinoActivo="tablero"
+          nombreUsuario="Mateo Cruz"
+          accionCerrarSesion={async () => undefined}
+          forzarSinConexion={sinConexion}
+        >
+          <p className="font-texto text-cuerpo">Tablero de ejemplo.</p>
+        </MarcoApp>
+      </div>
+    </div>
   );
 }

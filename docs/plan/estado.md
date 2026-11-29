@@ -26,11 +26,11 @@ Cada paso tiene un responsable fijo y una ronda (PLAN.md, sección 4), así que 
 
 - Ronda 2 · **P3** · Lógica de estados y de tiempo · Joshua · `feat/estados-tarea` — hecho
 
-- Ronda 2 · **P6** · Componentes del formulario de tarea · Raymond · `feat/ui-formulario-tarea` — pendiente
+- Ronda 2 · **P6** · Componentes del formulario de tarea · Raymond · `feat/ui-formulario-tarea` — hecho
 
 - Ronda 3 · **P5** · Autenticación, perfiles y super administrador · Joshua · `feat/auth-roles` — hecho
 
-- Ronda 3 · **P4** · Navegación, login visual y aviso sin conexión · Raymond · `feat/layout-navegacion` — pendiente
+- Ronda 3 · **P4** · Navegación, login visual y aviso sin conexión · Raymond · `feat/layout-navegacion` — hecho
 
 - Ronda 4 · **P7** · Crear tareas y asignar responsables · Joshua · `feat/tareas-crear` — pendiente
 

@@ -1,3 +1,5 @@
+"use client";
+
 import { CircleAlert } from "lucide-react";
 
 import { Boton } from "@/components/ui-i2h/Boton";
@@ -21,7 +23,13 @@ export function LoginVista({
         <p className="font-texto text-cuerpo text-texto-suave">
           Entras con la cuenta que te dio un administrador.
         </p>
-        <form action={accion} className="flex flex-col gap-esp-4" noValidate>
+        <form
+          action={async (formData) => {
+            await accion(formData);
+          }}
+          className="flex flex-col gap-esp-4"
+          noValidate
+        >
           <CampoTexto
             etiqueta="Correo"
             name="correo"

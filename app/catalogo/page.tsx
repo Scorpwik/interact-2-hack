@@ -14,6 +14,8 @@ import {
   avisar,
 } from "@/components/ui-i2h";
 import { FormularioTareaVista } from "@/components/pantallas/FormularioTareaVista";
+import { ReasignarVista } from "@/components/pantallas/ReasignarVista";
+import { HistorialEjecucion } from "@/components/ui-i2h/HistorialEjecucion";
 import { CompletadasVista } from "@/components/pantallas/CompletadasVista";
 import { EstudiantesVista } from "@/components/pantallas/EstudiantesVista";
 import { FormularioUsuarioVista } from "@/components/pantallas/FormularioUsuarioVista";
@@ -368,7 +370,58 @@ export default function PaginaCatalogo() {
       <Seccion titulo="Usuarios, estudiantes, perfil y completadas">
         <CatalogoPantallas />
       </Seccion>
+
+      <Seccion titulo="Reasignación e historial">
+        <CatalogoReasignar />
+      </Seccion>
     </main>
+  );
+}
+
+function CatalogoReasignar() {
+  const [hora, setHora] = useState("2026-12-02T12:00");
+  const [ids, setIds] = useState<string[]>(["ana"]);
+
+  return (
+    <div className="flex flex-col gap-esp-6">
+      <HistorialEjecucion
+        eventos={[
+          {
+            tipo: "inicio",
+            persona: ANA,
+            horaTexto: "09:18",
+          },
+          {
+            tipo: "paso",
+            persona: ANA,
+            horaTexto: "09:31",
+            detalle: "Revisar mesas",
+          },
+          {
+            tipo: "completada",
+            persona: ANA,
+            horaTexto: "10:02",
+          },
+        ]}
+      />
+      <ReasignarVista
+        tarea={{ ...TAREA_SALA3, estado: "vencida" }}
+        opciones={OPCIONES_CATALOGO}
+        seleccionados={ids}
+        nuevaHora={hora}
+        enviando={false}
+        onCambiarHora={setHora}
+        onAlternar={(id) =>
+          setIds((actual) =>
+            actual.includes(id)
+              ? actual.filter((item) => item !== id)
+              : [...actual, id],
+          )
+        }
+        onGuardar={() => undefined}
+        onCancelar={() => undefined}
+      />
+    </div>
   );
 }
 

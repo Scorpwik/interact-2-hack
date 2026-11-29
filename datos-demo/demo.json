@@ -1,0 +1,206 @@
+{
+  "usuarios": [
+    {
+      "nombre": "Mateo Cruz",
+      "correo": "mateo.cruz@example.com",
+      "telefono": "099 000 0001",
+      "rol": "admin",
+      "contrasena": "demo-mateo",
+      "disponibilidades": []
+    },
+    {
+      "nombre": "Ana Torres",
+      "correo": "ana.torres@example.com",
+      "telefono": "099 000 0002",
+      "rol": "estudiante",
+      "contrasena": "demo-ana",
+      "disponibilidades": [
+        { "diaRelativo": 0, "desde": "08:00", "hasta": "18:00" },
+        { "diaRelativo": 1, "desde": "08:00", "hasta": "14:00" }
+      ]
+    },
+    {
+      "nombre": "Luis Mena",
+      "correo": "luis.mena@example.com",
+      "telefono": "099 000 0003",
+      "rol": "estudiante",
+      "contrasena": "demo-luis",
+      "disponibilidades": [
+        { "diaRelativo": 0, "desde": "08:00", "hasta": "14:00" }
+      ]
+    },
+    {
+      "nombre": "Sofía Paredes",
+      "correo": "sofia.paredes@example.com",
+      "telefono": "099 000 0004",
+      "rol": "estudiante",
+      "contrasena": "demo-sofia",
+      "disponibilidades": [
+        { "diaRelativo": 0, "desde": "10:00", "hasta": "18:00" },
+        { "diaRelativo": 2, "desde": "08:00", "hasta": "12:00" }
+      ]
+    },
+    {
+      "nombre": "Diego Vargas",
+      "correo": "diego.vargas@example.com",
+      "telefono": "099 000 0005",
+      "rol": "estudiante",
+      "contrasena": "demo-diego",
+      "disponibilidades": [
+        { "diaRelativo": 0, "desde": "08:00", "hasta": "18:00" }
+      ]
+    }
+  ],
+  "tareas": [
+    {
+      "nombre": "Preparar Sala 3 para mentorías",
+      "descripcion": "Dejar mesas, sillas y señalética listas. Datos de ejemplo.",
+      "lugar": "Sala 3",
+      "venceEnMinutos": 42,
+      "urgente": false,
+      "responsables": ["ana.torres@example.com", "luis.mena@example.com"],
+      "pasos": [
+        {
+          "texto": "Revisar mesas",
+          "marcadoPor": "ana.torres@example.com",
+          "minutosAtras": 47
+        },
+        {
+          "texto": "Colocar sillas",
+          "marcadoPor": "ana.torres@example.com",
+          "minutosAtras": 38
+        },
+        {
+          "texto": "Pegar señalética",
+          "marcadoPor": "luis.mena@example.com",
+          "minutosAtras": 33
+        },
+        { "texto": "Probar el proyector" },
+        { "texto": "Avisar a mentores" }
+      ],
+      "observaciones": []
+    },
+    {
+      "nombre": "Armar mesas de check-in",
+      "descripcion": "Datos de ejemplo.",
+      "lugar": "Lobby",
+      "venceEnMinutos": 162,
+      "urgente": false,
+      "responsables": ["sofia.paredes@example.com"],
+      "pasos": [
+        { "texto": "Traer las mesas" },
+        { "texto": "Colocar manteles" },
+        { "texto": "Dejar credenciales" },
+        { "texto": "Marcar el flujo de fila" }
+      ],
+      "observaciones": []
+    },
+    {
+      "nombre": "Llevar extensiones eléctricas a la Sala 3",
+      "descripcion": "Urgente. Datos de ejemplo.",
+      "lugar": "Sala 3",
+      "venceEnMinutos": 72,
+      "urgente": true,
+      "responsables": [
+        "ana.torres@example.com",
+        "luis.mena@example.com",
+        "sofia.paredes@example.com",
+        "diego.vargas@example.com"
+      ],
+      "pasos": [
+        { "texto": "Reunir las extensiones" },
+        { "texto": "Llevarlas a la Sala 3" }
+      ],
+      "observaciones": []
+    },
+    {
+      "nombre": "Reponer agua en la mesa de mentores",
+      "descripcion": "Datos de ejemplo.",
+      "lugar": "Mesa de mentores",
+      "venceEnMinutos": -25,
+      "urgente": false,
+      "responsables": ["diego.vargas@example.com"],
+      "pasos": [
+        {
+          "texto": "Traer bidones",
+          "marcadoPor": "diego.vargas@example.com",
+          "minutosAtras": 40
+        },
+        { "texto": "Llenar los dispensadores" }
+      ],
+      "observaciones": []
+    },
+    {
+      "nombre": "Ordenar la mesa de premiación",
+      "descripcion": "Datos de ejemplo.",
+      "lugar": "Teatro",
+      "venceEnMinutos": 240,
+      "urgente": false,
+      "responsables": [],
+      "pasos": [
+        { "texto": "Limpiar la mesa" },
+        { "texto": "Colocar los premios" }
+      ],
+      "observaciones": []
+    },
+    {
+      "nombre": "Revisar el proyector del teatro",
+      "descripcion": "Datos de ejemplo.",
+      "lugar": "Teatro",
+      "venceEnMinutos": 30,
+      "urgente": false,
+      "responsables": ["ana.torres@example.com"],
+      "pasos": [
+        {
+          "texto": "Encender el proyector",
+          "marcadoPor": "ana.torres@example.com",
+          "minutosAtras": 80
+        },
+        {
+          "texto": "Probar la señal",
+          "marcadoPor": "ana.torres@example.com",
+          "minutosAtras": 70
+        },
+        {
+          "texto": "Dejar el control en el atril",
+          "marcadoPor": "ana.torres@example.com",
+          "minutosAtras": 66
+        }
+      ],
+      "observaciones": [
+        {
+          "autor": "ana.torres@example.com",
+          "texto": "El proyector quedó enfocado.",
+          "minutosAtras": 66
+        }
+      ]
+    },
+    {
+      "nombre": "Pegar la señalética de baños",
+      "descripcion": "Datos de ejemplo.",
+      "lugar": "Pasillo este",
+      "venceEnMinutos": -40,
+      "urgente": false,
+      "responsables": ["luis.mena@example.com"],
+      "pasos": [
+        {
+          "texto": "Imprimir flechas",
+          "marcadoPor": "luis.mena@example.com",
+          "minutosAtras": 50
+        },
+        {
+          "texto": "Pegarlas en el pasillo",
+          "marcadoPor": "luis.mena@example.com",
+          "minutosAtras": 20
+        }
+      ],
+      "observaciones": [
+        {
+          "autor": "luis.mena@example.com",
+          "texto": "Se pegó después de la hora límite.",
+          "minutosAtras": 20
+        }
+      ]
+    }
+  ]
+}

@@ -62,7 +62,7 @@ Cada paso tiene un responsable fijo y una ronda (PLAN.md, sección 4), así que 
 
 - Ronda 10 · **P21** · Datos de demo y README · Raymond · `feat/datos-demo` — hecho
 
-- Ronda 11 · **P19** · Tiempo real y aviso «por vencer» dentro de la herramienta · Joshua · `feat/tiempo-real` — pendiente
+- Ronda 11 · **P19** · Tiempo real y aviso «por vencer» dentro de la herramienta · Joshua · `feat/tiempo-real` — hecho
 
 - Ronda 11 · **P33** · Prueba de reglas de negocio en la vista previa · Raymond · `docs/prueba-reglas` — pendiente
 

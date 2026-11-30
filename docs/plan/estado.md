@@ -38,7 +38,7 @@ Cada paso tiene un responsable fijo y una ronda (PLAN.md, sección 4), así que 
 
 - Ronda 5 · **P9** · Ejecución: lista del estudiante, marcar pasos y completar · Joshua · `feat/ejecucion` — hecho
 
-- Ronda 5 · **P10** · Componentes del tablero de cumplimiento · Raymond · `feat/ui-tablero` — pendiente
+- Ronda 5 · **P10** · Componentes del tablero de cumplimiento · Raymond · `feat/ui-tablero` — hecho
 
 - Ronda 6 · **P11** · Tablero con datos reales · Joshua · `feat/tablero` — hecho
 
@@ -52,11 +52,11 @@ Cada paso tiene un responsable fijo y una ronda (PLAN.md, sección 4), así que 
 
 - Ronda 8 · **P15** · Editar, eliminar y bloqueo «en edición» · Joshua · `feat/edicion-bloqueo` — hecho
 
-- Ronda 8 · **P13** · Pantallas de usuarios, estudiantes, perfil y completadas · Raymond · `feat/ui-pantallas` — pendiente
+- Ronda 8 · **P13** · Pantallas de usuarios, estudiantes, perfil y completadas · Raymond · `feat/ui-pantallas` — hecho
 
 - Ronda 9 · **P14** · Usuarios, disponibilidad y contraseñas · Joshua · `feat/usuarios` — pendiente
 
-- Ronda 9 · **P31** · Componentes de reasignación e historial de ejecución · Raymond · `feat/ui-reasignacion-historial` — pendiente
+- Ronda 9 · **P31** · Componentes de reasignación e historial de ejecución · Raymond · `feat/ui-reasignacion-historial` — hecho
 
 - Ronda 10 · **P17** · Disponibilidad, urgentes y reasignación · Joshua · `feat/asignacion-urgentes` — pendiente
 

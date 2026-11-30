@@ -82,7 +82,7 @@ Cada paso tiene un responsable fijo y una ronda (PLAN.md, sección 4), así que 
 
 - Ronda 14 · **P28** · CO1: porcentaje de pasos en la tarjeta · Raymond · `feat/porcentaje-pasos` — pendiente
 
-- Ronda 15 · **P25** · SH2 y SH1: recuperar contraseña y enviar credenciales por correo · Joshua · `feat/correo` — pendiente
+- Ronda 15 · **P25** · SH2 y SH1: recuperar contraseña y enviar credenciales por correo · Joshua · `feat/correo` — hecho
 
 - Ronda 16 · **P26** · SH3: aviso «por vencer» con la herramienta cerrada · Joshua · `feat/aviso-cerrada` — pendiente
 

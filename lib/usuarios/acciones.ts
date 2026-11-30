@@ -6,6 +6,7 @@ import { z } from "zod";
 import { obtenerPerfilActual, requiereAdmin } from "@/lib/auth/sesion";
 import { crearClienteAdmin } from "@/lib/supabase/admin";
 import { crearClienteServidor } from "@/lib/supabase/servidor";
+import { enviarAccesoAlCrear } from "@/lib/usuarios/correo";
 import type { BloqueDisponibilidad, ResultadoAccion, Rol } from "@/lib/tipos";
 
 const esquemaRol = z.enum(["admin", "estudiante"]);
@@ -85,6 +86,7 @@ export async function crearUsuario(
   }
 
   await guardarDisponibilidad(data.user.id, bloques);
+  await enviarAccesoAlCrear(correo);
   revalidatePath("/usuarios");
   revalidatePath("/estudiantes");
   return { ok: true, datos: { id: data.user.id } };

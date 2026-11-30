@@ -74,7 +74,7 @@ Cada paso tiene un responsable fijo y una ronda (PLAN.md, sección 4), así que 
 
 - Ronda 13 · **P23** · SH6 y SH5: historial de completadas y horas que le quedan · Joshua · `feat/panel-historial` — hecho
 
-- Ronda 13 · **P32** · Pantallas de recuperar contraseña y permiso de avisos · Raymond · `feat/ui-recuperar-avisos` — pendiente
+- Ronda 13 · **P32** · Pantallas de recuperar contraseña y permiso de avisos · Raymond · `feat/ui-recuperar-avisos` — hecho
 
 - Ronda 14 · **P24** · SH4: reabrir una tarea completada · Joshua · `feat/reabrir` — pendiente
 

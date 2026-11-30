@@ -1,0 +1,54 @@
+"use client";
+
+import { Bell, BellOff, Check } from "lucide-react";
+
+import { Boton } from "./Boton";
+import { Icono } from "./Icono";
+
+export function AvisoActivarAvisos({
+  estado,
+  onActivar,
+}: {
+  estado: "pedir" | "activado" | "bloqueado";
+  onActivar: () => void;
+}) {
+  const borde =
+    estado === "pedir"
+      ? "border-l-aviso"
+      : estado === "activado"
+        ? "border-l-exito"
+        : "border-l-texto-suave";
+
+  const glifo =
+    estado === "pedir" ? (
+      <Icono icono={Bell} className="text-aviso" />
+    ) : estado === "activado" ? (
+      <Icono icono={Check} className="text-exito" />
+    ) : (
+      <Icono icono={BellOff} className="text-texto-suave" />
+    );
+
+  const mensaje =
+    estado === "pedir"
+      ? "Activa los avisos del celular para enterarte cuando una tarea esté por vencer, aunque tengas la herramienta cerrada."
+      : estado === "activado"
+        ? "Los avisos del celular están activados."
+        : "Los avisos están bloqueados en este dispositivo. Actívalos en los ajustes del sistema.";
+
+  return (
+    <div
+      className={`flex w-full flex-col gap-esp-3 border border-borde border-l-4 bg-superficie p-esp-4 ${borde}`}
+      role="status"
+    >
+      <div className="flex items-start gap-esp-3">
+        {glifo}
+        <p className="min-w-0 flex-1 font-texto text-cuerpo">{mensaje}</p>
+      </div>
+      {estado === "pedir" ? (
+        <Boton variante="primario" onClick={onActivar}>
+          Activar avisos
+        </Boton>
+      ) : null}
+    </div>
+  );
+}

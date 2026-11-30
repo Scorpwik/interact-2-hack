@@ -5,6 +5,8 @@ import { MarcoApp } from "@/components/layout/MarcoApp";
 import { cerrarSesion } from "@/lib/auth/acciones";
 import { requiereAdmin } from "@/lib/auth/sesion";
 
+export const instant = false;
+
 export default async function LayoutTareas({
   children,
 }: {

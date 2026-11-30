@@ -7,6 +7,8 @@ import { listarTareasTarjeta } from "@/lib/tareas/consultas";
 const FOCO =
   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foco";
 
+export const instant = false;
+
 export default async function PaginaTareas() {
   await connection();
   const tareas = await listarTareasTarjeta();

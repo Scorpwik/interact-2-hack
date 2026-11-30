@@ -54,7 +54,7 @@ Cada paso tiene un responsable fijo y una ronda (PLAN.md, sección 4), así que 
 
 - Ronda 8 · **P13** · Pantallas de usuarios, estudiantes, perfil y completadas · Raymond · `feat/ui-pantallas` — hecho
 
-- Ronda 9 · **P14** · Usuarios, disponibilidad y contraseñas · Joshua · `feat/usuarios` — pendiente
+- Ronda 9 · **P14** · Usuarios, disponibilidad y contraseñas · Joshua · `feat/usuarios` — hecho
 
 - Ronda 9 · **P31** · Componentes de reasignación e historial de ejecución · Raymond · `feat/ui-reasignacion-historial` — hecho
 

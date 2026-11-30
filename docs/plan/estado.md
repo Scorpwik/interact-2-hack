@@ -78,7 +78,7 @@ Cada paso tiene un responsable fijo y una ronda (PLAN.md, sección 4), así que 
 
 - Ronda 14 · **P24** · SH4: reabrir una tarea completada · Joshua · `feat/reabrir` — hecho
 
-- Ronda 14 · **P27** · CO2: ordenar el tablero por lugar · Joshua · `feat/orden-lugar` — pendiente
+- Ronda 14 · **P27** · CO2: ordenar el tablero por lugar · Joshua · `feat/orden-lugar` — hecho
 
 - Ronda 14 · **P28** · CO1: porcentaje de pasos en la tarjeta · Raymond · `feat/porcentaje-pasos` — pendiente
 

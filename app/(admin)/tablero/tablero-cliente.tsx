@@ -36,7 +36,12 @@ function recalcular(tareas: TareaTablero[], ahora: Date): TareaTablero[] {
 }
 
 function leerOrden(valor: string | null): OrdenTablero {
-  if (valor === "reciente" || valor === "vencimiento" || valor === "estado") {
+  if (
+    valor === "reciente" ||
+    valor === "vencimiento" ||
+    valor === "estado" ||
+    valor === "lugar"
+  ) {
     return valor;
   }
   return "estado";

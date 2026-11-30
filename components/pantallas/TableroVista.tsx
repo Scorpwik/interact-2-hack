@@ -11,6 +11,7 @@ const ORDENES = [
   { clave: "vencimiento", texto: "Más cerca de vencer" },
   { clave: "reciente", texto: "Más reciente" },
   { clave: "estado", texto: "Por estado" },
+  { clave: "lugar", texto: "Por lugar" },
 ];
 
 export function TableroVista({

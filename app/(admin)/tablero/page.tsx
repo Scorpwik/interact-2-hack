@@ -24,7 +24,7 @@ export default async function PaginaTablero() {
     >
       <ContenedorAvisos />
       <Suspense>
-        <TableroCliente inicial={tareas} />
+        <TableroCliente inicial={tareas} perfilId={perfil.id} />
       </Suspense>
     </MarcoApp>
   );

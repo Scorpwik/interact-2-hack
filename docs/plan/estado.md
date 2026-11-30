@@ -89,6 +89,6 @@ Cada paso tiene un responsable fijo y una ronda (PLAN.md, sección 4), así que 
 
 ### Fase 4 · Cierre y demo
 
-- Ronda 17 · **P29** · Carga de demo, producción y congelación · Joshua · `chore/cierre` — pendiente
+- Ronda 17 · **P29** · Carga de demo, producción y congelación · Joshua · `chore/cierre` — hecho
 
 - Ronda 18 · **P30** · Prueba de aceptación en celular y computadora · Raymond · `docs/prueba-demo` — pendiente

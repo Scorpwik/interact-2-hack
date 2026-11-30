@@ -1,5 +1,6 @@
 import { fechaEnEcuador } from "@/lib/tareas/validacion";
 import { crearClienteServidor } from "@/lib/supabase/servidor";
+import { textoHorasRestantes } from "@/lib/usuarios/horas";
 import type {
   BloqueDisponibilidad,
   EstudianteFila,
@@ -104,10 +105,19 @@ export async function listarEstudiantesPanel(
           .in("perfil", ids)
       : { data: [] as { perfil: string; desde: string; hasta: string }[] };
   const porPerfil = new Map<string, string[]>();
+  const bloquesPorPerfil = new Map<string, BloqueDisponibilidad[]>();
+  const instante = ahora ?? new Date();
   for (const bloque of bloques ?? []) {
     const lista = porPerfil.get(bloque.perfil) ?? [];
     lista.push(`${horaCorta(bloque.desde)}–${horaCorta(bloque.hasta)}`);
     porPerfil.set(bloque.perfil, lista);
+    const horarios = bloquesPorPerfil.get(bloque.perfil) ?? [];
+    horarios.push({
+      dia,
+      desde: horaCorta(bloque.desde),
+      hasta: horaCorta(bloque.hasta),
+    });
+    bloquesPorPerfil.set(bloque.perfil, horarios);
   }
 
   return estudiantes.map((estudiante) => ({
@@ -115,5 +125,9 @@ export async function listarEstudiantesPanel(
     nombre: estudiante.nombre,
     numTareas: conteo.get(estudiante.id) ?? 0,
     disponibilidadTexto: (porPerfil.get(estudiante.id) ?? []).join(", ") || "Sin horario hoy",
+    horasRestantesTexto: textoHorasRestantes(
+      bloquesPorPerfil.get(estudiante.id) ?? [],
+      instante,
+    ),
   }));
 }

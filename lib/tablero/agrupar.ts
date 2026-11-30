@@ -1,6 +1,6 @@
 import type { EstadoTarea, TareaTarjeta, TotalesTablero } from "@/lib/tipos";
 
-export type OrdenTablero = "vencimiento" | "reciente";
+export type OrdenTablero = "vencimiento" | "reciente" | "estado";
 
 export type ClaveGrupo =
   | "pendiente"

@@ -1,7 +1,10 @@
 "use client";
 
+import { CircleAlert } from "lucide-react";
+
 import { Boton } from "@/components/ui-i2h/Boton";
 import { CampoTexto } from "@/components/ui-i2h/Campo";
+import { Icono } from "@/components/ui-i2h/Icono";
 import type { AccionFormulario, UsuarioFila } from "@/lib/tipos";
 
 export function PerfilVista({
@@ -42,7 +45,11 @@ export function PerfilVista({
           obligatorio
         />
         {error ? (
-          <p role="alert" className="font-texto text-meta text-error">
+          <p
+            role="alert"
+            className="flex items-center gap-esp-2 border-l-4 border-error bg-superficie p-esp-4 font-texto text-cuerpo"
+          >
+            <Icono icono={CircleAlert} className="text-error" />
             {error}
           </p>
         ) : null}

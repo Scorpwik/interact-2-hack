@@ -2,6 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 
+import { asegurarDisponibles } from "@/lib/asignacion/servidor";
 import { obtenerPerfilActual } from "@/lib/auth/sesion";
 import { crearClienteServidor } from "@/lib/supabase/servidor";
 import { listarOpcionesResponsables } from "@/lib/tareas/consultas";
@@ -195,6 +196,19 @@ export async function editarTarea(
   if (puedeAgregarResponsables(estado, marcados)) {
     const ids = formData.getAll("responsables").map((valor) => String(valor));
     const supabase = await crearClienteServidor();
+    const { data: tarea } = await supabase
+      .from("tareas")
+      .select("vence_en, urgente")
+      .eq("id", tareaId)
+      .maybeSingle();
+    if (!tarea) return { ok: false, error: "Esa tarea no existe." };
+    const disponibles = await asegurarDisponibles(
+      supabase,
+      ids,
+      new Date(tarea.vence_en),
+      tarea.urgente,
+    );
+    if (!disponibles.ok) return { ok: false, error: disponibles.error };
     if (ids.length > 0) {
       const { error } = await supabase.from("responsables").upsert(
         ids.map((perfilId) => ({ tarea: tareaId, perfil: perfilId })),
@@ -219,6 +233,13 @@ export async function editarTarea(
 
   const supabase = await crearClienteServidor();
   const { datos, venceEn } = validado;
+  const disponibles = await asegurarDisponibles(
+    supabase,
+    datos.responsables,
+    venceEn,
+    datos.urgente,
+  );
+  if (!disponibles.ok) return { ok: false, error: disponibles.error };
   const { error: errorTarea } = await supabase
     .from("tareas")
     .update({

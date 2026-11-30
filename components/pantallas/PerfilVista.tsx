@@ -1,0 +1,55 @@
+"use client";
+
+import { Boton } from "@/components/ui-i2h/Boton";
+import { CampoTexto } from "@/components/ui-i2h/Campo";
+import type { AccionFormulario, UsuarioFila } from "@/lib/tipos";
+
+export function PerfilVista({
+  perfil,
+  accionCambiarContrasena,
+  error,
+}: {
+  perfil: UsuarioFila;
+  accionCambiarContrasena: AccionFormulario;
+  error?: string;
+}) {
+  return (
+    <div className="flex flex-col gap-esp-5">
+      <h1 className="font-display text-h1 font-black uppercase">Perfil</h1>
+      <p className="font-texto text-cuerpo">{perfil.nombre}</p>
+      <p className="font-texto text-meta text-texto-suave">{perfil.correo}</p>
+      <p className="font-texto text-meta text-texto-suave">{perfil.telefono}</p>
+      <form
+        action={async (formData) => {
+          await accionCambiarContrasena(formData);
+        }}
+        className="flex flex-col gap-esp-4"
+        noValidate
+      >
+        <h2 className="font-display text-h2 font-black uppercase">
+          Cambiar contraseña
+        </h2>
+        <CampoTexto
+          etiqueta="Contraseña actual"
+          name="actual"
+          type="password"
+          obligatorio
+        />
+        <CampoTexto
+          etiqueta="Contraseña nueva"
+          name="nueva"
+          type="password"
+          obligatorio
+        />
+        {error ? (
+          <p role="alert" className="font-texto text-meta text-error">
+            {error}
+          </p>
+        ) : null}
+        <Boton variante="primario" type="submit">
+          Guardar contraseña
+        </Boton>
+      </form>
+    </div>
+  );
+}

@@ -3,8 +3,6 @@ import { NextResponse } from "next/server";
 import { enviarPush } from "@/lib/notificaciones/enviar";
 import { crearClienteAdmin } from "@/lib/supabase/admin";
 
-export const dynamic = "force-dynamic";
-
 export async function GET(peticion: Request) {
   const secreto = process.env.CRON_SECRET;
   const auth = peticion.headers.get("authorization");

@@ -1,6 +1,6 @@
 import type { EstadoTarea, TareaTarjeta, TotalesTablero } from "@/lib/tipos";
 
-export type OrdenTablero = "vencimiento" | "reciente" | "estado";
+export type OrdenTablero = "vencimiento" | "reciente" | "estado" | "lugar";
 
 export type ClaveGrupo =
   | "pendiente"
@@ -66,11 +66,28 @@ function comparar(a: TareaTablero, b: TareaTablero, orden: OrdenTablero): number
 export function agrupar(
   tareas: TareaTablero[],
   opciones: { porVencer?: boolean; orden?: OrdenTablero } = {},
-): { clave: ClaveGrupo; titulo: string; tareas: TareaTablero[] }[] {
+): { clave: string; titulo: string; tareas: TareaTablero[] }[] {
   const orden = opciones.orden ?? "vencimiento";
   const filtradas = opciones.porVencer
     ? tareas.filter((tarea) => tarea.marcas.includes("por_vencer"))
     : tareas;
+
+  if (orden === "lugar") {
+    const cubetas = new Map<string, TareaTablero[]>();
+    for (const tarea of filtradas) {
+      const clave = tarea.lugar.trim() || "Sin lugar";
+      const lista = cubetas.get(clave) ?? [];
+      lista.push(tarea);
+      cubetas.set(clave, lista);
+    }
+    return [...cubetas.entries()]
+      .sort((a, b) => a[0].localeCompare(b[0], "es"))
+      .map(([lugar, lista]) => ({
+        clave: `lugar:${lugar}`,
+        titulo: lugar,
+        tareas: lista.slice().sort((a, b) => comparar(a, b, "vencimiento")),
+      }));
+  }
 
   const cubetas = new Map<ClaveGrupo, TareaTablero[]>();
   for (const clave of ORDEN_GRUPOS) cubetas.set(clave, []);

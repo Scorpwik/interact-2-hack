@@ -7,6 +7,7 @@ Cada paso tiene un responsable fijo y una ronda (PLAN.md, sección 4), así que 
 - `— pendiente`: el paso todavía no está en `main`. `— hecho`: ya se mergeó (esta línea solo llega a `main` con el merge del paso).
 - `— descartado`: el paso no entra en el Avance 3 (solo Fase 3; lo decide Joshua en P29).
 - Lo que está en revisión se ve en `gh pr list --state open`.
+- Fuera del Avance 3 (P29): CO1 · P28 (porcentaje de pasos en la tarjeta). P30 sigue pendiente: ensayo del guion.
 
 **Cómo se edita**
 
@@ -80,7 +81,7 @@ Cada paso tiene un responsable fijo y una ronda (PLAN.md, sección 4), así que 
 
 - Ronda 14 · **P27** · CO2: ordenar el tablero por lugar · Joshua · `feat/orden-lugar` — hecho
 
-- Ronda 14 · **P28** · CO1: porcentaje de pasos en la tarjeta · Raymond · `feat/porcentaje-pasos` — pendiente
+- Ronda 14 · **P28** · CO1: porcentaje de pasos en la tarjeta · Raymond · `feat/porcentaje-pasos` — descartado
 
 - Ronda 15 · **P25** · SH2 y SH1: recuperar contraseña y enviar credenciales por correo · Joshua · `feat/correo` — hecho
 
@@ -88,6 +89,6 @@ Cada paso tiene un responsable fijo y una ronda (PLAN.md, sección 4), así que 
 
 ### Fase 4 · Cierre y demo
 
-- Ronda 17 · **P29** · Carga de demo, producción y congelación · Joshua · `chore/cierre` — pendiente
+- Ronda 17 · **P29** · Carga de demo, producción y congelación · Joshua · `chore/cierre` — hecho
 
 - Ronda 18 · **P30** · Prueba de aceptación en celular y computadora · Raymond · `docs/prueba-demo` — pendiente

@@ -2,6 +2,7 @@
 
 import type { ReactNode } from "react";
 
+import { ActivarAvisosCliente } from "@/lib/notificaciones/activar";
 import type { Rol } from "@/lib/tipos";
 
 import { BandaSinConexion } from "./BandaSinConexion";
@@ -39,6 +40,7 @@ export function MarcoApp({
       <div
         className={`min-w-0 flex-1 px-esp-4 pb-[calc(var(--esp-7)+var(--esp-4))] md:pb-esp-6 ${sinConexion ? "pt-[calc(var(--esp-7)+var(--esp-4))]" : "pt-esp-4"}`}
       >
+        <ActivarAvisosCliente />
         {children}
       </div>
       <BarraInferior rol={rol} destinoActivo={destinoActivo} />

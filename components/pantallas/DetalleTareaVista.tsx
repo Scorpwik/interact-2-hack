@@ -70,7 +70,7 @@ export function DetalleTareaVista({
         ))}
       </section>
       <section>
-        <h2 className="mb-esp-2 font-texto text-insignia font-semibold">
+        <h2 className="mb-esp-2 font-display text-h2 font-black uppercase">
           Compañeros
         </h2>
         <ul className="font-texto text-cuerpo">

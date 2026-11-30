@@ -15,7 +15,7 @@ export function TarjetaSenal({
 }) {
   const inner = (
     <>
-      <p className="font-texto text-kicker font-semibold uppercase tracking-[0.2em] text-texto-sobre-accion">
+      <p className="font-texto text-kicker font-semibold uppercase text-texto-sobre-accion">
         Vence primero · Faltan
       </p>
       <p className="mt-esp-2 font-display text-cifra font-black uppercase leading-none text-texto-sobre-accion">

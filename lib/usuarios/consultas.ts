@@ -1,0 +1,119 @@
+import { fechaEnEcuador } from "@/lib/tareas/validacion";
+import { crearClienteServidor } from "@/lib/supabase/servidor";
+import type {
+  BloqueDisponibilidad,
+  EstudianteFila,
+  UsuarioFila,
+} from "@/lib/tipos";
+
+function horaCorta(valor: string): string {
+  return valor.slice(0, 5);
+}
+
+export async function listarUsuarios(): Promise<UsuarioFila[]> {
+  const supabase = await crearClienteServidor();
+  const { data } = await supabase
+    .from("perfiles")
+    .select("id, nombre, correo, telefono, rol, es_super_admin")
+    .order("nombre");
+  return (data ?? []).map((fila) => ({
+    id: fila.id,
+    nombre: fila.nombre,
+    correo: fila.correo,
+    telefono: fila.telefono,
+    rol: fila.rol === "admin" ? "admin" : "estudiante",
+    esSuperAdmin: fila.es_super_admin,
+  }));
+}
+
+export async function obtenerUsuario(
+  id: string,
+): Promise<(UsuarioFila & { bloques: BloqueDisponibilidad[] }) | null> {
+  const supabase = await crearClienteServidor();
+  const { data: fila } = await supabase
+    .from("perfiles")
+    .select("id, nombre, correo, telefono, rol, es_super_admin")
+    .eq("id", id)
+    .maybeSingle();
+  if (!fila) return null;
+  const { data: bloques } = await supabase
+    .from("disponibilidades")
+    .select("dia, desde, hasta")
+    .eq("perfil", id)
+    .order("dia");
+  return {
+    id: fila.id,
+    nombre: fila.nombre,
+    correo: fila.correo,
+    telefono: fila.telefono,
+    rol: fila.rol === "admin" ? "admin" : "estudiante",
+    esSuperAdmin: fila.es_super_admin,
+    bloques: (bloques ?? []).map((bloque) => ({
+      dia: bloque.dia,
+      desde: horaCorta(bloque.desde),
+      hasta: horaCorta(bloque.hasta),
+    })),
+  };
+}
+
+export async function listarEstudiantesPanel(
+  ahora?: Date,
+): Promise<EstudianteFila[]> {
+  const supabase = await crearClienteServidor();
+  const dia = fechaEnEcuador(ahora ?? new Date());
+  const { data: estudiantes } = await supabase
+    .from("perfiles")
+    .select("id, nombre")
+    .eq("rol", "estudiante")
+    .order("nombre");
+  if (!estudiantes) return [];
+
+  const ids = estudiantes.map((fila) => fila.id);
+  const { data: asignados } =
+    ids.length > 0
+      ? await supabase
+          .from("responsables")
+          .select("perfil, tarea")
+          .in("perfil", ids)
+      : { data: [] as { perfil: string; tarea: string }[] };
+  const tareaIds = [...new Set((asignados ?? []).map((fila) => fila.tarea))];
+  const { data: vistas } =
+    tareaIds.length > 0
+      ? await supabase
+          .from("tareas_vista")
+          .select("id, estado")
+          .in("id", tareaIds)
+      : { data: [] as { id: string | null; estado: string | null }[] };
+  const abiertas = new Set(
+    (vistas ?? [])
+      .filter((fila) => fila.id && fila.estado && fila.estado !== "completada")
+      .map((fila) => fila.id as string),
+  );
+  const conteo = new Map<string, number>();
+  for (const fila of asignados ?? []) {
+    if (!abiertas.has(fila.tarea)) continue;
+    conteo.set(fila.perfil, (conteo.get(fila.perfil) ?? 0) + 1);
+  }
+
+  const { data: bloques } =
+    ids.length > 0
+      ? await supabase
+          .from("disponibilidades")
+          .select("perfil, desde, hasta")
+          .eq("dia", dia)
+          .in("perfil", ids)
+      : { data: [] as { perfil: string; desde: string; hasta: string }[] };
+  const porPerfil = new Map<string, string[]>();
+  for (const bloque of bloques ?? []) {
+    const lista = porPerfil.get(bloque.perfil) ?? [];
+    lista.push(`${horaCorta(bloque.desde)}–${horaCorta(bloque.hasta)}`);
+    porPerfil.set(bloque.perfil, lista);
+  }
+
+  return estudiantes.map((estudiante) => ({
+    id: estudiante.id,
+    nombre: estudiante.nombre,
+    numTareas: conteo.get(estudiante.id) ?? 0,
+    disponibilidadTexto: (porPerfil.get(estudiante.id) ?? []).join(", ") || "Sin horario hoy",
+  }));
+}

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { connection } from "next/server";
 
 import { Insignia } from "@/components/ui-i2h/Insignia";
 import { listarTareasTarjeta } from "@/lib/tareas/consultas";
@@ -7,6 +8,7 @@ const FOCO =
   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foco";
 
 export default async function PaginaTareas() {
+  await connection();
   const tareas = await listarTareasTarjeta();
 
   return (

@@ -74,9 +74,10 @@ export function aTareaTarjeta(
 }
 
 export async function listarTareasTarjeta(
-  ahora = new Date(),
+  ahora?: Date,
 ): Promise<TareaTarjeta[]> {
   const supabase = await crearClienteServidor();
+  const instante = ahora ?? new Date();
   const { data: filas, error } = await supabase
     .from("tareas_vista")
     .select(COLUMNAS_VISTA)
@@ -126,16 +127,21 @@ export async function listarTareasTarjeta(
 
   return filas
     .map((fila) =>
-      aTareaTarjeta(fila, fila.id ? (porTarea.get(fila.id) ?? []) : [], ahora),
+      aTareaTarjeta(
+        fila,
+        fila.id ? (porTarea.get(fila.id) ?? []) : [],
+        instante,
+      ),
     )
     .filter((tarea): tarea is TareaTarjeta => tarea !== null);
 }
 
 export async function listarOpcionesResponsables(
-  ahora = new Date(),
+  ahora?: Date,
 ): Promise<OpcionResponsable[]> {
   const supabase = await crearClienteServidor();
-  const dia = fechaEnEcuador(ahora);
+  const instante = ahora ?? new Date();
+  const dia = fechaEnEcuador(instante);
   const { data: estudiantes, error } = await supabase
     .from("perfiles")
     .select("id, nombre")

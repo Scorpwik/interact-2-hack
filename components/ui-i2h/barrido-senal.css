@@ -1,0 +1,20 @@
+@keyframes barrido-senal {
+  from {
+    transform: translateX(-8%);
+    opacity: 0.5;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.barrido-senal {
+  animation: barrido-senal var(--mov-barrido) var(--curva-barrido) 1 both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .barrido-senal {
+    animation: none;
+  }
+}

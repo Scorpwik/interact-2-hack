@@ -64,7 +64,7 @@ Cada paso tiene un responsable fijo y una ronda (PLAN.md, sección 4), así que 
 
 - Ronda 11 · **P19** · Tiempo real y aviso «por vencer» dentro de la herramienta · Joshua · `feat/tiempo-real` — hecho
 
-- Ronda 11 · **P33** · Prueba de reglas de negocio en la vista previa · Raymond · `docs/prueba-reglas` — pendiente
+- Ronda 11 · **P33** · Prueba de reglas de negocio en la vista previa · Raymond · `docs/prueba-reglas` — hecho
 
 - Ronda 12 · **P20** · Tablero completo y panel de estudiantes conectado · Joshua · `feat/tablero-filtros-panel` — hecho
 

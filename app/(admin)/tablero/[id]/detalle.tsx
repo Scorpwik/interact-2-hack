@@ -4,6 +4,8 @@ import { useMemo, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 
 import { avisar } from "@/components/ui-i2h/Avisos";
+import { Boton } from "@/components/ui-i2h/Boton";
+import { DialogoConfirmar } from "@/components/ui-i2h/DialogoConfirmar";
 import { HistorialEjecucion } from "@/components/ui-i2h/HistorialEjecucion";
 import { useEnLinea } from "@/components/layout/use-en-linea";
 import { DetalleTareaVista } from "@/components/pantallas/DetalleTareaVista";
@@ -12,6 +14,7 @@ import {
   marcarPaso,
 } from "@/lib/ejecucion/acciones";
 import { motivoCompletar } from "@/lib/ejecucion/motivo";
+import { reabrirTarea } from "@/lib/tareas/reabrir";
 import type { EventoEjecucion, PasoVista, TareaDetalle } from "@/lib/tipos";
 
 export function DetalleTableroCliente({
@@ -28,6 +31,7 @@ export function DetalleTableroCliente({
   const [pasos, setPasos] = useState<PasoVista[]>(inicial.pasos);
   const [observacion, setObservacion] = useState("");
   const [pendiente, startTransition] = useTransition();
+  const [confirmarReabrir, setConfirmarReabrir] = useState(false);
 
   const completada = inicial.estado === "completada";
   const soloLectura = completada || !esResponsable;
@@ -99,6 +103,36 @@ export function DetalleTableroCliente({
           pendiente ? "Guardando" : soloLectura ? "Solo lectura" : motivo
         }
         soloLectura={soloLectura}
+      />
+      {completada ? (
+        <Boton
+          variante="secundario"
+          onClick={() => setConfirmarReabrir(true)}
+        >
+          Reabrir tarea
+        </Boton>
+      ) : null}
+      <DialogoConfirmar
+        abierto={confirmarReabrir}
+        titulo="Reabrir esta tarea"
+        mensaje="Los pasos marcados se conservan. La tarea deja de estar completada."
+        textoConfirmar="Reabrir"
+        variante="primario"
+        onCancelar={() => setConfirmarReabrir(false)}
+        onConfirmar={() => {
+          setConfirmarReabrir(false);
+          startTransition(() => {
+            void (async () => {
+              const resultado = await reabrirTarea(inicial.id);
+              if (!resultado.ok) {
+                avisar({ variante: "error", mensaje: resultado.error });
+                return;
+              }
+              avisar({ variante: "confirmacion", mensaje: "Tarea reabierta." });
+              router.refresh();
+            })();
+          });
+        }}
       />
       <section className="flex flex-col gap-esp-3">
         <h2 className="font-display text-h2 font-bold uppercase">Historial</h2>

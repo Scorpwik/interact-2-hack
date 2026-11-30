@@ -58,7 +58,7 @@ Cada paso tiene un responsable fijo y una ronda (PLAN.md, sección 4), así que 
 
 - Ronda 9 · **P31** · Componentes de reasignación e historial de ejecución · Raymond · `feat/ui-reasignacion-historial` — hecho
 
-- Ronda 10 · **P17** · Disponibilidad, urgentes y reasignación · Joshua · `feat/asignacion-urgentes` — pendiente
+- Ronda 10 · **P17** · Disponibilidad, urgentes y reasignación · Joshua · `feat/asignacion-urgentes` — hecho
 
 - Ronda 10 · **P21** · Datos de demo y README · Raymond · `feat/datos-demo` — hecho
 

@@ -6,9 +6,9 @@ import { useRouter } from "next/navigation";
 import { avisar } from "@/components/ui-i2h/Avisos";
 import { Boton } from "@/components/ui-i2h/Boton";
 import { FormularioTareaVista } from "@/components/pantallas/FormularioTareaVista";
+import { EliminarTareaBoton } from "@/app/(admin)/tareas/[id]/editar/eliminar-boton";
 import {
   editarTarea,
-  eliminarTarea,
   liberarBloqueo,
   renovarBloqueo,
   type ValoresEdicion,
@@ -29,7 +29,6 @@ export function FormularioEditarTarea({
   const router = useRouter();
   const [errores, setErrores] = useState<Record<string, string>>({});
   const [cargando, setCargando] = useState(false);
-  const [confirmar, setConfirmar] = useState(false);
 
   useEffect(() => {
     const id = window.setInterval(() => {
@@ -41,18 +40,6 @@ export function FormularioEditarTarea({
   async function cancelar() {
     await liberarBloqueo(tareaId);
     router.push("/tareas");
-  }
-
-  async function borrar() {
-    const resultado = await eliminarTarea(tareaId);
-    if (!resultado.ok) {
-      avisar({ variante: "bloqueo", mensaje: resultado.error });
-      setConfirmar(false);
-      return;
-    }
-    avisar({ variante: "confirmacion", mensaje: "Tarea eliminada." });
-    router.push("/tareas");
-    router.refresh();
   }
 
   return (
@@ -84,33 +71,7 @@ export function FormularioEditarTarea({
       <Boton variante="secundario" type="button" onClick={() => void cancelar()}>
         Cancelar y liberar
       </Boton>
-      {puedeEliminar ? (
-        confirmar ? (
-          <div className="flex flex-col gap-esp-3 border-2 border-error p-esp-4">
-            <p className="font-texto text-cuerpo">
-              ¿Eliminar esta tarea? No se puede deshacer.
-            </p>
-            <Boton variante="peligro" type="button" onClick={() => void borrar()}>
-              Eliminar
-            </Boton>
-            <Boton
-              variante="secundario"
-              type="button"
-              onClick={() => setConfirmar(false)}
-            >
-              No eliminar
-            </Boton>
-          </div>
-        ) : (
-          <Boton
-            variante="peligro"
-            type="button"
-            onClick={() => setConfirmar(true)}
-          >
-            Eliminar tarea
-          </Boton>
-        )
-      ) : null}
+      {puedeEliminar ? <EliminarTareaBoton tareaId={tareaId} /> : null}
     </div>
   );
 }

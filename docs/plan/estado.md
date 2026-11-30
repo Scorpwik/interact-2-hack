@@ -64,7 +64,7 @@ Cada paso tiene un responsable fijo y una ronda (PLAN.md, sección 4), así que 
 
 - Ronda 11 · **P19** · Tiempo real y aviso «por vencer» dentro de la herramienta · Joshua · `feat/tiempo-real` — hecho
 
-- Ronda 11 · **P33** · Prueba de reglas de negocio en la vista previa · Raymond · `docs/prueba-reglas` — pendiente
+- Ronda 11 · **P33** · Prueba de reglas de negocio en la vista previa · Raymond · `docs/prueba-reglas` — hecho
 
 - Ronda 12 · **P20** · Tablero completo y panel de estudiantes conectado · Joshua · `feat/tablero-filtros-panel` — hecho
 
@@ -74,7 +74,7 @@ Cada paso tiene un responsable fijo y una ronda (PLAN.md, sección 4), así que 
 
 - Ronda 13 · **P23** · SH6 y SH5: historial de completadas y horas que le quedan · Joshua · `feat/panel-historial` — hecho
 
-- Ronda 13 · **P32** · Pantallas de recuperar contraseña y permiso de avisos · Raymond · `feat/ui-recuperar-avisos` — pendiente
+- Ronda 13 · **P32** · Pantallas de recuperar contraseña y permiso de avisos · Raymond · `feat/ui-recuperar-avisos` — hecho
 
 - Ronda 14 · **P24** · SH4: reabrir una tarea completada · Joshua · `feat/reabrir` — pendiente
 

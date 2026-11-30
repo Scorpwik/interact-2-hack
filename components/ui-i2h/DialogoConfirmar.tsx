@@ -37,7 +37,7 @@ export function DialogoConfirmar({
     >
       <DialogContent
         showCloseButton={false}
-        className="rounded-none shadow-[var(--sombra-flotante)]"
+        className="rounded-none shadow-[var(--sombra-flotante)] sm:rounded-none [&]:rounded-none"
       >
         <DialogHeader>
           <DialogTitle className="font-display text-h2 font-black uppercase">

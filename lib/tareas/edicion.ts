@@ -2,6 +2,10 @@
 
 import { revalidatePath } from "next/cache";
 
+import {
+  asegurarDisponibles,
+  asignarTodosLosEstudiantes,
+} from "@/lib/asignacion/servidor";
 import { obtenerPerfilActual } from "@/lib/auth/sesion";
 import { crearClienteServidor } from "@/lib/supabase/servidor";
 import { listarOpcionesResponsables } from "@/lib/tareas/consultas";
@@ -195,12 +199,29 @@ export async function editarTarea(
   if (puedeAgregarResponsables(estado, marcados)) {
     const ids = formData.getAll("responsables").map((valor) => String(valor));
     const supabase = await crearClienteServidor();
+    const { data: tarea } = await supabase
+      .from("tareas")
+      .select("vence_en, urgente")
+      .eq("id", tareaId)
+      .maybeSingle();
+    if (!tarea) return { ok: false, error: "Esa tarea no existe." };
+    const disponibles = await asegurarDisponibles(
+      supabase,
+      ids,
+      new Date(tarea.vence_en),
+      tarea.urgente,
+    );
+    if (!disponibles.ok) return { ok: false, error: disponibles.error };
     if (ids.length > 0) {
       const { error } = await supabase.from("responsables").upsert(
         ids.map((perfilId) => ({ tarea: tareaId, perfil: perfilId })),
         { onConflict: "tarea,perfil" },
       );
       if (error) return { ok: false, error: "No se pudieron guardar los responsables." };
+    }
+    if (tarea.urgente) {
+      const urgente = await asignarTodosLosEstudiantes(supabase, tareaId);
+      if (!urgente.ok) return { ok: false, error: urgente.error };
     }
     await liberarBloqueo(tareaId);
     revalidatePath("/tareas");
@@ -219,6 +240,13 @@ export async function editarTarea(
 
   const supabase = await crearClienteServidor();
   const { datos, venceEn } = validado;
+  const disponibles = await asegurarDisponibles(
+    supabase,
+    datos.responsables,
+    venceEn,
+    datos.urgente,
+  );
+  if (!disponibles.ok) return { ok: false, error: disponibles.error };
   const { error: errorTarea } = await supabase
     .from("tareas")
     .update({
@@ -247,6 +275,11 @@ export async function editarTarea(
       datos.responsables.map((perfilId) => ({ tarea: tareaId, perfil: perfilId })),
     );
     if (errorResp) return { ok: false, error: "No se pudieron guardar los responsables." };
+  }
+
+  if (datos.urgente) {
+    const urgente = await asignarTodosLosEstudiantes(supabase, tareaId);
+    if (!urgente.ok) return { ok: false, error: urgente.error };
   }
 
   await liberarBloqueo(tareaId);

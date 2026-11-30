@@ -2,7 +2,10 @@
 
 import { revalidatePath } from "next/cache";
 
-import { asegurarDisponibles } from "@/lib/asignacion/servidor";
+import {
+  asegurarDisponibles,
+  asignarTodosLosEstudiantes,
+} from "@/lib/asignacion/servidor";
 import { obtenerPerfilActual } from "@/lib/auth/sesion";
 import { crearClienteServidor } from "@/lib/supabase/servidor";
 import { validarTareaNueva } from "@/lib/tareas/validacion";
@@ -83,6 +86,14 @@ export async function crearTarea(
     if (errorResponsables) {
       await supabase.from("tareas").delete().eq("id", tarea.id);
       return { ok: false, error: "No se pudieron guardar los responsables." };
+    }
+  }
+
+  if (datos.urgente) {
+    const urgente = await asignarTodosLosEstudiantes(supabase, tarea.id);
+    if (!urgente.ok) {
+      await supabase.from("tareas").delete().eq("id", tarea.id);
+      return { ok: false, error: urgente.error };
     }
   }
 

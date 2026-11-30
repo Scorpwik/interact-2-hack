@@ -2,7 +2,10 @@
 
 import { revalidatePath } from "next/cache";
 
-import { asegurarDisponibles } from "@/lib/asignacion/servidor";
+import {
+  asegurarDisponibles,
+  asignarTodosLosEstudiantes,
+} from "@/lib/asignacion/servidor";
 import { obtenerPerfilActual } from "@/lib/auth/sesion";
 import { crearClienteServidor } from "@/lib/supabase/servidor";
 import { listarOpcionesResponsables } from "@/lib/tareas/consultas";
@@ -216,6 +219,10 @@ export async function editarTarea(
       );
       if (error) return { ok: false, error: "No se pudieron guardar los responsables." };
     }
+    if (tarea.urgente) {
+      const urgente = await asignarTodosLosEstudiantes(supabase, tareaId);
+      if (!urgente.ok) return { ok: false, error: urgente.error };
+    }
     await liberarBloqueo(tareaId);
     revalidatePath("/tareas");
     revalidatePath("/tablero");
@@ -268,6 +275,11 @@ export async function editarTarea(
       datos.responsables.map((perfilId) => ({ tarea: tareaId, perfil: perfilId })),
     );
     if (errorResp) return { ok: false, error: "No se pudieron guardar los responsables." };
+  }
+
+  if (datos.urgente) {
+    const urgente = await asignarTodosLosEstudiantes(supabase, tareaId);
+    if (!urgente.ok) return { ok: false, error: urgente.error };
   }
 
   await liberarBloqueo(tareaId);

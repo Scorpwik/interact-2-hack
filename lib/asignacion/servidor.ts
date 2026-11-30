@@ -45,3 +45,57 @@ export async function asegurarDisponibles(
   return { ok: true };
 }
 
+type RpcError = { message: string };
+
+type ClienteRpc = {
+  rpc(
+    fn: string,
+    args?: Record<string, unknown>,
+  ): PromiseLike<{ error: RpcError | null }>;
+};
+
+function mensajeRpc(error: RpcError | null, respaldo: string): string {
+  if (!error?.message) return respaldo;
+  return error.message.split("\n")[0]?.trim() || respaldo;
+}
+
+export async function asignarTodosLosEstudiantes(
+  supabase: Cliente,
+  tareaId: string,
+): Promise<{ ok: true } | { ok: false; error: string }> {
+  const { error } = await (supabase as unknown as ClienteRpc).rpc(
+    "asignar_todos_estudiantes",
+    { p_tarea: tareaId },
+  );
+  if (error) {
+    return {
+      ok: false,
+      error: mensajeRpc(error, "No se pudo marcar la tarea como urgente."),
+    };
+  }
+  return { ok: true };
+}
+
+export async function ejecutarReasignacion(
+  supabase: Cliente,
+  tareaId: string,
+  venceEn: Date,
+  responsables: string[],
+): Promise<{ ok: true } | { ok: false; error: string }> {
+  const { error } = await (supabase as unknown as ClienteRpc).rpc(
+    "reasignar_tarea",
+    {
+      p_tarea: tareaId,
+      p_vence: venceEn.toISOString(),
+      p_responsables: responsables,
+    },
+  );
+  if (error) {
+    return {
+      ok: false,
+      error: mensajeRpc(error, "No se pudo reasignar la tarea."),
+    };
+  }
+  return { ok: true };
+}
+

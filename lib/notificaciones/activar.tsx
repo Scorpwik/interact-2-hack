@@ -1,48 +1,53 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 
 import { AvisoActivarAvisos } from "@/components/ui-i2h/AvisoActivarAvisos";
 
 type EstadoAviso = "pedir" | "activado" | "bloqueado";
 
-function estadoDePermiso(permiso: NotificationPermission): EstadoAviso {
+function estadoDePermiso(permiso: NotificationPermission | "default"): EstadoAviso {
   if (permiso === "granted") return "activado";
   if (permiso === "denied") return "bloqueado";
   return "pedir";
 }
 
+function leerPermiso(): NotificationPermission | "default" {
+  if (typeof Notification === "undefined") return "denied";
+  return Notification.permission;
+}
+
 export function ActivarAvisosCliente() {
-  const [estado, setEstado] = useState<EstadoAviso>("pedir");
-  const [visible, setVisible] = useState(false);
-
-  useEffect(() => {
-    if (typeof window === "undefined" || !("Notification" in window)) return;
-    setVisible(true);
-    setEstado(estadoDePermiso(Notification.permission));
-  }, []);
-
-  if (!visible) return null;
+  const permiso = useSyncExternalStore(
+    () => () => undefined,
+    leerPermiso,
+    () => "default" as const,
+  );
+  const [estado, setEstado] = useState<EstadoAviso>(() =>
+    estadoDePermiso(permiso),
+  );
 
   return (
     <div className="mx-auto w-full max-w-5xl px-esp-4 pt-esp-3">
       <AvisoActivarAvisos
-        estado={estado}
+        estado={estado === "pedir" ? estadoDePermiso(permiso) : estado}
         onActivar={() => {
           void (async () => {
             if (!("serviceWorker" in navigator) || !("PushManager" in window)) {
               setEstado("bloqueado");
               return;
             }
-            const permiso = await Notification.requestPermission();
-            setEstado(estadoDePermiso(permiso));
-            if (permiso !== "granted") return;
+            const concedido = await Notification.requestPermission();
+            setEstado(estadoDePermiso(concedido));
+            if (concedido !== "granted") return;
             const clave = process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY;
             await navigator.serviceWorker.register("/sw.js");
             const registro = await navigator.serviceWorker.ready;
             if (!clave) return;
             const relleno = "=".repeat((4 - (clave.length % 4)) % 4);
-            const binario = atob(clave.replace(/-/g, "+").replace(/_/g, "/") + relleno);
+            const binario = atob(
+              clave.replace(/-/g, "+").replace(/_/g, "/") + relleno,
+            );
             const bytes = new Uint8Array(binario.length);
             for (let i = 0; i < binario.length; i += 1) {
               bytes[i] = binario.charCodeAt(i);

@@ -73,20 +73,20 @@ export async function listarMisTareas(perfilId: string): Promise<{
     }
   }
 
-  const tarjetas = (filas ?? [])
-    .map((fila) => {
-      const tarjeta = aTareaTarjeta(
-        fila,
-        fila.id ? (porTarea.get(fila.id) ?? []) : [],
-        ahora,
-      );
-      if (!tarjeta) return null;
-      return {
-        ...tarjeta,
-        completadaEn: fila.completada_en ?? undefined,
-      };
-    })
-    .filter((tarea): tarea is TareaTarjeta => tarea !== null);
+  const tarjetas: TareaTarjeta[] = [];
+  for (const fila of filas ?? []) {
+    const tarjeta = aTareaTarjeta(
+      fila,
+      fila.id ? (porTarea.get(fila.id) ?? []) : [],
+      ahora,
+    );
+    if (!tarjeta) continue;
+    tarjetas.push(
+      fila.completada_en
+        ? { ...tarjeta, completadaEn: fila.completada_en }
+        : tarjeta,
+    );
+  }
 
   const propias = tarjetas.filter(
     (tarea) =>

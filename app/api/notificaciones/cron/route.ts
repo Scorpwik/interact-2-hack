@@ -1,0 +1,68 @@
+import { NextResponse } from "next/server";
+
+import { enviarPush } from "@/lib/notificaciones/enviar";
+import { crearClienteAdmin } from "@/lib/supabase/admin";
+
+export const dynamic = "force-dynamic";
+
+export async function GET(peticion: Request) {
+  const secreto = process.env.CRON_SECRET;
+  const auth = peticion.headers.get("authorization");
+  const cronVercel = peticion.headers.get("x-vercel-cron") === "1";
+  if (!cronVercel && (!secreto || auth !== `Bearer ${secreto}`)) {
+    return NextResponse.json({ ok: false }, { status: 401 });
+  }
+
+  const admin = crearClienteAdmin();
+  const { data: filas } = await admin
+    .from("tareas_vista")
+    .select("id, nombre, por_vencer, responsables_total, urgente")
+    .eq("por_vencer", true);
+
+  const { data: suscripciones } = await admin
+    .from("suscripciones_push")
+    .select("id, perfil, endpoint");
+
+  const { data: perfiles } = await admin
+    .from("perfiles")
+    .select("id, rol");
+  const rolDe = new Map((perfiles ?? []).map((p) => [p.id, p.rol]));
+
+  const { data: responsables } = await admin
+    .from("responsables")
+    .select("tarea, perfil");
+  const porTarea = new Map<string, Set<string>>();
+  for (const fila of responsables ?? []) {
+    const set = porTarea.get(fila.tarea) ?? new Set();
+    set.add(fila.perfil);
+    porTarea.set(fila.tarea, set);
+  }
+
+  let enviados = 0;
+  for (const tarea of filas ?? []) {
+    if (!tarea.id || !tarea.nombre) continue;
+    const asignados = porTarea.get(tarea.id) ?? new Set();
+    for (const sub of suscripciones ?? []) {
+      const rol = rolDe.get(sub.perfil);
+      const esAdmin = rol === "admin";
+      const esResponsable = asignados.has(sub.perfil) || Boolean(tarea.urgente);
+      if (!esAdmin && !esResponsable) continue;
+      if (!esAdmin && (tarea.responsables_total ?? 0) === 0) continue;
+
+      const { error } = await admin.from("avisos_por_vencer_enviados").insert({
+        tarea: tarea.id,
+        suscripcion: sub.id,
+      });
+      if (error) continue;
+
+      const cuerpo = `⧗ "${tarea.nombre}" vence en 60 min`;
+      const ok = await enviarPush({
+        endpoint: sub.endpoint,
+        cuerpo,
+      });
+      if (ok) enviados += 1;
+    }
+  }
+
+  return NextResponse.json({ ok: true, enviados });
+}

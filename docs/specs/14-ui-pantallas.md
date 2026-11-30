@@ -1,0 +1,39 @@
+# 14 · Pantallas de usuarios, estudiantes, perfil y completadas
+
+**Paso:** P13 · **Rama:** `feat/ui-pantallas` · **Dueño:** Raymond Portilla · **Estado:** lista
+
+## 1. Objetivo
+
+Filas, editor de disponibilidad, diálogo de confirmación, estados vacío y cargando, y las vistas de usuarios, estudiantes, perfil y completadas.
+
+## 2. Requisitos que cubre
+
+| Requisito | Fuente | Cómo se cumple |
+| --- | --- | --- |
+| Super administrador fijo | R3 | `FilaUsuario` sin eliminar ni cambiar contraseña |
+| Gestión de usuarios | M3, R4, R28 | `FormularioUsuarioVista` y `EditorDisponibilidad` |
+| Panel de estudiantes | R36, M13 | `FilaEstudiante` con tareas y «Sin tareas» |
+| Perfil y contraseña | R5, M2 | `PerfilVista` |
+| Completadas | R34 | `CompletadasVista` solo lectura |
+| Confirmación | DESIGN.md §5.6 | `DialogoConfirmar` sobre el dialog de shadcn |
+
+## 3. Fuera de alcance
+
+Acciones de servidor (P14). Horas que le quedan (SH5).
+
+## 4. Diseño técnico
+
+Props de `01-contratos-ui.md`. `EditorDisponibilidad` usa `bloques` y `onChange`. [SUPUESTO] `dias?: string[]` del prompt no está en el contrato; los días se escriben en el campo `dia`.
+
+## 5. Casos y bordes
+
+- `esSuperAdmin`: texto «Fijo · no se puede eliminar».
+- `numTareas === 0`: «Sin tareas» en ámbar.
+
+## 6. Supuestos y preguntas
+
+- [SUPUESTO] `dias` opcional; se pide al contrato si hace falta.
+
+## 7. Cómo se verifica
+
+- `/catalogo` en 390 y 1280 px con teclado. lint, typecheck, build.

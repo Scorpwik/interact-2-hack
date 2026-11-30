@@ -14,6 +14,13 @@ import {
   avisar,
 } from "@/components/ui-i2h";
 import { FormularioTareaVista } from "@/components/pantallas/FormularioTareaVista";
+import { CompletadasVista } from "@/components/pantallas/CompletadasVista";
+import { EstudiantesVista } from "@/components/pantallas/EstudiantesVista";
+import { FormularioUsuarioVista } from "@/components/pantallas/FormularioUsuarioVista";
+import { PerfilVista } from "@/components/pantallas/PerfilVista";
+import { UsuariosVista } from "@/components/pantallas/UsuariosVista";
+import { DialogoConfirmar } from "@/components/ui-i2h/DialogoConfirmar";
+import { EstadoCargando } from "@/components/ui-i2h/EstadoCargando";
 import { TableroVista } from "@/components/pantallas/TableroVista";
 import { DetalleTareaVista } from "@/components/pantallas/DetalleTareaVista";
 import { MisTareasVista } from "@/components/pantallas/MisTareasVista";
@@ -357,7 +364,112 @@ export default function PaginaCatalogo() {
       <Seccion titulo="Tablero">
         <CatalogoTablero />
       </Seccion>
+
+      <Seccion titulo="Usuarios, estudiantes, perfil y completadas">
+        <CatalogoPantallas />
+      </Seccion>
     </main>
+  );
+}
+
+function CatalogoPantallas() {
+  const [dialogo, setDialogo] = useState(false);
+
+  return (
+    <div className="flex flex-col gap-esp-8">
+      <UsuariosVista
+        usuarios={[
+          {
+            id: "super",
+            nombre: "Super administrador",
+            correo: "superadmin@example.com",
+            telefono: "099 000 0000",
+            rol: "admin",
+            esSuperAdmin: true,
+          },
+          {
+            id: "mateo",
+            nombre: "Mateo Cruz",
+            correo: "mateo.cruz@example.com",
+            telefono: "099 000 0001",
+            rol: "admin",
+            esSuperAdmin: false,
+          },
+        ]}
+        onEditar={() => undefined}
+        onEliminar={() => setDialogo(true)}
+        onCambiarContrasena={() => undefined}
+      />
+      <FormularioUsuarioVista
+        modo="crear"
+        valores={{
+          nombre: "",
+          correo: "",
+          telefono: "",
+          rol: "estudiante",
+          contrasena: "",
+          bloques: [{ dia: "2026-12-02", desde: "08:00", hasta: "18:00" }],
+        }}
+        errores={{}}
+        accion={ACCION_CATALOGO}
+      />
+      <EstudiantesVista
+        estudiantes={[
+          {
+            id: "ana",
+            nombre: "Ana Torres",
+            numTareas: 3,
+            disponibilidadTexto: "Sáb 20 · 08:00–18:00",
+          },
+          {
+            id: "luis",
+            nombre: "Luis Mena",
+            numTareas: 0,
+            disponibilidadTexto: "Sáb 20 · 08:00–14:00",
+          },
+        ]}
+      />
+      <PerfilVista
+        perfil={{
+          id: "ana",
+          nombre: "Ana Torres",
+          correo: "ana.torres@example.com",
+          telefono: "099 000 0002",
+          rol: "estudiante",
+          esSuperAdmin: false,
+        }}
+        accionCambiarContrasena={ACCION_CATALOGO}
+      />
+      <CompletadasVista
+        tareas={[
+          {
+            ...TAREA_SALA3,
+            id: "proyector-2",
+            nombre: "Revisar el proyector del teatro",
+            estado: "completada",
+            marcas: [],
+            temporizador: { palabra: "Completada", valor: "09:12", tono: "listo" },
+            pasosMarcados: 3,
+            pasosTotal: 3,
+            completadaPor: "Ana Torres",
+            completadaEn: "09:12",
+          },
+        ]}
+      />
+      <EstadoCargando filas={3} />
+      <Boton variante="peligro" onClick={() => setDialogo(true)}>
+        Abrir confirmación
+      </Boton>
+      <DialogoConfirmar
+        abierto={dialogo}
+        titulo="Eliminar usuario"
+        mensaje="Vas a eliminar a esta persona. Confirma para seguir."
+        textoConfirmar="Eliminar"
+        variante="peligro"
+        onConfirmar={() => setDialogo(false)}
+        onCancelar={() => setDialogo(false)}
+      />
+    </div>
   );
 }
 

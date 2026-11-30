@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState, useTransition } from "react";
+import { useEffect, useMemo, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 
 import { avisar } from "@/components/ui-i2h/Avisos";
@@ -11,6 +11,7 @@ import { useEnLinea } from "@/components/layout/use-en-linea";
 import {
   completarTarea,
   marcarPaso,
+  registrarPresencia,
 } from "@/lib/ejecucion/acciones";
 import { motivoCompletar } from "@/lib/ejecucion/motivo";
 import type { PasoVista, TareaDetalle } from "@/lib/tipos";
@@ -31,7 +32,17 @@ export function DetalleTareaCliente({
   const [observacion, setObservacion] = useState("");
   const [pendiente, startTransition] = useTransition();
 
+  useEffect(() => {
+    if (!esResponsable || inicial.estado === "completada") return;
+    void registrarPresencia(inicial.id);
+    const id = window.setInterval(() => {
+      void registrarPresencia(inicial.id);
+    }, 60 * 1000);
+    return () => window.clearInterval(id);
+  }, [esResponsable, inicial.id, inicial.estado]);
+
   const completada = inicial.estado === "completada";
+  const vencida = inicial.estado === "vencida";
   const soloLectura = completada || !esResponsable;
   const sinConexion = !enLinea;
   const motivo = useMemo(
@@ -52,7 +63,16 @@ export function DetalleTareaCliente({
     const resultado = await marcarPaso(paso.id, siguiente, inicial.id);
     if (!resultado.ok) {
       setPasos(anteriores);
-      avisar({ variante: "error", mensaje: resultado.error });
+      avisar({
+        variante: resultado.tareaAbiertaId ? "tarea_abierta" : "error",
+        mensaje: resultado.error,
+        accion: resultado.tareaAbiertaId
+          ? {
+              texto: "Ir a esa tarea",
+              href: `/tarea/${resultado.tareaAbiertaId}`,
+            }
+          : undefined,
+      });
       return;
     }
     avisar({ variante: "confirmacion", mensaje: "Paso guardado." });
@@ -87,6 +107,11 @@ export function DetalleTareaCliente({
             <Insignia key={marca} tipo={marca} />
           ))}
         </div>
+        {vencida && esResponsable ? (
+          <p className="font-texto text-cuerpo text-aviso">
+            Se venció. Si la completas ahora, quedará Fuera de hora.
+          </p>
+        ) : null}
       </div>
       {inicial.descripcion ? (
         <p className="font-texto text-cuerpo">{inicial.descripcion}</p>

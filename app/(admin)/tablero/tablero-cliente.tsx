@@ -2,10 +2,9 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import Link from "next/link";
 
 import { TiempoRealTablero } from "@/app/(admin)/tablero/tiempo-real";
-import { Insignia } from "@/components/ui-i2h/Insignia";
+import { TableroVista } from "@/components/pantallas/TableroVista";
 import { calcularEstado, calcularMarcas } from "@/lib/estados";
 import { temporizador } from "@/lib/tiempo";
 import {
@@ -14,9 +13,6 @@ import {
   type OrdenTablero,
   type TareaTablero,
 } from "@/lib/tablero/agrupar";
-
-const FOCO =
-  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foco";
 
 function recalcular(tareas: TareaTablero[], ahora: Date): TareaTablero[] {
   return tareas.map((tarea) => {
@@ -39,6 +35,13 @@ function recalcular(tareas: TareaTablero[], ahora: Date): TareaTablero[] {
   });
 }
 
+function leerOrden(valor: string | null): OrdenTablero {
+  if (valor === "reciente" || valor === "vencimiento" || valor === "estado") {
+    return valor;
+  }
+  return "estado";
+}
+
 export function TableroCliente({
   inicial,
   perfilId,
@@ -57,7 +60,7 @@ export function TableroCliente({
   }, []);
 
   const porVencer = params.get("porVencer") === "1";
-  const orden = (params.get("orden") === "reciente" ? "reciente" : "vencimiento") satisfies OrdenTablero;
+  const orden = leerOrden(params.get("orden"));
 
   const tareas = useMemo(() => recalcular(inicial, ahora), [inicial, ahora]);
   const totales = useMemo(() => contarTotales(tareas), [tareas]);
@@ -66,99 +69,26 @@ export function TableroCliente({
     [tareas, porVencer, orden],
   );
 
-  function actualizar(siguiente: { porVencer: boolean; orden: OrdenTablero }) {
+  function onCambiar(cambio: { porVencer?: boolean; orden?: string }) {
+    const siguientePorVencer = cambio.porVencer ?? porVencer;
+    const siguienteOrden = leerOrden(cambio.orden ?? orden);
     const query = new URLSearchParams();
-    if (siguiente.porVencer) query.set("porVencer", "1");
-    if (siguiente.orden !== "vencimiento") query.set("orden", siguiente.orden);
+    if (siguientePorVencer) query.set("porVencer", "1");
+    if (siguienteOrden !== "estado") query.set("orden", siguienteOrden);
     const texto = query.toString();
     router.replace(texto ? `${pathname}?${texto}` : pathname);
   }
 
-  const cumplimiento =
-    totales.total === 0
-      ? "0 de 0"
-      : `${totales.completada} de ${totales.total}`;
-
   return (
-    <div className="mx-auto flex w-full max-w-5xl flex-col gap-esp-5">
+    <div className="mx-auto w-full max-w-5xl">
       <TiempoRealTablero perfilId={perfilId} />
-      <h1 className="font-display text-h1 font-black uppercase">Tablero</h1>
-      <p className="font-texto text-cuerpo">
-        Cumplimiento: {cumplimiento} completadas. {totales.por_vencer} por vencer,
-        contadas aparte.
-      </p>
-      <ul className="flex flex-wrap gap-esp-3 font-texto text-meta">
-        <li>Pendiente {totales.pendiente}</li>
-        <li>En ejecución {totales.en_ejecucion}</li>
-        <li>Vencida {totales.vencida}</li>
-        <li>Sin asignar {totales.sin_asignar}</li>
-        <li>Completada {totales.completada}</li>
-      </ul>
-      <div className="flex flex-wrap gap-esp-3">
-        <button
-          type="button"
-          className={`min-h-esp-7 border-2 px-esp-4 font-texto text-boton ${porVencer ? "border-accion text-accion" : "border-borde-control text-texto"} ${FOCO}`}
-          onClick={() => actualizar({ porVencer: !porVencer, orden })}
-        >
-          Por vencer
-        </button>
-        <button
-          type="button"
-          className={`min-h-esp-7 border-2 px-esp-4 font-texto text-boton ${orden === "vencimiento" ? "border-accion text-accion" : "border-borde-control text-texto"} ${FOCO}`}
-          onClick={() => actualizar({ porVencer, orden: "vencimiento" })}
-        >
-          Por cercanía
-        </button>
-        <button
-          type="button"
-          className={`min-h-esp-7 border-2 px-esp-4 font-texto text-boton ${orden === "reciente" ? "border-accion text-accion" : "border-borde-control text-texto"} ${FOCO}`}
-          onClick={() => actualizar({ porVencer, orden: "reciente" })}
-        >
-          Más reciente
-        </button>
-      </div>
-      {grupos.length === 0 ? (
-        <p className="font-texto text-cuerpo text-texto-suave">
-          {porVencer ? "No hay tareas por vencer." : "Todavía no hay tareas."}{" "}
-          <Link href="/tareas/nueva" className={`text-accion ${FOCO}`}>
-            Crear la primera
-          </Link>
-        </p>
-      ) : (
-        grupos.map((grupo) => (
-          <section key={grupo.clave} className="flex flex-col gap-esp-3">
-            <h2 className="font-display text-h2 font-bold uppercase">
-              {grupo.titulo} {grupo.tareas.length}
-            </h2>
-            <ul className="flex flex-col gap-esp-3">
-              {grupo.tareas.map((tarea) => (
-                <li
-                  key={tarea.id}
-                  className="flex flex-col gap-esp-2 border-2 border-borde bg-superficie p-esp-4"
-                >
-                  <p className="font-texto text-cuerpo font-semibold">
-                    {tarea.nombre}
-                  </p>
-                  <p className="font-texto text-meta text-texto-suave">
-                    {tarea.lugar} · {tarea.temporizador.palabra}{" "}
-                    {tarea.temporizador.valor} · {tarea.pasosMarcados} de{" "}
-                    {tarea.pasosTotal}
-                    {tarea.responsables.length > 0
-                      ? ` · ${tarea.responsables.map((p) => p.nombre).join(", ")}`
-                      : ""}
-                  </p>
-                  <div className="flex flex-wrap gap-esp-2">
-                    <Insignia tipo={tarea.estado} />
-                    {tarea.marcas.map((marca) => (
-                      <Insignia key={marca} tipo={marca} />
-                    ))}
-                  </div>
-                </li>
-              ))}
-            </ul>
-          </section>
-        ))
-      )}
+      <TableroVista
+        totales={totales}
+        grupos={grupos}
+        porVencer={porVencer}
+        orden={orden}
+        onCambiar={onCambiar}
+      />
     </div>
   );
 }

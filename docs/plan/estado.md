@@ -50,7 +50,7 @@ Cada paso tiene un responsable fijo y una ronda (PLAN.md, sección 4), así que 
 
 - Ronda 7 · **P18** · Reglas de ejecución: una tarea abierta y terminar una vencida · Joshua · `feat/reglas-ejecucion` — hecho
 
-- Ronda 8 · **P15** · Editar, eliminar y bloqueo «en edición» · Joshua · `feat/edicion-bloqueo` — pendiente
+- Ronda 8 · **P15** · Editar, eliminar y bloqueo «en edición» · Joshua · `feat/edicion-bloqueo` — hecho
 
 - Ronda 8 · **P13** · Pantallas de usuarios, estudiantes, perfil y completadas · Raymond · `feat/ui-pantallas` — pendiente
 

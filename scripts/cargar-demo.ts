@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { createClient, type SupabaseClient } from "@supabase/supabase-js";
+import { createClient, type SupabaseClient, type User } from "@supabase/supabase-js";
 import { z } from "zod";
 
 const MINUTO_MS = 60_000;
@@ -48,6 +48,9 @@ const esquemaDemo = z.object({
   usuarios: z.array(esquemaUsuario).min(1),
   tareas: z.array(esquemaTarea).min(1),
 });
+
+type UsuarioDemo = z.infer<typeof esquemaUsuario>;
+type TareaDemo = z.infer<typeof esquemaTarea>;
 
 function cargarEnvLocal() {
   let texto = "";
@@ -106,6 +109,50 @@ function idDeCorreo(
   return id;
 }
 
+function esSuperAdmin(
+  id: string,
+  correo: string | undefined,
+  correoSuper: string,
+  idsSuper: Set<string>,
+): boolean {
+  if (idsSuper.has(id)) return true;
+  return (correo ?? "").trim().toLowerCase() === correoSuper;
+}
+
+async function listarAuth(admin: SupabaseClient): Promise<User[]> {
+  const usuarios: User[] = [];
+  for (let pagina = 1; ; pagina += 1) {
+    const { data, error } = await admin.auth.admin.listUsers({
+      page: pagina,
+      perPage: 1000,
+    });
+    if (error) salir("No se pudieron listar los usuarios de Auth.");
+    usuarios.push(...data.users);
+    if (data.users.length < 1000) break;
+  }
+  return usuarios;
+}
+
+async function idsSuperAdmin(
+  admin: SupabaseClient,
+  correoSuper: string,
+): Promise<Set<string>> {
+  const ids = new Set<string>();
+  const { data, error } = await admin
+    .from("perfiles")
+    .select("id, correo, es_super_admin");
+  if (error) salir("No se pudieron leer los perfiles.");
+  for (const perfil of data ?? []) {
+    if (
+      perfil.es_super_admin ||
+      perfil.correo.trim().toLowerCase() === correoSuper
+    ) {
+      ids.add(perfil.id);
+    }
+  }
+  return ids;
+}
+
 async function borrarTareas(admin: SupabaseClient) {
   const { error } = await admin
     .from("tareas")
@@ -114,68 +161,129 @@ async function borrarTareas(admin: SupabaseClient) {
   if (error) salir("No se pudieron borrar las tareas de demo anteriores.");
 }
 
-async function borrarUsuariosDeDemo(
-  admin: SupabaseClient,
-  correoSuper: string,
-) {
-  const { data: perfiles, error } = await admin
-    .from("perfiles")
-    .select("id, correo, es_super_admin");
-  if (error) salir("No se pudieron leer los perfiles.");
-
-  for (const perfil of perfiles ?? []) {
-    const correo = perfil.correo.trim().toLowerCase();
-    if (perfil.es_super_admin || correo === correoSuper) continue;
-    const { error: errorBorrar } = await admin.auth.admin.deleteUser(perfil.id);
-    if (errorBorrar) salir(`No se pudo borrar el usuario de demo ${correo}.`);
-  }
+async function borrarDisponibilidades(admin: SupabaseClient, perfil: string) {
+  const { error } = await admin
+    .from("disponibilidades")
+    .delete()
+    .eq("perfil", perfil);
+  if (error) salir("No se pudo reemplazar la disponibilidad de un usuario de demo.");
 }
 
-async function crearUsuarios(
+async function guardarDisponibilidades(
   admin: SupabaseClient,
-  usuarios: z.infer<typeof esquemaUsuario>[],
+  perfil: string,
+  usuario: UsuarioDemo,
   ahora: Date,
+) {
+  await borrarDisponibilidades(admin, perfil);
+  if (usuario.disponibilidades.length === 0) return;
+  const { error } = await admin.from("disponibilidades").insert(
+    usuario.disponibilidades.map((bloque) => ({
+      perfil,
+      dia: fechaDiaRelativo(ahora, bloque.diaRelativo),
+      desde: bloque.desde,
+      hasta: bloque.hasta,
+    })),
+  );
+  if (error) salir("No se pudo crear la disponibilidad de un usuario de demo.");
+}
+
+async function upsertPerfil(
+  admin: SupabaseClient,
+  id: string,
+  usuario: UsuarioDemo,
+  correo: string,
+) {
+  const { data: existente, error: errorLeer } = await admin
+    .from("perfiles")
+    .select("id")
+    .eq("id", id)
+    .maybeSingle();
+  if (errorLeer) salir("No se pudo leer un perfil de demo.");
+
+  const fila = {
+    id,
+    nombre: usuario.nombre,
+    correo,
+    telefono: usuario.telefono,
+    rol: usuario.rol,
+    es_super_admin: false,
+  };
+
+  if (existente) {
+    const { error } = await admin.from("perfiles").update({
+      nombre: fila.nombre,
+      correo: fila.correo,
+      telefono: fila.telefono,
+      rol: fila.rol,
+      es_super_admin: false,
+    }).eq("id", id);
+    if (error) salir("No se pudo actualizar un perfil de demo.");
+    return;
+  }
+
+  const { error } = await admin.from("perfiles").insert(fila);
+  if (error) salir("No se pudo crear un perfil de demo.");
+}
+
+async function sincronizarUsuarios(
+  admin: SupabaseClient,
+  usuarios: UsuarioDemo[],
+  ahora: Date,
+  correoSuper: string,
+  idsSuper: Set<string>,
 ): Promise<{ ids: Map<string, string>; nombres: Map<string, string> }> {
+  const correosDemo = new Set(
+    usuarios.map((usuario) => usuario.correo.trim().toLowerCase()),
+  );
+  const auth = await listarAuth(admin);
+  const porCorreo = new Map<string, User>();
+  for (const user of auth) {
+    const correo = user.email?.trim().toLowerCase();
+    if (correo) porCorreo.set(correo, user);
+  }
+
+  for (const user of auth) {
+    const correo = user.email?.trim().toLowerCase() ?? "";
+    if (esSuperAdmin(user.id, correo, correoSuper, idsSuper)) continue;
+    if (!correo.endsWith("@example.com")) continue;
+    if (correosDemo.has(correo)) continue;
+    const { error } = await admin.auth.admin.deleteUser(user.id);
+    if (error) salir("No se pudo borrar un usuario de demo anterior.");
+  }
+
   const ids = new Map<string, string>();
   const nombres = new Map<string, string>();
 
   for (const usuario of usuarios) {
     const correo = usuario.correo.trim().toLowerCase();
-    const { data: creado, error: errorCrear } = await admin.auth.admin.createUser({
-      email: correo,
-      password: usuario.contrasena,
-      email_confirm: true,
-    });
-    const id = creado.user?.id;
-    if (!id || errorCrear) {
-      salir(`No se pudo crear el usuario ${correo}.`);
+    if (correo === correoSuper) {
+      salir("El JSON de demo no puede incluir al super administrador.");
+    }
+    const ya = porCorreo.get(correo);
+    if (ya && esSuperAdmin(ya.id, correo, correoSuper, idsSuper)) {
+      salir("El JSON de demo no puede incluir al super administrador.");
     }
 
-    const { error: errorPerfil } = await admin.from("perfiles").insert({
-      id,
-      nombre: usuario.nombre,
-      correo,
-      telefono: usuario.telefono,
-      rol: usuario.rol,
-      es_super_admin: false,
-    });
-    if (errorPerfil) salir(`No se pudo crear el perfil de ${correo}.`);
-
-    if (usuario.disponibilidades.length > 0) {
-      const filas = usuario.disponibilidades.map((bloque) => ({
-        perfil: id,
-        dia: fechaDiaRelativo(ahora, bloque.diaRelativo),
-        desde: bloque.desde,
-        hasta: bloque.hasta,
-      }));
-      const { error: errorDisp } = await admin
-        .from("disponibilidades")
-        .insert(filas);
-      if (errorDisp) {
-        salir(`No se pudo crear la disponibilidad de ${correo}.`);
-      }
+    let id = ya?.id;
+    if (id) {
+      const { error } = await admin.auth.admin.updateUserById(id, {
+        password: usuario.contrasena,
+        email_confirm: true,
+      });
+      if (error) salir("No se pudo actualizar un usuario de demo.");
+    } else {
+      const { data: creado, error: errorCrear } = await admin.auth.admin.createUser({
+        email: correo,
+        password: usuario.contrasena,
+        email_confirm: true,
+      });
+      id = creado.user?.id;
+      if (!id || errorCrear) salir("No se pudo crear un usuario de demo.");
     }
 
+    await upsertPerfil(admin, id, usuario, correo);
+    await guardarDisponibilidades(admin, id, usuario, ahora);
     ids.set(correo, id);
     nombres.set(id, usuario.nombre);
   }
@@ -185,7 +293,7 @@ async function crearUsuarios(
 
 async function crearTareas(
   admin: SupabaseClient,
-  tareas: z.infer<typeof esquemaTarea>[],
+  tareas: TareaDemo[],
   ids: Map<string, string>,
   nombres: Map<string, string>,
   ahora: Date,
@@ -321,6 +429,9 @@ const correoSuper = process.env.SUPER_ADMIN_EMAIL?.trim().toLowerCase();
 if (!url || !serviceRole) {
   salir("Faltan las variables de servidor de Supabase.");
 }
+if (!url.includes("jsrhnqsmxlxtgyrqxhke")) {
+  salir("El cliente no apunta al proyecto jsrhnqsmxlxtgyrqxhke.");
+}
 if (!correoSuper) {
   salir("Falta SUPER_ADMIN_EMAIL. El script no borra al super administrador.");
 }
@@ -330,10 +441,14 @@ const bruto = JSON.parse(
 ) as unknown;
 const demo = esquemaDemo.parse(bruto);
 
+const vistos = new Set<string>();
 for (const usuario of demo.usuarios) {
-  if (!usuario.correo.endsWith("@example.com")) {
+  const correo = usuario.correo.trim().toLowerCase();
+  if (!correo.endsWith("@example.com")) {
     salir("Los correos de demo tienen que ser @example.com.");
   }
+  if (vistos.has(correo)) salir("El JSON de demo tiene correos duplicados.");
+  vistos.add(correo);
 }
 
 const ahora = new Date();
@@ -341,15 +456,33 @@ const admin = createClient(url, serviceRole, {
   auth: { persistSession: false, autoRefreshToken: false },
 });
 
+const idsSuper = await idsSuperAdmin(admin, correoSuper);
+if (idsSuper.size === 0) {
+  salir("No hay super administrador. Créalo antes de cargar la demo.");
+}
+
 await borrarTareas(admin);
-await borrarUsuariosDeDemo(admin, correoSuper);
-const { ids, nombres } = await crearUsuarios(admin, demo.usuarios, ahora);
+const { ids, nombres } = await sincronizarUsuarios(
+  admin,
+  demo.usuarios,
+  ahora,
+  correoSuper,
+  idsSuper,
+);
 
 const adminDemo = demo.usuarios.find((usuario) => usuario.rol === "admin");
 if (!adminDemo) salir("El JSON de demo no tiene un administrador.");
 const creadoPor = idDeCorreo(ids, adminDemo.correo, "creador de tareas");
 
 await crearTareas(admin, demo.tareas, ids, nombres, ahora, creadoPor);
+
+const { count: nTareas, error: errorConteo } = await admin
+  .from("tareas")
+  .select("id", { count: "exact", head: true });
+if (errorConteo) salir("No se pudo comprobar que no hay tareas duplicadas.");
+if ((nTareas ?? 0) !== demo.tareas.length) {
+  salir("La carga dejó un número de tareas distinto al del JSON.");
+}
 
 console.log(
   `Demo cargada: ${demo.usuarios.length} usuarios y ${demo.tareas.length} tareas.`,

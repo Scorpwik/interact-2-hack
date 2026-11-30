@@ -40,7 +40,7 @@ Cada paso tiene un responsable fijo y una ronda (PLAN.md, sección 4), así que 
 
 - Ronda 5 · **P10** · Componentes del tablero de cumplimiento · Raymond · `feat/ui-tablero` — pendiente
 
-- Ronda 6 · **P11** · Tablero con datos reales · Joshua · `feat/tablero` — pendiente
+- Ronda 6 · **P11** · Tablero con datos reales · Joshua · `feat/tablero` — hecho
 
 - Ronda 7 · **P12** · Revisión de diseño del MVP · Raymond · `docs/revision-diseno-mvp` — pendiente
 

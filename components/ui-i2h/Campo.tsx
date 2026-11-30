@@ -30,7 +30,7 @@ export function Campo({
 
   return (
     <div className="flex flex-col gap-esp-1">
-      <label htmlFor={name} className="font-texto text-insignia font-semibold">
+      <label htmlFor={name} className="font-texto text-cuerpo font-semibold">
         {etiqueta}
         {obligatorio ? (
           <span className="font-normal text-texto-suave"> (obligatorio)</span>

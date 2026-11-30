@@ -36,7 +36,7 @@ export function Boton({
       <button
         type={type}
         disabled={deshabilitado}
-        className={`inline-flex min-h-esp-7 items-center justify-center px-esp-4 font-texto text-boton font-semibold transition-colors duration-(--mov-ui) ease-(--curva) ${FOCO} ${VARIANTES[variante]} ${className ?? ""}`}
+        className={`inline-flex min-h-esp-7 items-center justify-center px-esp-4 font-texto text-boton font-semibold transition-colors duration-(--mov-ui) ease-(--curva) motion-reduce:transition-none ${FOCO} ${VARIANTES[variante]} ${className ?? ""}`}
         {...rest}
       >
         {cargando ? "Guardando…" : children}

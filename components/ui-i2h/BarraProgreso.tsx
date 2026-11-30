@@ -9,12 +9,15 @@ export function BarraProgreso({
 
   return (
     <div className="flex flex-col gap-esp-1">
-      <p className="font-texto text-meta text-texto-suave">
+      <p className="font-texto text-meta">
         {marcados} de {total} pasos
       </p>
       <div
-        className="w-full bg-borde"
-        style={{ height: "6px" }}
+        className="w-full"
+        style={{
+          height: "6px",
+          backgroundColor: "var(--progreso-pista)",
+        }}
         role="progressbar"
         aria-valuenow={marcados}
         aria-valuemin={0}

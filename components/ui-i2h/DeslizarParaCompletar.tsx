@@ -2,6 +2,8 @@
 
 import { useId, useRef, useState, type PointerEvent as PointerReact } from "react";
 
+import { DialogoConfirmar } from "./DialogoConfirmar";
+
 export function DeslizarParaCompletar({
   bloqueado,
   motivo,
@@ -17,6 +19,7 @@ export function DeslizarParaCompletar({
 }) {
   const pistaRef = useRef<HTMLDivElement>(null);
   const [progreso, setProgreso] = useState(completada ? 1 : 0);
+  const [confirmar, setConfirmar] = useState(false);
   const etiquetaId = useId();
   const inerte = bloqueado || sinConexion || completada;
 
@@ -88,11 +91,7 @@ export function DeslizarParaCompletar({
             if (inerte) return;
             if (evento.key === "Enter" || evento.key === " ") {
               evento.preventDefault();
-              if (
-                window.confirm("Vas a completar esta tarea. Confirma para seguir.")
-              ) {
-                completar();
-              }
+              setConfirmar(true);
             }
           }}
           className={`absolute top-1/2 size-esp-7 -translate-y-1/2 ${inerte ? "bg-borde" : "bg-accion"} focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foco`}
@@ -101,6 +100,18 @@ export function DeslizarParaCompletar({
           }}
         />
       </div>
+      <DialogoConfirmar
+        abierto={confirmar}
+        titulo="Completar tarea"
+        mensaje="Vas a completar esta tarea. Confirma para seguir."
+        textoConfirmar="Completar"
+        variante="primario"
+        onConfirmar={() => {
+          setConfirmar(false);
+          completar();
+        }}
+        onCancelar={() => setConfirmar(false)}
+      />
     </div>
   );
 }

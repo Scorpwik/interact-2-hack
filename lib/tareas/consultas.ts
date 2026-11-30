@@ -136,6 +136,14 @@ export async function listarTareasTarjeta(
     .filter((tarea): tarea is TareaTarjeta => tarea !== null);
 }
 
+export async function obtenerTareaTarjeta(
+  id: string,
+  ahora?: Date,
+): Promise<TareaTarjeta | null> {
+  const tareas = await listarTareasTarjeta(ahora);
+  return tareas.find((tarea) => tarea.id === id) ?? null;
+}
+
 export async function listarOpcionesResponsables(
   ahora?: Date,
 ): Promise<OpcionResponsable[]> {

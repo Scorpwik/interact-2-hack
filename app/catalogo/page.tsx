@@ -14,7 +14,49 @@ import {
   avisar,
 } from "@/components/ui-i2h";
 import { FormularioTareaVista } from "@/components/pantallas/FormularioTareaVista";
-import type { AccionFormulario, OpcionResponsable } from "@/lib/tipos";
+import { DetalleTareaVista } from "@/components/pantallas/DetalleTareaVista";
+import { MisTareasVista } from "@/components/pantallas/MisTareasVista";
+import { DeslizarParaCompletar } from "@/components/ui-i2h/DeslizarParaCompletar";
+import { ItemChecklist } from "@/components/ui-i2h/ItemChecklist";
+import { TarjetaTarea } from "@/components/ui-i2h/TarjetaTarea";
+import type {
+  AccionFormulario,
+  OpcionResponsable,
+  PasoVista,
+  TareaDetalle,
+  TareaTarjeta,
+} from "@/lib/tipos";
+
+const ANA = { id: "ana", nombre: "Ana Torres", iniciales: "AT" };
+
+const TAREA_SALA3: TareaTarjeta = {
+  id: "sala-3",
+  nombre: "Preparar Sala 3 para mentorías",
+  lugar: "Sala 3",
+  venceEnTexto: "vence 10:00",
+  estado: "en_ejecucion",
+  marcas: ["por_vencer"],
+  temporizador: { palabra: "Faltan", valor: "42 min", tono: "aviso" },
+  pasosMarcados: 3,
+  pasosTotal: 5,
+  responsables: [ANA],
+};
+
+const PASOS_SALA3: PasoVista[] = [
+  { id: "p1", texto: "Revisar mesas", marcado: true, marcadoPor: "Ana Torres", marcadoEn: "09:31" },
+  { id: "p2", texto: "Colocar sillas", marcado: true, marcadoPor: "Ana Torres", marcadoEn: "09:40" },
+  { id: "p3", texto: "Pegar señalética", marcado: true, marcadoPor: "Luis Mena", marcadoEn: "09:45" },
+  { id: "p4", texto: "Probar el proyector", marcado: false },
+  { id: "p5", texto: "Avisar a mentores", marcado: false },
+];
+
+const DETALLE_SALA3: TareaDetalle = {
+  ...TAREA_SALA3,
+  descripcion: "Dejar la sala lista para la ronda de mentorías.",
+  pasos: PASOS_SALA3,
+  companeros: [ANA, { id: "luis", nombre: "Luis Mena", iniciales: "LM", telefono: "099 000 0000" }],
+  observaciones: [],
+};
 
 const ACCION_CATALOGO: AccionFormulario = async () => ({ ok: true, datos: undefined });
 
@@ -306,7 +348,105 @@ export default function PaginaCatalogo() {
           />
         </div>
       </Seccion>
+
+      <Seccion titulo="Tarjetas, checklist y deslizar">
+        <CatalogoTareas />
+      </Seccion>
     </main>
+  );
+}
+
+function CatalogoTareas() {
+  const [obs, setObs] = useState("");
+
+  return (
+    <div className="flex flex-col gap-esp-6">
+      <MisTareasVista
+        senal={TAREA_SALA3}
+        tareas={[
+          {
+            ...TAREA_SALA3,
+            id: "check-in",
+            nombre: "Armar mesas de check-in",
+            estado: "pendiente",
+            marcas: [],
+            temporizador: { palabra: "Faltan", valor: "2 h 42 min", tono: "normal" },
+            pasosMarcados: 0,
+            pasosTotal: 4,
+          },
+        ]}
+        completadas={[
+          {
+            ...TAREA_SALA3,
+            id: "proyector",
+            nombre: "Revisar el proyector del teatro",
+            estado: "completada",
+            marcas: [],
+            temporizador: { palabra: "Completada", valor: "09:12", tono: "listo" },
+            pasosMarcados: 3,
+            pasosTotal: 3,
+            completadaPor: "Ana Torres",
+            completadaEn: "09:12",
+          },
+        ]}
+      />
+      <div className="grid gap-esp-4 md:grid-cols-2">
+        <TarjetaTarea tarea={{ ...TAREA_SALA3, estado: "sin_asignar", marcas: [], responsables: [] }} />
+        <TarjetaTarea
+          tarea={{
+            ...TAREA_SALA3,
+            estado: "vencida",
+            marcas: [],
+            temporizador: { palabra: "Venció hace", valor: "12 min", tono: "error" },
+          }}
+        />
+        <TarjetaTarea
+          tarea={{
+            ...TAREA_SALA3,
+            marcas: ["en_edicion"],
+            editandoPor: "Mateo Cruz",
+          }}
+        />
+        <TarjetaTarea
+          tarea={{
+            ...TAREA_SALA3,
+            estado: "completada",
+            marcas: ["fuera_de_hora"],
+            temporizador: { palabra: "Completada", valor: "10:18", tono: "listo" },
+            completadaPor: "Luis Mena",
+            completadaEn: "10:18",
+          }}
+        />
+      </div>
+      <div>
+        {PASOS_SALA3.map((paso) => (
+          <ItemChecklist
+            key={paso.id}
+            paso={paso}
+            onAlternar={() => undefined}
+          />
+        ))}
+        <ItemChecklist
+          paso={PASOS_SALA3[3]}
+          sinConexion
+          onAlternar={() => undefined}
+        />
+      </div>
+      <DeslizarParaCompletar
+        bloqueado
+        motivo="Faltan 2 pasos y la observación"
+        onCompletar={() => undefined}
+      />
+      <DeslizarParaCompletar bloqueado={false} onCompletar={() => undefined} />
+      <DetalleTareaVista
+        tarea={DETALLE_SALA3}
+        sinConexion={false}
+        observacion={obs}
+        onAlternarPaso={() => undefined}
+        onCambiarObservacion={setObs}
+        onCompletar={() => undefined}
+      />
+    </div>
   );
 }
 

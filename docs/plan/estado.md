@@ -68,7 +68,7 @@ Cada paso tiene un responsable fijo y una ronda (PLAN.md, sección 4), así que 
 
 - Ronda 12 · **P20** · Tablero completo y panel de estudiantes conectado · Joshua · `feat/tablero-filtros-panel` — hecho
 
-- Ronda 12 · **P22** · Revisión de diseño y textos de todas las pantallas · Raymond · `docs/revision-diseno-final` — pendiente
+- Ronda 12 · **P22** · Revisión de diseño y textos de todas las pantallas · Raymond · `docs/revision-diseno-final` — hecho
 
 ### Fase 3 · Should y Could (solo si sobra tiempo)
 

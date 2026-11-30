@@ -39,7 +39,13 @@ function recalcular(tareas: TareaTablero[], ahora: Date): TareaTablero[] {
   });
 }
 
-export function TableroCliente({ inicial }: { inicial: TareaTablero[] }) {
+export function TableroCliente({
+  inicial,
+  perfilId,
+}: {
+  inicial: TareaTablero[];
+  perfilId: string;
+}) {
   const router = useRouter();
   const pathname = usePathname();
   const params = useSearchParams();
@@ -75,7 +81,7 @@ export function TableroCliente({ inicial }: { inicial: TareaTablero[] }) {
 
   return (
     <div className="mx-auto flex w-full max-w-5xl flex-col gap-esp-5">
-      <TiempoRealTablero />
+      <TiempoRealTablero perfilId={perfilId} />
       <h1 className="font-display text-h1 font-black uppercase">Tablero</h1>
       <p className="font-texto text-cuerpo">
         Cumplimiento: {cumplimiento} completadas. {totales.por_vencer} por vencer,

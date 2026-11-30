@@ -47,7 +47,7 @@ export default async function PaginaMisTareas() {
 
   return (
     <div className="mx-auto flex w-full max-w-3xl flex-col gap-esp-5">
-      <TiempoRealMisTareas />
+      <TiempoRealMisTareas rol={perfil.rol} perfilId={perfil.id} />
       <h1 className="font-display text-h1 font-black uppercase">Mis tareas</h1>
       {tareas.length === 0 && completadas.length === 0 ? (
         <p className="font-texto text-cuerpo text-texto-suave">

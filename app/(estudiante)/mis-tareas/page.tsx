@@ -1,6 +1,7 @@
 import { connection } from "next/server";
 import Link from "next/link";
 
+import { TiempoRealMisTareas } from "@/app/(estudiante)/mis-tareas/tiempo-real";
 import { Insignia } from "@/components/ui-i2h/Insignia";
 import { requiereSesion } from "@/lib/auth/sesion";
 import { listarMisTareas } from "@/lib/ejecucion/consultas";
@@ -46,6 +47,7 @@ export default async function PaginaMisTareas() {
 
   return (
     <div className="mx-auto flex w-full max-w-3xl flex-col gap-esp-5">
+      <TiempoRealMisTareas />
       <h1 className="font-display text-h1 font-black uppercase">Mis tareas</h1>
       {tareas.length === 0 && completadas.length === 0 ? (
         <p className="font-texto text-cuerpo text-texto-suave">

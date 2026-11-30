@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 
+import { TiempoRealTablero } from "@/app/(admin)/tablero/tiempo-real";
 import { Insignia } from "@/components/ui-i2h/Insignia";
 import { calcularEstado, calcularMarcas } from "@/lib/estados";
 import { temporizador } from "@/lib/tiempo";
@@ -74,6 +75,7 @@ export function TableroCliente({ inicial }: { inicial: TareaTablero[] }) {
 
   return (
     <div className="mx-auto flex w-full max-w-5xl flex-col gap-esp-5">
+      <TiempoRealTablero />
       <h1 className="font-display text-h1 font-black uppercase">Tablero</h1>
       <p className="font-texto text-cuerpo">
         Cumplimiento: {cumplimiento} completadas. {totales.por_vencer} por vencer,

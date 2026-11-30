@@ -76,7 +76,7 @@ Cada paso tiene un responsable fijo y una ronda (PLAN.md, sección 4), así que 
 
 - Ronda 13 · **P32** · Pantallas de recuperar contraseña y permiso de avisos · Raymond · `feat/ui-recuperar-avisos` — hecho
 
-- Ronda 14 · **P24** · SH4: reabrir una tarea completada · Joshua · `feat/reabrir` — pendiente
+- Ronda 14 · **P24** · SH4: reabrir una tarea completada · Joshua · `feat/reabrir` — hecho
 
 - Ronda 14 · **P27** · CO2: ordenar el tablero por lugar · Joshua · `feat/orden-lugar` — pendiente
 

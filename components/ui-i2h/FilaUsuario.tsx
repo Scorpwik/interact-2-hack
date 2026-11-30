@@ -14,9 +14,9 @@ export function FilaUsuario({
   onCambiarContrasena?: (id: string) => void;
 }) {
   const perfil = usuario.esSuperAdmin
-    ? "Super admin"
+    ? "Super administrador"
     : usuario.rol === "admin"
-      ? "Admin"
+      ? "Administrador"
       : "Estudiante";
 
   return (

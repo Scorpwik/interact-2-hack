@@ -64,7 +64,7 @@ export function FormularioUsuarioVista({
         defaultValue={valores.telefono}
         error={errores.telefono}
       />
-      <label className="flex flex-col gap-esp-1 font-texto text-insignia font-semibold">
+      <label className="flex flex-col gap-esp-1 font-texto text-cuerpo font-semibold">
         Perfil
         <select
           name="rol"
@@ -72,7 +72,7 @@ export function FormularioUsuarioVista({
           className="min-h-esp-7 border-2 border-borde-control bg-superficie px-esp-3 font-texto text-cuerpo focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foco"
         >
           <option value="estudiante">Estudiante</option>
-          <option value="admin">Admin</option>
+          <option value="admin">Administrador</option>
         </select>
       </label>
       {modo === "crear" ? (

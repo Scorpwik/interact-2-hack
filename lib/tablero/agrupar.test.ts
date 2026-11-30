@@ -56,4 +56,35 @@ describe("órdenes del tablero", () => {
     expect(grupos.map((g) => g.clave)).toEqual(["pendiente"]);
     expect(grupos[0]?.tareas.map((t) => t.id)).toEqual(["temprano", "tarde"]);
   });
+
+  it("agrupa por lugar en orden alfabético", () => {
+    const grupos = agrupar(
+      [
+        tarea({
+          id: "sala",
+          estado: "pendiente",
+          marcas: [],
+          venceEnIso: "2026-12-02T18:00:00.000Z",
+          lugar: "Sala 3",
+        }),
+        tarea({
+          id: "teatro",
+          estado: "pendiente",
+          marcas: [],
+          venceEnIso: "2026-12-02T15:00:00.000Z",
+          lugar: "Teatro",
+        }),
+        tarea({
+          id: "sala2",
+          estado: "vencida",
+          marcas: [],
+          venceEnIso: "2026-12-02T12:00:00.000Z",
+          lugar: "Sala 3",
+        }),
+      ],
+      { orden: "lugar" },
+    );
+    expect(grupos.map((g) => g.titulo)).toEqual(["Sala 3", "Teatro"]);
+    expect(grupos[0]?.tareas.map((t) => t.id)).toEqual(["sala2", "sala"]);
+  });
 });

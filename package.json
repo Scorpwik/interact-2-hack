@@ -9,7 +9,8 @@
     "lint": "eslint",
     "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run",
-    "crear-super-admin": "node --experimental-strip-types scripts/crear-super-admin.ts"
+    "crear-super-admin": "node --experimental-strip-types scripts/crear-super-admin.ts",
+    "demo": "node --experimental-strip-types scripts/cargar-demo.ts"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",

@@ -1,6 +1,10 @@
 import { NextResponse } from "next/server";
 
 import { enviarPush } from "@/lib/notificaciones/enviar";
+import {
+  debeAvisarHerramientaCerrada,
+  textoAvisoCerrada,
+} from "@/lib/notificaciones/ventana";
 import { crearClienteAdmin } from "@/lib/supabase/admin";
 
 export async function GET(peticion: Request) {
@@ -12,10 +16,10 @@ export async function GET(peticion: Request) {
   }
 
   const admin = crearClienteAdmin();
+  const ahora = new Date();
   const { data: filas } = await admin
     .from("tareas_vista")
-    .select("id, nombre, por_vencer, responsables_total, urgente")
-    .eq("por_vencer", true);
+    .select("id, nombre, vence_en, completada_en, responsables_total, urgente");
 
   const { data: suscripciones } = await admin
     .from("suscripciones_push")
@@ -38,7 +42,16 @@ export async function GET(peticion: Request) {
 
   let enviados = 0;
   for (const tarea of filas ?? []) {
-    if (!tarea.id || !tarea.nombre) continue;
+    if (!tarea.id || !tarea.nombre || !tarea.vence_en) continue;
+    if (
+      !debeAvisarHerramientaCerrada(
+        new Date(tarea.vence_en),
+        ahora,
+        tarea.completada_en ? new Date(tarea.completada_en) : null,
+      )
+    ) {
+      continue;
+    }
     const asignados = porTarea.get(tarea.id) ?? new Set();
     for (const sub of suscripciones ?? []) {
       const rol = rolDe.get(sub.perfil);
@@ -53,7 +66,7 @@ export async function GET(peticion: Request) {
       });
       if (error) continue;
 
-      const cuerpo = `⧗ "${tarea.nombre}" vence en 60 min`;
+      const cuerpo = textoAvisoCerrada(tarea.nombre);
       const ok = await enviarPush({
         endpoint: sub.endpoint,
         cuerpo,

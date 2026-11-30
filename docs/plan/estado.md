@@ -32,7 +32,7 @@ Cada paso tiene un responsable fijo y una ronda (PLAN.md, sección 4), así que 
 
 - Ronda 3 · **P4** · Navegación, login visual y aviso sin conexión · Raymond · `feat/layout-navegacion` — hecho
 
-- Ronda 4 · **P7** · Crear tareas y asignar responsables · Joshua · `feat/tareas-crear` — pendiente
+- Ronda 4 · **P7** · Crear tareas y asignar responsables · Joshua · `feat/tareas-crear` — hecho
 
 - Ronda 4 · **P8** · Componentes de tarea, checklist y deslizar para completar · Raymond · `feat/ui-tarea` — pendiente
 

@@ -3,6 +3,8 @@
 import { useState, type ReactNode } from "react";
 import { MarcoApp } from "@/components/layout/MarcoApp";
 import { LoginVista } from "@/components/pantallas/LoginVista";
+import { RecuperarVista } from "@/components/pantallas/RecuperarVista";
+import { AvisoActivarAvisos } from "@/components/ui-i2h/AvisoActivarAvisos";
 
 import {
   AreaTexto,
@@ -359,6 +361,10 @@ export default function PaginaCatalogo() {
         </div>
       </Seccion>
 
+      <Seccion titulo="Recuperar contraseña y permiso de avisos">
+        <CatalogoRecuperarAvisos />
+      </Seccion>
+
       <Seccion titulo="Tarjetas, checklist y deslizar">
         <CatalogoTareas />
       </Seccion>
@@ -375,6 +381,40 @@ export default function PaginaCatalogo() {
         <CatalogoReasignar />
       </Seccion>
     </main>
+  );
+}
+
+function CatalogoRecuperarAvisos() {
+  const [correo, setCorreo] = useState("ana.torres@example.com");
+
+  return (
+    <div className="flex flex-col gap-esp-6">
+      <RecuperarVista
+        correo={correo}
+        estado="formulario"
+        cargando={false}
+        onCambiar={setCorreo}
+        onEnviar={() => undefined}
+      />
+      <RecuperarVista
+        correo={correo}
+        estado="formulario"
+        error="No se pudo enviar el enlace. Inténtalo de nuevo."
+        cargando={false}
+        onCambiar={setCorreo}
+        onEnviar={() => undefined}
+      />
+      <RecuperarVista
+        correo={correo}
+        estado="enviado"
+        cargando={false}
+        onCambiar={setCorreo}
+        onEnviar={() => undefined}
+      />
+      <AvisoActivarAvisos estado="pedir" onActivar={() => undefined} />
+      <AvisoActivarAvisos estado="activado" onActivar={() => undefined} />
+      <AvisoActivarAvisos estado="bloqueado" onActivar={() => undefined} />
+    </div>
   );
 }
 

@@ -24,3 +24,4 @@ export { EditorDisponibilidad } from "./EditorDisponibilidad";
 export { DialogoConfirmar } from "./DialogoConfirmar";
 export { EstadoVacio } from "./EstadoVacio";
 export { EstadoCargando } from "./EstadoCargando";
+export { HistorialEjecucion } from "./HistorialEjecucion";

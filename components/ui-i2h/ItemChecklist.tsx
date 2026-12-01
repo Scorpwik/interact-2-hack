@@ -39,16 +39,16 @@ export function ItemChecklist({
           onAlternar(paso.id, !paso.marcado);
         }
       }}
-      className={`flex min-h-[length:var(--alto-paso)] items-center gap-esp-3 border-b border-borde px-esp-2 ${FOCO} ${sinConexion ? "text-texto-suave" : "active:bg-borde"}`}
+      className={`marca-paso flex min-h-[length:var(--alto-paso)] items-center gap-esp-3 border-b border-borde px-esp-2 ${FOCO} ${sinConexion ? "text-texto-suave" : "active:bg-borde"}`}
     >
       <span
         aria-hidden
-        className={`flex size-esp-6 shrink-0 items-center justify-center border-2 ${paso.marcado && !sinConexion ? "border-exito bg-exito text-texto-sobre-accion" : "border-borde-control"}`}
+        className={`marca-paso flex size-esp-6 shrink-0 items-center justify-center border-2 ${paso.marcado && !sinConexion ? "border-exito bg-exito text-texto-sobre-accion" : "border-borde-control"}`}
       >
         {sinConexion ? (
           <Icono icono={Lock} tamanio={16} />
         ) : paso.marcado ? (
-          <Icono icono={Check} tamanio={16} />
+          <Icono icono={Check} tamanio={16} className="aparece-marca" />
         ) : soloLectura ? (
           <Icono icono={Circle} tamanio={16} />
         ) : null}
@@ -58,7 +58,7 @@ export function ItemChecklist({
           {paso.texto}
         </span>
         {paso.marcado && paso.marcadoPor ? (
-          <span className="block font-texto text-meta text-texto-suave">
+          <span className="aparece-marca block font-texto text-meta text-texto-suave">
             {paso.marcadoPor}
             {paso.marcadoEn ? ` · ${paso.marcadoEn}` : ""}
           </span>

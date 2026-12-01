@@ -255,3 +255,91 @@
     @apply font-texto;
   }
 }
+
+@keyframes entrada-ui {
+  from {
+    opacity: 0;
+    transform: translateY(var(--esp-2));
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes carga-barra {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.entrada-ui {
+  animation: entrada-ui var(--mov-ui) var(--curva) both;
+}
+
+.barra-carga {
+  transform-origin: left center;
+  animation: carga-barra var(--mov-ui) linear both;
+}
+
+.progreso-circular {
+  background: conic-gradient(var(--color-exito) var(--cumplimiento), var(--progreso-pista) 0);
+}
+
+@keyframes aparece-marca {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@property --cumplimiento {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 0%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  a,
+  button,
+  select,
+  input,
+  textarea {
+    transition-property: color, background-color, border-color, opacity, transform;
+    transition-duration: var(--mov-ui);
+    transition-timing-function: var(--curva);
+  }
+
+  .presionable:active {
+    transform: translateY(var(--esp-1));
+  }
+
+  .marca-paso {
+    transition-property: background-color, border-color, color, opacity;
+    transition-duration: var(--mov-ui);
+    transition-timing-function: var(--curva);
+  }
+
+  .aparece-marca {
+    animation: aparece-marca var(--mov-ui) var(--curva) both;
+  }
+
+  .progreso-lineal {
+    transition-property: width, transform, --cumplimiento;
+    transition-duration: var(--mov-ui);
+    transition-timing-function: linear;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .entrada-ui,
+  .barra-carga,
+  .aparece-marca {
+    animation: none;
+  }
+}

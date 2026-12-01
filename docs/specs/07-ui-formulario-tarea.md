@@ -14,6 +14,7 @@ Publicar el formulario de crear y editar tarea, presentacional, con editor de pa
 | Al menos un paso | PRD R7 | `EditorPasos` no quita el último y explica el motivo |
 | Disponibilidad en el selector | PRD R28 · DESIGN.md §5.5 | No disponible deshabilitado con motivo, salvo `urgente` |
 | Errores por campo | D-13 | Props `errores` con borde rojo, ícono y mensaje |
+| Fecha y hora | PRD R10 · DESIGN.md DD-01, DD-14 | `SelectorFechaHora`: calendario propio, oscuro, radio 0. El valor sigue siendo `YYYY-MM-DDTHH:mm` en hora de Ecuador |
 | Urgente a todos | PRD R27 | `CasillaUrgente` con la nota de DESIGN.md |
 
 ## 3. Fuera de alcance

@@ -65,7 +65,7 @@ export function TarjetaTarea({
     </>
   );
 
-  const clases = `block min-h-esp-7 min-w-0 border-2 border-borde bg-superficie p-esp-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foco ${enEdicion ? "text-texto-suave" : "hover:border-borde-control"}`;
+  const clases = `presionable block min-h-esp-7 min-w-0 border-2 border-borde bg-superficie p-esp-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foco ${enEdicion ? "text-texto-suave" : "hover:border-borde-control"}`;
 
   if (enEdicion || !href) {
     return <article className={clases}>{contenido}</article>;

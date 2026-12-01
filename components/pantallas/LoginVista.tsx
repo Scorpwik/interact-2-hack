@@ -1,5 +1,6 @@
 "use client";
 
+import { type FormEvent } from "react";
 import { CircleAlert } from "lucide-react";
 
 import { Boton } from "@/components/ui-i2h/Boton";
@@ -24,8 +25,9 @@ export function LoginVista({
           Entras con la cuenta que te dio un administrador.
         </p>
         <form
-          action={async (formData) => {
-            await accion(formData);
+          onSubmit={(evento: FormEvent<HTMLFormElement>) => {
+            evento.preventDefault();
+            void accion(new FormData(evento.currentTarget));
           }}
           className="flex flex-col gap-esp-4"
           noValidate

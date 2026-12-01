@@ -1,4 +1,7 @@
-import Link from "next/link";
+"use client";
+
+import Link, { useLinkStatus } from "next/link";
+import type { ReactNode } from "react";
 
 import { Icono } from "@/components/ui-i2h/Icono";
 import type { Rol } from "@/lib/tipos";
@@ -7,6 +10,19 @@ import { destinosDe, type ClaveDestino } from "./destinos";
 
 const FOCO =
   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foco";
+
+function ContenidoEnlace({ children }: { children: ReactNode }) {
+  const { pending } = useLinkStatus();
+  return (
+    <span
+      aria-busy={pending || undefined}
+      className={`flex min-h-esp-7 w-full flex-col items-center justify-center gap-esp-1 ${pending ? "opacity-60" : ""}`}
+    >
+      {children}
+      {pending ? <span className="sr-only">Cargando</span> : null}
+    </span>
+  );
+}
 
 export function BarraInferior({
   rol,
@@ -27,22 +43,25 @@ export function BarraInferior({
             <li key={destino.clave} className="min-w-0 flex-1">
               <Link
                 href={destino.href}
+                prefetch
                 aria-current={activo ? "page" : undefined}
-                className={`flex min-h-esp-7 flex-col items-center justify-center gap-esp-1 px-esp-1 ${FOCO} ${activo ? "text-texto" : "text-texto-suave"}`}
+                className={`flex min-h-esp-7 flex-col items-center justify-center px-esp-1 ${FOCO} ${activo ? "text-texto" : "text-texto-suave"}`}
               >
-                <Icono icono={destino.icono} tamanio={24} />
-                <span className="max-w-full truncate font-texto text-kicker font-semibold">
-                  {destino.texto}
-                </span>
-                {activo ? (
-                  <span
-                    aria-hidden
-                    className="size-esp-1 bg-activo"
-                    style={{ borderRadius: "var(--radio-circulo)" }}
-                  />
-                ) : (
-                  <span aria-hidden className="size-esp-1" />
-                )}
+                <ContenidoEnlace>
+                  <Icono icono={destino.icono} tamanio={24} />
+                  <span className="max-w-full truncate font-texto text-kicker font-semibold">
+                    {destino.texto}
+                  </span>
+                  {activo ? (
+                    <span
+                      aria-hidden
+                      className="size-esp-1 bg-activo"
+                      style={{ borderRadius: "var(--radio-circulo)" }}
+                    />
+                  ) : (
+                    <span aria-hidden className="size-esp-1" />
+                  )}
+                </ContenidoEnlace>
               </Link>
             </li>
           );

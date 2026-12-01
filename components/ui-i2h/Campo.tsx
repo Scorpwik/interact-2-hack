@@ -13,24 +13,31 @@ const FOCO =
 export function Campo({
   etiqueta,
   name,
+  id,
   obligatorio,
   ayuda,
   error,
+  idAyuda: idAyudaProp,
+  idError: idErrorProp,
   children,
 }: {
   etiqueta: string;
   name: string;
+  id?: string;
   obligatorio?: boolean;
   ayuda?: string;
   error?: string;
+  idAyuda?: string;
+  idError?: string;
   children: ReactNode;
 }) {
-  const idAyuda = ayuda ? `${name}-ayuda` : undefined;
-  const idError = error ? `${name}-error` : undefined;
+  const controlId = id ?? name;
+  const idAyuda = ayuda ? (idAyudaProp ?? `${name}-ayuda`) : undefined;
+  const idError = error ? (idErrorProp ?? `${name}-error`) : undefined;
 
   return (
     <div className="flex flex-col gap-esp-1">
-      <label htmlFor={name} className="font-texto text-cuerpo font-semibold">
+      <label htmlFor={controlId} className="font-texto text-cuerpo font-semibold">
         {etiqueta}
         {obligatorio ? (
           <span className="font-normal text-texto-suave"> (obligatorio)</span>

@@ -10,10 +10,10 @@ export function IndicadorCumplimiento({
   return (
     <div className="flex items-center gap-esp-4">
       <div
-        className="relative size-esp-9 shrink-0"
+        className="progreso-circular progreso-lineal relative size-esp-9 shrink-0"
         style={{
           borderRadius: "var(--radio-circulo)",
-          background: `conic-gradient(var(--color-exito) ${pct}%, var(--progreso-pista) 0)`,
+          ["--cumplimiento" as string]: `${pct}%`,
         }}
         aria-hidden
       >

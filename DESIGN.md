@@ -1,7 +1,7 @@
 # DESIGN.md — Señal de Turno
 
 **Sistema de diseño de la herramienta de organización de staff del Interact2Hack** · v1.0 · 24 de noviembre de 2026
-**Equipo:** Joshua Lozada y Raymond Portilla · **Producto:** `docs/prd/PRD.md` · **Identidad:** Interact2Hack · Brandboard extendido · Señal Neón v1.0
+**Equipo:** Joshua Lozada (datos y reglas) y Raymond Portilla (interfaz y DESIGN.md) · **Producto:** `docs/prd/PRD.md` · **Identidad:** Interact2Hack · Brandboard extendido · Señal Neón v1.0
 
 > Este documento decide cómo se ve y cómo se comporta la interfaz. Si el brand board (`docs/diseno/brand-board.html`) o cualquier pantalla no coincide con lo que dice aquí, **manda este DESIGN.md**. Las marcas **[SUPUESTO]** son decisiones de diseño que el equipo todavía debe confirmar (sección 11). SD-01 y SD-02 quedaron confirmados el 25 de noviembre de 2026.
 

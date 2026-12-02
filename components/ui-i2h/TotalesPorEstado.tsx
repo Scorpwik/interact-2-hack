@@ -13,13 +13,16 @@ const FILAS: { clave: keyof TotalesTablero; tipo: EstadoTarea | MarcaTarea }[] =
 
 export function TotalesPorEstado({ totales }: { totales: TotalesTablero }) {
   return (
-    <ul className="grid grid-cols-2 gap-esp-3 md:grid-cols-3 lg:grid-cols-6">
+    <ul className="flex max-w-[24rem] flex-col">
       {FILAS.map((fila) => (
-        <li key={fila.clave} className="flex flex-col gap-esp-2 border border-borde p-esp-3">
-          <p className="font-display text-temporizador font-black text-texto">
+        <li
+          key={fila.clave}
+          className="flex items-center justify-between gap-esp-2 border-b border-borde py-esp-1"
+        >
+          <Insignia tipo={fila.tipo} />
+          <p className="shrink-0 font-texto text-meta font-semibold leading-none text-texto">
             {totales[fila.clave]}
           </p>
-          <Insignia tipo={fila.tipo} />
         </li>
       ))}
     </ul>

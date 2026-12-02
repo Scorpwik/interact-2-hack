@@ -1,6 +1,7 @@
 import type {
   InputHTMLAttributes,
   ReactNode,
+  SelectHTMLAttributes,
   TextareaHTMLAttributes,
 } from "react";
 import { CircleAlert } from "lucide-react";
@@ -139,6 +140,56 @@ export function AreaTexto({
         className={`min-h-esp-7 w-full border-2 bg-superficie px-esp-3 py-esp-3 font-texto text-cuerpo text-texto placeholder:text-texto-suave ${error ? "border-error" : "border-borde-control"} ${FOCO} ${className ?? ""}`}
         {...rest}
       />
+    </Campo>
+  );
+}
+
+export function CampoSelect({
+  etiqueta,
+  name,
+  obligatorio,
+  ayuda,
+  error,
+  className,
+  placeholder = "Elige una opción",
+  opciones,
+  ...rest
+}: Omit<SelectHTMLAttributes<HTMLSelectElement>, "name"> & {
+  etiqueta: string;
+  name: string;
+  obligatorio?: boolean;
+  ayuda?: string;
+  error?: string;
+  placeholder?: string;
+  opciones: { valor: string; texto: string }[];
+}) {
+  const describedBy = [error ? `${name}-error` : null, ayuda && !error ? `${name}-ayuda` : null]
+    .filter(Boolean)
+    .join(" ") || undefined;
+
+  return (
+    <Campo
+      etiqueta={etiqueta}
+      name={name}
+      obligatorio={obligatorio}
+      ayuda={ayuda}
+      error={error}
+    >
+      <select
+        id={name}
+        name={name}
+        aria-invalid={error ? true : undefined}
+        aria-describedby={describedBy}
+        className={`min-h-esp-7 w-full border-2 bg-superficie px-esp-3 font-texto text-cuerpo text-texto ${error ? "border-error" : "border-borde-control"} ${FOCO} ${className ?? ""}`}
+        {...rest}
+      >
+        <option value="">{placeholder}</option>
+        {opciones.map((opcion) => (
+          <option key={opcion.valor} value={opcion.valor}>
+            {opcion.texto}
+          </option>
+        ))}
+      </select>
     </Campo>
   );
 }

@@ -27,9 +27,14 @@ export function ActivarAvisosCliente() {
   const [estado, setEstado] = useState<EstadoAviso>(() =>
     estadoDePermiso(permiso),
   );
+  const visible = (estado === "pedir" ? estadoDePermiso(permiso) : estado) !== "activado";
+
+  if (!visible) {
+    return null;
+  }
 
   return (
-    <div className="w-full min-w-0 pb-esp-3">
+    <div className="w-full min-w-0 pb-esp-3 md:hidden">
       <AvisoActivarAvisos
         estado={estado === "pedir" ? estadoDePermiso(permiso) : estado}
         onActivar={() => {

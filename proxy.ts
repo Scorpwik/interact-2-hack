@@ -2,7 +2,7 @@ import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 
 const RUTAS_PUBLICAS = ["/login", "/catalogo", "/recuperar", "/auth", "/revision"];
-const RUTAS_ADMIN = ["/tablero", "/tareas", "/estudiantes", "/usuarios"];
+const RUTAS_ADMIN = ["/tablero", "/tareas", "/estudiantes", "/usuarios", "/lugares"];
 
 function empiezaCon(pathname: string, base: string) {
   return pathname === base || pathname.startsWith(`${base}/`);

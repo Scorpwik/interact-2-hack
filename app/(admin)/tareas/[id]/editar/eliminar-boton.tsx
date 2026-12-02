@@ -19,7 +19,7 @@ export function EliminarTareaBoton({ tareaId }: { tareaId: string }) {
       return;
     }
     avisar({ variante: "confirmacion", mensaje: "Tarea eliminada." });
-    router.push("/tareas");
+    router.push("/tablero");
     router.refresh();
   }
 

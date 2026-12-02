@@ -56,12 +56,12 @@ export function FormularioReasignar({
             variante: "confirmacion",
             mensaje: "Tarea reasignada.",
           });
-          router.push("/tareas");
+          router.push("/tablero");
           router.refresh();
         })();
       }}
       onCancelar={() => {
-        router.push("/tareas");
+        router.push("/tablero");
       }}
     />
   );

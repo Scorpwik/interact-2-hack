@@ -3,7 +3,7 @@ import {
   CheckCircle2,
   ClipboardList,
   LayoutDashboard,
-  ListTodo,
+  MapPin,
   UserRound,
   Users,
 } from "lucide-react";
@@ -16,8 +16,10 @@ export type ClaveDestino =
   | "perfil"
   | "tablero"
   | "tareas"
+  | "personas"
   | "estudiantes"
-  | "usuarios";
+  | "usuarios"
+  | "lugares";
 
 export type DestinoNav = {
   clave: ClaveDestino;
@@ -34,10 +36,19 @@ export const DESTINOS_ESTUDIANTE: DestinoNav[] = [
 
 export const DESTINOS_ADMIN: DestinoNav[] = [
   { clave: "tablero", href: "/tablero", texto: "Tablero", icono: LayoutDashboard },
-  { clave: "tareas", href: "/tareas", texto: "Tareas", icono: ListTodo },
-  { clave: "estudiantes", href: "/estudiantes", texto: "Estudiantes", icono: Users },
-  { clave: "usuarios", href: "/usuarios", texto: "Usuarios", icono: UserRound },
+  { clave: "personas", href: "/usuarios", texto: "Personas", icono: Users },
+  { clave: "lugares", href: "/lugares", texto: "Lugares", icono: MapPin },
 ];
+
+export function destinoEstaActivo(clave: ClaveDestino, activo: string): boolean {
+  if (clave === "personas") {
+    return activo === "personas" || activo === "usuarios" || activo === "estudiantes";
+  }
+  if (clave === "tablero") {
+    return activo === "tablero" || activo === "tareas";
+  }
+  return clave === activo;
+}
 
 export function destinosDe(rol: Rol): DestinoNav[] {
   return rol === "admin" ? DESTINOS_ADMIN : DESTINOS_ESTUDIANTE;

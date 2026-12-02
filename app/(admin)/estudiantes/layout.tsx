@@ -6,7 +6,7 @@ export const instant = false;
 
 export default function LayoutEstudiantes({ children }: { children: ReactNode }) {
   return (
-    <MarcoConPerfil destinoActivo="estudiantes" exigeAdmin>
+    <MarcoConPerfil destinoActivo="personas" exigeAdmin>
       {children}
     </MarcoConPerfil>
   );

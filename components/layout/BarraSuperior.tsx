@@ -7,7 +7,7 @@ import { Icono } from "@/components/ui-i2h/Icono";
 import { Boton } from "@/components/ui-i2h/Boton";
 import type { Rol } from "@/lib/tipos";
 
-import { destinosDe, type ClaveDestino } from "./destinos";
+import { destinosDe, destinoEstaActivo } from "./destinos";
 import { LogoMarca } from "./LogoMarca";
 
 const FOCO =
@@ -47,7 +47,7 @@ export function BarraSuperior({
         <nav aria-label="Principal" className="hidden min-w-0 flex-[2] md:block">
           <ul className="flex flex-wrap gap-esp-2">
             {destinosDe(rol).map((destino) => {
-              const activo = destino.clave === (destinoActivo as ClaveDestino);
+              const activo = destinoEstaActivo(destino.clave, destinoActivo);
               return (
                 <li key={destino.clave}>
                   <Link

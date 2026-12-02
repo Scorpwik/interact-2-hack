@@ -27,14 +27,12 @@ export function DetalleTareaVista({
   soloLectura?: boolean;
 }) {
   const bloqueado = Boolean(
-    motivoBloqueo ||
-      tarea.pasos.some((paso) => !paso.marcado) ||
-      observacion.trim() === "",
+    motivoBloqueo || tarea.pasos.some((paso) => !paso.marcado),
   );
   const motivo =
     motivoBloqueo ??
     (bloqueado
-      ? `Faltan ${tarea.pasos.filter((paso) => !paso.marcado).length} pasos y la observación`
+      ? `Faltan ${tarea.pasos.filter((paso) => !paso.marcado).length} pasos`
       : undefined);
 
   return (
@@ -85,10 +83,9 @@ export function DetalleTareaVista({
       <AreaTexto
         etiqueta="Observaciones"
         name="observacion"
-        obligatorio
         value={observacion}
         onChange={(evento) => onCambiarObservacion(evento.target.value)}
-        ayuda="Obligatorio para completar"
+        ayuda="Opcional"
         disabled={sinConexion || soloLectura}
       />
       <DeslizarParaCompletar

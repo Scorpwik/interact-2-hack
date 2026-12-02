@@ -37,6 +37,7 @@ export interface OpcionResponsable {
 }
 export interface TotalesTablero { sin_asignar: number; pendiente: number; en_ejecucion: number; vencida: number; completada: number; por_vencer: number; total: number }
 export interface UsuarioFila { id: string; nombre: string; correo: string; telefono: string; rol: Rol; esSuperAdmin: boolean }
+export interface LugarFila { id: string; nombre: string }
 export interface EstudianteFila { id: string; nombre: string; numTareas: number; disponibilidadTexto: string; horasRestantesTexto?: string }
 export interface BloqueDisponibilidad { dia: string; desde: string; hasta: string }   // "2026-12-02", "08:00", "14:00"
 export interface EventoEjecucion { tipo: 'inicio' | 'paso' | 'completada'; persona: PersonaResumen; horaTexto: string; detalle?: string }   // detalle: texto del paso

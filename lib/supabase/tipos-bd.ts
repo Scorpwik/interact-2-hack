@@ -46,6 +46,21 @@ export type Database = {
           },
         ]
       }
+      lugares: {
+        Row: {
+          id: string
+          nombre: string
+        }
+        Insert: {
+          id?: string
+          nombre: string
+        }
+        Update: {
+          id?: string
+          nombre?: string
+        }
+        Relationships: []
+      }
       observaciones: {
         Row: {
           autor: string | null

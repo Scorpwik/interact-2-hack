@@ -189,6 +189,19 @@ const tabla: Array<{
     marcas: ["urgente"],
     temporizador: { palabra: "Venció hace", valor: "1 min", tono: "error" },
   },
+  {
+    id: 21,
+    datos: caso({
+      responsables: 1,
+      pasosMarcados: 2,
+      venceMin: 30,
+      completadaMin: -5,
+      edicionMin: -2,
+    }),
+    estado: "completada",
+    marcas: [],
+    temporizador: { palabra: "Completada", valor: "09:55", tono: "listo" },
+  },
 ];
 
 describe("estados y temporizador", () => {

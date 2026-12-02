@@ -23,8 +23,12 @@ function recalcular(tareas: TareaTablero[], ahora: Date): TareaTablero[] {
       venceEn,
       ahora,
       urgente: Boolean(tarea.paraTodos),
-      editandoDesde: null,
-      completadaEn: tarea.completadaEn ? new Date(tarea.completadaEn) : null,
+      editandoDesde: tarea.editandoDesdeIso
+        ? new Date(tarea.editandoDesdeIso)
+        : null,
+      completadaEn: tarea.completadaEnIso
+        ? new Date(tarea.completadaEnIso)
+        : null,
     };
     return {
       ...tarea,

@@ -37,6 +37,7 @@ export function calcularMarcas(datos: DatosEstado): MarcaTarea[] {
   }
 
   if (
+    estado !== "completada" &&
     datos.editandoDesde &&
     datos.ahora.getTime() - datos.editandoDesde.getTime() < BLOQUEO_MS
   ) {

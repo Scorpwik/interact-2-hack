@@ -142,8 +142,34 @@ export async function obtenerTareaTarjeta(
   id: string,
   ahora?: Date,
 ): Promise<TareaTarjeta | null> {
-  const tareas = await listarTareasTarjeta(ahora);
-  return tareas.find((tarea) => tarea.id === id) ?? null;
+  const supabase = await crearClienteServidor();
+  const instante = ahora ?? new Date();
+  const { data: fila } = await supabase
+    .from("tareas_vista")
+    .select(COLUMNAS_VISTA)
+    .eq("id", id)
+    .maybeSingle();
+  if (!fila?.id) return null;
+
+  const { data: asignados } = await supabase
+    .from("responsables")
+    .select("tarea, perfil")
+    .eq("tarea", id);
+  const perfilesIds = [...new Set((asignados ?? []).map((item) => item.perfil))];
+  const { data: perfiles } =
+    perfilesIds.length > 0
+      ? await supabase
+          .from("perfiles")
+          .select("id, nombre, telefono")
+          .in("id", perfilesIds)
+      : { data: [] as { id: string; nombre: string; telefono: string }[] };
+  const responsables = (perfiles ?? []).map((perfil) => ({
+    id: perfil.id,
+    nombre: perfil.nombre,
+    iniciales: inicialesDe(perfil.nombre),
+    telefono: perfil.telefono || undefined,
+  }));
+  return aTareaTarjeta(fila, responsables, instante);
 }
 
 export async function listarOpcionesResponsables(

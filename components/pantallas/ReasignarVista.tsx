@@ -3,6 +3,7 @@
 import { Boton } from "@/components/ui-i2h/Boton";
 import { SelectorFechaHora } from "@/components/ui-i2h/SelectorFechaHora";
 import { SelectorResponsables } from "@/components/ui-i2h/SelectorResponsables";
+import { opcionesSegunVence } from "@/lib/asignacion/disponibilidad";
 import type { OpcionResponsable, TareaTarjeta } from "@/lib/tipos";
 
 export function ReasignarVista({
@@ -28,10 +29,14 @@ export function ReasignarVista({
   onGuardar: () => void;
   onCancelar: () => void;
 }) {
-  const lista = opciones.map((opcion) => ({
-    ...opcion,
-    seleccionado: seleccionados.includes(opcion.id) || opcion.seleccionado,
-  }));
+  const lista = opcionesSegunVence(
+    opciones.map((opcion) => ({
+      ...opcion,
+      seleccionado: seleccionados.includes(opcion.id) || opcion.seleccionado,
+    })),
+    nuevaHora,
+    Boolean(tarea.paraTodos),
+  );
 
   return (
     <div className="flex flex-col gap-esp-5">

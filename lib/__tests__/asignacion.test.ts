@@ -1,7 +1,10 @@
 import { describe, expect, it } from "vitest";
 
-import { estaDisponible } from "@/lib/asignacion/disponibilidad";
-import type { BloqueDisponibilidad } from "@/lib/tipos";
+import {
+  estaDisponible,
+  opcionesSegunVence,
+} from "@/lib/asignacion/disponibilidad";
+import type { BloqueDisponibilidad, OpcionResponsable } from "@/lib/tipos";
 
 const bloque: BloqueDisponibilidad = {
   dia: "2026-12-02",
@@ -41,5 +44,27 @@ describe("estaDisponible", () => {
     expect(estaDisponible([], new Date("2026-12-02T15:00:00.000Z"))).toBe(
       false,
     );
+  });
+});
+
+describe("opcionesSegunVence", () => {
+  const luis: OpcionResponsable = {
+    id: "luis",
+    nombre: "Luis Mena",
+    disponibilidadTexto: "08:00–14:00",
+    disponible: true,
+    seleccionado: false,
+    bloques: [bloque],
+  };
+
+  it("deshabilita a quien no cubre las 18:30 (R28)", () => {
+    const [resultado] = opcionesSegunVence([luis], "2026-12-02T18:30", false);
+    expect(resultado?.disponible).toBe(false);
+    expect(resultado?.disponibilidadTexto).toBe("No cubre 18:30");
+  });
+
+  it("deja a todos si la tarea es urgente", () => {
+    const [resultado] = opcionesSegunVence([luis], "2026-12-02T18:30", true);
+    expect(resultado?.disponible).toBe(true);
   });
 });

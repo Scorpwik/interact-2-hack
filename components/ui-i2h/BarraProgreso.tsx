@@ -15,7 +15,7 @@ export function BarraProgreso({
       <div
         className="w-full"
         style={{
-          height: "6px",
+          height: "var(--alto-pista-progreso, 6px)",
           backgroundColor: "var(--progreso-pista)",
         }}
         role="progressbar"

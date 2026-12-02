@@ -99,10 +99,7 @@ export async function listarMisTareas(perfilId: string): Promise<{
     .sort((a, b) => (a.completadaEn ?? "").localeCompare(b.completadaEn ?? ""));
   completadas.reverse();
 
-  const senal = abiertas.find(
-    (tarea) =>
-      tarea.estado === "en_ejecucion" || tarea.marcas.includes("por_vencer"),
-  );
+  const senal = abiertas[0];
 
   return { senal, tareas: abiertas, completadas };
 }

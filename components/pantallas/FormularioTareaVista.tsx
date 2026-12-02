@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import Link from "next/link";
 
 import { Boton } from "@/components/ui-i2h/Boton";
@@ -43,7 +43,12 @@ export function FormularioTareaVista({
   const [urgente, setUrgente] = useState(valores.urgente);
   const [vence, setVence] = useState(valores.vence);
   const [lista, setLista] = useState(opciones);
+  const [venceCorregido, setVenceCorregido] = useState(false);
   const visibles = opcionesSegunVence(lista, vence, urgente);
+
+  useEffect(() => {
+    setVenceCorregido(false);
+  }, [errores.vence]);
 
   function alternar(id: string) {
     setLista((actual) =>
@@ -57,6 +62,7 @@ export function FormularioTareaVista({
 
   function cambiarVence(siguiente: string) {
     setVence(siguiente);
+    setVenceCorregido(true);
     setLista((actual) => {
       const segun = opcionesSegunVence(actual, siguiente, urgente);
       return actual.map((opcion, indice) =>
@@ -104,7 +110,7 @@ export function FormularioTareaVista({
         ayuda="Hora de Ecuador"
         value={vence}
         onChange={cambiarVence}
-        error={errores.vence}
+        error={venceCorregido ? undefined : errores.vence}
       />
       <CampoTexto
         etiqueta="Lugar o aula"

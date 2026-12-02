@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useSyncExternalStore } from "react";
+import { createPortal } from "react-dom";
 import { usePathname } from "next/navigation";
 import { CircleAlert, Hourglass, Lock, TriangleAlert } from "lucide-react";
 import { toast, Toaster } from "sonner";
@@ -92,7 +93,13 @@ function AvisoVisual({
   );
 }
 
-const idsPorVariante: Record<VarianteAviso, Array<string | number>> = {
+type MetaAviso = {
+  variante: VarianteAviso;
+  ruta: string;
+  temporizador?: number;
+};
+
+const idsPorVariante: Record<VarianteAviso, string[]> = {
   confirmacion: [],
   error: [],
   por_vencer: [],
@@ -100,40 +107,88 @@ const idsPorVariante: Record<VarianteAviso, Array<string | number>> = {
   bloqueo: [],
 };
 
-function recordarAviso(variante: VarianteAviso, id: string | number) {
+const metas = new Map<string, MetaAviso>();
+
+const VARIANTES_DE_PAGINA: VarianteAviso[] = ["confirmacion", "error"];
+
+function rutaDelNavegador(): string {
+  if (typeof window === "undefined") return "";
+  return window.location.pathname;
+}
+
+function recordarAviso(variante: VarianteAviso, id: string) {
   const lista = idsPorVariante[variante];
   if (!lista.includes(id)) lista.push(id);
+}
+
+function olvidarAviso(id: string) {
+  const meta = metas.get(id);
+  if (!meta) return;
+  if (meta.temporizador !== undefined) window.clearTimeout(meta.temporizador);
+  metas.delete(id);
+  idsPorVariante[meta.variante] = idsPorVariante[meta.variante].filter(
+    (item) => item !== id,
+  );
+}
+
+function cerrarAviso(id: string) {
+  olvidarAviso(id);
+  toast.dismiss(id);
 }
 
 function cerrarVariantes(variantes: VarianteAviso[]) {
   for (const variante of variantes) {
     for (const id of idsPorVariante[variante]) {
+      const meta = metas.get(id);
+      if (meta?.temporizador !== undefined) window.clearTimeout(meta.temporizador);
+      metas.delete(id);
       toast.dismiss(id);
     }
     idsPorVariante[variante] = [];
   }
 }
 
+function cerrarAvisosDeOtraPagina(ruta: string) {
+  for (const variante of VARIANTES_DE_PAGINA) {
+    for (const id of [...idsPorVariante[variante]]) {
+      const meta = metas.get(id);
+      if (meta && meta.ruta !== ruta) cerrarAviso(id);
+    }
+  }
+}
+
+function suscribirNada() {
+  return () => undefined;
+}
+
 export function ContenedorAvisos() {
   const ruta = usePathname();
-  const previa = useRef(ruta);
+  const enCliente = useSyncExternalStore(suscribirNada, () => true, () => false);
 
   useEffect(() => {
-    if (previa.current === ruta) return;
-    previa.current = ruta;
-    cerrarVariantes(["confirmacion", "error"]);
+    cerrarAvisosDeOtraPagina(ruta);
   }, [ruta]);
 
-  return (
+  if (!enCliente) return null;
+
+  return createPortal(
     <Toaster
       position="bottom-center"
+      offset={{
+        top: "var(--esp-4)",
+        right: "var(--esp-4)",
+        bottom: "calc(var(--esp-7) + var(--esp-4))",
+        left: "var(--esp-4)",
+      }}
+      style={{ zIndex: 40 }}
       visibleToasts={4}
       toastOptions={{
         unstyled: true,
         className:
           "w-[min(100%,var(--ancho-contenido,1200px))] max-w-[min(100%,var(--ancho-contenido,1200px))]",
       }}
-    />
+    />,
+    document.body,
   );
 }
 
@@ -170,16 +225,34 @@ export function avisar({
     cerrarVariantes(["error"]);
   }
   const idFijo = `${variante}:${mensaje}`;
+  const previo = metas.get(idFijo);
+  if (previo?.temporizador !== undefined) window.clearTimeout(previo.temporizador);
+
+  let temporizador: number | undefined;
+  if (variante === "confirmacion" && typeof window !== "undefined") {
+    temporizador = window.setTimeout(() => {
+      cerrarAviso(idFijo);
+    }, duracionAviso(variante));
+  }
+
+  metas.set(idFijo, {
+    variante,
+    ruta: rutaDelNavegador(),
+    temporizador,
+  });
+  recordarAviso(variante, idFijo);
+
   toast.custom(
     (id) => (
       <AvisoVisual
         variante={variante}
         mensaje={mensaje}
         accion={accion}
-        onCerrar={() => toast.dismiss(id)}
+        onCerrar={() => cerrarAviso(String(id))}
       />
     ),
-    { id: idFijo, duration: duracionAviso(variante) },
+    // El cierre de la confirmación lo lleva el temporizador de arriba.
+    // Sonner pausa el suyo al pasar el cursor y lo reinicia si el contenedor se vuelve a montar.
+    { id: idFijo, duration: Number.POSITIVE_INFINITY },
   );
-  recordarAviso(variante, idFijo);
 }

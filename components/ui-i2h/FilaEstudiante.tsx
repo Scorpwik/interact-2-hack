@@ -12,7 +12,9 @@ export function FilaEstudiante({
   const tareas =
     estudiante.numTareas === 0
       ? "Sin tareas"
-      : `${estudiante.numTareas} tareas`;
+      : estudiante.numTareas === 1
+        ? "1 tarea"
+        : `${estudiante.numTareas} tareas`;
   const contenido = (
     <>
       <p className="break-words font-texto text-titulo-tarea font-semibold">

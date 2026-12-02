@@ -1,7 +1,11 @@
 "use server";
 
+import type { EmailOtpType } from "@supabase/supabase-js";
+
 import { crearClienteServidor } from "@/lib/supabase/servidor";
 import type { ResultadoAccion } from "@/lib/tipos";
+import { textoBienvenida } from "@/lib/usuarios/bienvenida";
+import { enviarCorreo } from "@/lib/usuarios/smtp";
 
 function origenPublico(): string {
   const sitio = process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "");
@@ -11,7 +15,20 @@ function origenPublico(): string {
   return "http://localhost:3000";
 }
 
-async function enviarEnlaceDeAcceso(correo: string): Promise<void> {
+const TIPOS_OTP = new Set<EmailOtpType>([
+  "signup",
+  "invite",
+  "magiclink",
+  "recovery",
+  "email_change",
+  "email",
+]);
+
+function tipoOtp(valor: string): EmailOtpType {
+  return TIPOS_OTP.has(valor as EmailOtpType) ? (valor as EmailOtpType) : "recovery";
+}
+
+async function enviarEnlaceDeRecuperacion(correo: string): Promise<void> {
   const supabase = await crearClienteServidor();
   await supabase.auth.resetPasswordForEmail(correo, {
     redirectTo: `${origenPublico()}/login`,
@@ -25,12 +42,74 @@ export async function pedirRecuperacion(
   if (!recortado) {
     return { ok: false, error: "Escribe el correo." };
   }
-  await enviarEnlaceDeAcceso(recortado);
+  await enviarEnlaceDeRecuperacion(recortado);
   return { ok: true, datos: undefined };
 }
 
-export async function enviarAccesoAlCrear(correo: string): Promise<void> {
-  const recortado = correo.trim();
-  if (!recortado) return;
-  await enviarEnlaceDeAcceso(recortado);
+export async function enviarAccesoAlCrear(datos: {
+  nombre: string;
+  correo: string;
+  contrasena: string;
+}): Promise<boolean> {
+  const correo = datos.correo.trim();
+  if (!correo) return false;
+  const mensaje = textoBienvenida({
+    nombre: datos.nombre,
+    correo,
+    contrasena: datos.contrasena,
+    origen: origenPublico(),
+  });
+  const envio = await enviarCorreo({
+    para: correo,
+    asunto: mensaje.asunto,
+    texto: mensaje.texto,
+  });
+  return envio.ok;
+}
+
+export async function confirmarCodigo(
+  code: string,
+): Promise<ResultadoAccion<void>> {
+  const supabase = await crearClienteServidor();
+  const { error } = await supabase.auth.exchangeCodeForSession(code);
+  if (error) {
+    return { ok: false, error: "Ese enlace no sirve o ya venció." };
+  }
+  return { ok: true, datos: undefined };
+}
+
+export async function confirmarToken(
+  tokenHash: string,
+  type: string,
+): Promise<ResultadoAccion<void>> {
+  const supabase = await crearClienteServidor();
+  const { error } = await supabase.auth.verifyOtp({
+    token_hash: tokenHash,
+    type: tipoOtp(type),
+  });
+  if (error) {
+    return { ok: false, error: "Ese enlace no sirve o ya venció." };
+  }
+  return { ok: true, datos: undefined };
+}
+
+export async function definirContrasenaRecuperada(
+  formData: FormData,
+): Promise<ResultadoAccion<void>> {
+  const nueva = String(formData.get("nueva") ?? "");
+  const repetir = String(formData.get("repetir") ?? "");
+  if (nueva.length < 8) {
+    return { ok: false, error: "La contraseña debe tener al menos 8 caracteres." };
+  }
+  if (nueva !== repetir) {
+    return { ok: false, error: "Las contraseñas no coinciden." };
+  }
+  const supabase = await crearClienteServidor();
+  const { data } = await supabase.auth.getUser();
+  if (!data.user) {
+    return { ok: false, error: "El enlace venció. Pide otro desde recuperar contraseña." };
+  }
+  const { error } = await supabase.auth.updateUser({ password: nueva });
+  if (error) return { ok: false, error: "No se pudo guardar la contraseña." };
+  return { ok: true, datos: undefined };
 }

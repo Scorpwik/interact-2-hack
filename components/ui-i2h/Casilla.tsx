@@ -1,5 +1,5 @@
 import type { InputHTMLAttributes } from "react";
-import { CircleAlert } from "lucide-react";
+import { Check, CircleAlert } from "lucide-react";
 
 import { Icono } from "./Icono";
 
@@ -36,9 +36,15 @@ export function Casilla({
           type="checkbox"
           aria-invalid={error ? true : undefined}
           aria-describedby={[idError, idAyuda].filter(Boolean).join(" ") || undefined}
-          className={`size-esp-5 shrink-0 border-2 border-borde-control bg-superficie accent-exito ${FOCO} ${className ?? ""}`}
+          className="peer sr-only"
           {...rest}
         />
+        <span
+          aria-hidden
+          className={`marca-paso pointer-events-none flex size-esp-5 shrink-0 items-center justify-center border-2 border-borde-control bg-superficie text-texto-sobre-accion peer-checked:border-exito peer-checked:bg-exito peer-checked:[&_svg]:opacity-100 peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-foco peer-disabled:text-texto-deshabilitado ${className ?? ""}`}
+        >
+          <Icono icono={Check} tamanio={16} className="marca-paso opacity-0" />
+        </span>
         <span>
           {etiqueta}
           {obligatorio ? (

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type FormEvent } from "react";
 
 import type { AccionFormulario } from "@/lib/tipos";
 
@@ -30,8 +30,13 @@ export function FormularioLogin({ accion }: { accion: AccionFormulario }) {
     window.location.assign(destino);
   }
 
+  function alEnviar(evento: FormEvent<HTMLFormElement>) {
+    evento.preventDefault();
+    void enviar(new FormData(evento.currentTarget));
+  }
+
   return (
-    <form action={enviar} className="flex flex-col gap-esp-4" noValidate>
+    <form onSubmit={alEnviar} className="flex flex-col gap-esp-4" noValidate>
       <label className="flex flex-col gap-esp-2 font-texto text-cuerpo">
         Correo
         <input

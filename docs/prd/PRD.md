@@ -1,17 +1,17 @@
 # PRD — Herramienta de organización de staff del Interact2Hack
 
-**Proyecto final · Desarrollo Web 2 · USFQ** · Avance 2 · entrega: miércoles 25 de noviembre de 2026, 23:59 (hora de Ecuador)
-**Equipo:** Joshua Lozada y Raymond Portilla
+**Proyecto final · Desarrollo Web 2 · USFQ** · Avance 3 · demo con el cliente: miércoles 2 de diciembre de 2026
+**Equipo:** Joshua Lozada (datos, reglas y servidor) y Raymond Portilla (interfaz, diseño y QA)
 **Fuentes:** `docs/fuentes/descripcion-proyecto.md` (descripción del cliente) y `docs/cliente/preguntas.md` (Avance 1, con las respuestas y las notas de la sesión del 11 de noviembre de 2026, y las decisiones del equipo del 23 de noviembre).
 
 > **Cómo leer el origen de cada frase.**
 > - «Descripción» = lo dice la descripción del proyecto.
 > - «P-xx» = respuesta del cliente a esa pregunta.
 > - «N-xx» = nota de la sesión con el cliente.
-> - «D-S-xx» = **decisión del equipo, confirmada por el equipo el 23-nov**, sobre el supuesto S-xx. No son palabras del cliente.
-> - «[SUPUESTO S-xx]» = lo que nadie definió todavía (sección 8).
+> - «D-S-xx» = **decisión del equipo, confirmada por el equipo el 23-nov**, sobre el supuesto S-xx. No son palabras del cliente. Un agente no las trata como hecho del cliente.
+> - «[SUPUESTO S-xx]» o «[SUPUESTO …]» = lo que **nadie definió todavía**, o lo que el equipo decidió sin que el cliente lo confirmara. Va **en el texto de la regla**, no solo en la tabla de la sección 9. La tabla 8.2 lista los S-xx; la 8.4 dice cuáles llevar al cliente el 2 de diciembre.
 >
-> Cuando la descripción y el cliente dicen cosas distintas, manda el cliente. Cuando una decisión del equipo choca con una respuesta o una nota del cliente, la regla sigue provisionalmente la decisión del equipo, la diferencia queda anotada (⚠) y se confirma con el cliente (sección 8.3) antes del Avance 3.
+> Cuando la descripción y el cliente dicen cosas distintas, manda el cliente. Cuando una decisión del equipo choca con una respuesta o una nota del cliente, la regla sigue provisionalmente la decisión del equipo, la diferencia queda anotada (⚠) y se confirma con el cliente (secciones 8.3 y 8.4).
 
 ## 1. Problema y contexto
 
@@ -29,7 +29,7 @@ Durante el Interact2Hack, los organizadores necesitan repartir y controlar el tr
 
 ## 2. Usuarios y perfiles
 
-El acceso es con login y no hay registro propio: las cuentas las crea un administrador (Descripción, N-11). Cada usuario tiene un perfil, administrador o estudiante (N-11), y entra con el correo que le registró el administrador, que no tiene que ser el estudiantil (D-S-17).
+El acceso es con login y no hay registro propio: las cuentas las crea un administrador (Descripción, N-11). Cada usuario tiene un perfil, administrador o estudiante (N-11), y entra con el correo que le registró el administrador. [SUPUESTO: no tiene que ser el estudiantil (D-S-17); P-02 dijo «Correo estud».]
 
 ### Super administrador
 Existe **un único super administrador fijo, que no se crea ni se borra desde la herramienta** (N-13, D-S-03). Puede todo lo que puede un administrador. Nadie más puede cambiar su contraseña (D-S-04).
@@ -133,7 +133,7 @@ Queda fuera de esta versión:
 ## 6. Reglas de negocio
 
 ### Cuentas y acceso
-- **R1.** Solo se entra con una cuenta creada por un administrador; no hay registro propio (Descripción, N-11). Se entra con el correo que registró el administrador, estudiantil o no, y una contraseña (D-S-17).
+- **R1.** Solo se entra con una cuenta creada por un administrador; no hay registro propio (Descripción, N-11). Se entra con el correo que registró el administrador y una contraseña. [SUPUESTO: P-02 dijo «Correo estud»; el equipo acepta cualquier correo, no solo el estudiantil (D-S-17).]
 - **R2.** Hay dos perfiles, administrador y estudiante, y cada usuario tiene uno. Un administrador puede crear administradores y estudiantes (N-11).
 - **R3.** Existe un único super administrador fijo, que no se crea ni se borra desde la herramienta (N-13, D-S-03). Nadie más puede cambiar su contraseña (D-S-04).
 - **R4.** Al crear un usuario, el administrador le entrega la contraseña. Que la herramienta se la envíe por correo es Should (SH1, P-03, D-S-14).
@@ -150,7 +150,7 @@ Queda fuera de esta versión:
 - **R11. Una tarea está siempre en uno, y solo uno, de estos cinco estados** (P-09, N-21):
   - **Sin asignar:** no tiene responsables y su hora no ha llegado (P-09 «No asignado», N-05). Puede tener pasos marcados si perdió a sus responsables (R6).
   - **Pendiente:** tiene al menos un responsable, ningún paso marcado y su hora no ha llegado (P-09).
-  - **En ejecución:** tiene al menos un paso marcado, no está completada y su hora no ha llegado. Entra en este estado cuando alguien marca el primer paso; abrir la tarea sin marcar nada no la pone en ejecución (P-09, D-S-22). ⚠ P-01 decía «Mientras se abre se pone en ejecución».
+  - **En ejecución:** tiene al menos un paso marcado, no está completada y su hora no ha llegado. Entra en este estado cuando alguien marca el primer paso; abrir la tarea sin marcar nada no la pone en ejecución (P-09, D-S-22). [SUPUESTO: el equipo sigue D-S-22, no P-01 («Mientras se abre se pone en ejecución»).] ⚠
   - **Vencida:** llegó su hora de vencimiento, desde el minuto exacto, y no está completada, tenga o no pasos marcados (P-14).
   - **Completada:** un responsable marcó todos los pasos, escribió observaciones y confirmó deslizando «completar tarea» (P-09, N-09, N-22, D-S-24). Solo sale de este estado si un administrador la reabre (R26).
 - **R12. Marcas que se suman al estado.** No son estados:
@@ -167,7 +167,7 @@ Queda fuera de esta versión:
 - **R17. Una tarea abierta a la vez.** Cada paso queda guardado en cuanto se marca, y el responsable puede salir de la tarea y volver sin perder nada. Pero mientras tenga una tarea abierta sin terminar, **no puede empezar otra**: si lo intenta, la herramienta le avisa por qué (P-10, D-S-26).
   - «Tarea abierta» es una tarea en ejecución en la que esa persona marcó al menos un paso. La restricción termina cuando la tarea se completa, se reasigna, se elimina, esa persona deja de ser responsable, o la tarea pasa a Vencida (deja de estar En ejecución); desde ese momento el estudiante puede empezar otra tarea. [SUPUESTO S-41]
   - Las tareas urgentes no son una excepción. [SUPUESTO S-41; ver 8.3]
-- **R18. Desmarcar.** Mientras la tarea no esté completada, cualquier responsable puede desmarcar un paso. Si quedan cero pasos marcados, la tarea vuelve a Pendiente, o sigue Vencida (D-S-27; P-11 sin respuesta del cliente).
+- **R18. Desmarcar.** Mientras la tarea no esté completada, cualquier responsable puede desmarcar un paso. Si quedan cero pasos marcados, la tarea vuelve a Pendiente, o sigue Vencida. [SUPUESTO: el cliente no respondió P-11; el equipo decidió que sí se puede desmarcar (D-S-27).]
 - **R19. Sin internet.** Sin conexión, la herramienta muestra un aviso y no deja marcar ni desmarcar pasos, ni completar (N-23, D-S-02).
 - **R20. Observaciones.** Cualquier responsable puede escribir observaciones mientras ejecuta la tarea (N-09). Quedan guardadas con la tarea, con su autor, y las ven los responsables y los administradores. [SUPUESTO S-40]
 
@@ -190,7 +190,7 @@ Queda fuera de esta versión:
 
 ### Tablero de cumplimiento y listas
 - **R30. Tarjetas.** El tablero es la página principal del administrador (N-04, N-05). Muestra una tarjeta por tarea, con su estado en color y con nombre, el temporizador, el lugar, los responsables, el avance en pasos («3 de 5») y sus marcas (por vencer, urgente, en edición) (N-05, N-10). El porcentaje además de «3 de 5» es Could (CO1, D-S-13). Que el estado nunca dependa solo del color es [SUPUESTO S-31].
-- **R31. Orden por defecto.** Por defecto, el tablero agrupa las tareas en este orden: **Pendientes, Vencidas, Por vencer, En ejecución, Sin asignar, Terminadas**. Cada tarea aparece en un solo grupo; una tarea por vencer va en «Por vencer». (D-S-32: las pendientes «van primeras»; el resto, en el orden de N-21.) ⚠ N-21 empezaba por «vencidas»; ver 8.3.
+- **R31. Orden por defecto.** Por defecto, el tablero agrupa las tareas en este orden: **Pendientes, Vencidas, Por vencer, En ejecución, Sin asignar, Terminadas**. Cada tarea aparece en un solo grupo; una tarea por vencer va en «Por vencer». [SUPUESTO: N-21 enumeró «vencidas» primero y no mencionó las pendientes; el equipo pone las pendientes primero (D-S-32).] ⚠ Ver 8.3.
 - **R32. Filtros y orden.** Un panel permite al administrador elegir cómo ordenar las tareas (D-S-33): por cercanía al vencimiento o de la más reciente a la más antigua (N-07), o por estado. También permite filtrar «por vencer» (N-08). Ordenar por lugar es Could (CO2). [SUPUESTO S-46]
 - **R33. Totales.** El tablero muestra cuántas tareas hay en cada estado, incluido cuántas están ejecutadas y cuántas pendientes (N-06).
 - **R34. Apartado de completadas.** Las tareas completadas se acumulan y se ven en un apartado propio (P-06, D-S-34), tanto en el tablero («Terminadas») como en la lista del estudiante.
@@ -294,11 +294,30 @@ Son decisiones del equipo, no respuestas del cliente. Se citan como D-S-xx.
 11. **D-S-26 y las urgentes.** ¿Puede alguien con una tarea abierta empezar una urgente? (S-41)
 12. **Cuántas tareas, estudiantes y días de evento** hay: afecta cómo se ve el tablero y el panel de estudiantes.
 
+### 8.4 Prioridad para el cliente el 2 de diciembre
+
+El Avance 3 **ya está construido** con las decisiones del equipo. Lo que sigue abierto no bloquea compilar: bloquea **cerrar el PRD con el cliente**. Si el cliente dice que no, hay que cambiar la regla (y, si aplica, un `fix` del guion).
+
+Llevar **estas ocho**, en este orden. El resto de S-xx de 8.2 se confirma después, o se deja como decisión del equipo:
+
+| # | Preguntar | Por qué bloquea el Avance 3 | Ya está en la app |
+| --- | --- | --- | --- |
+| 1 | Si una tarea vence con el estudiante dentro, ¿puede terminarla? (P-14 frente a R24 / D-S-08) | Choca con lo que dijo el cliente | Sí |
+| 2 | En el tablero, ¿van primero las pendientes o las vencidas? (N-21 frente a R31) | El orden por defecto de la demo | Sí |
+| 3 | Una urgente, ¿llega también a quien no está disponible ese día? ¿Quién la marca? ¿Se puede empezar una urgente con otra tarea abierta? (R27, R28, S-05, S-41) | Asignación y ejecución en el guion | Sí |
+| 4 | ¿Se entra con cualquier correo, no solo el estudiantil? ¿Credenciales solo por correo, no WhatsApp? (R1, R4, W2) | Login de la demo | Sí |
+| 5 | Si se marcó un paso por error, ¿se puede desmarcar? (P-11; R18) | El cliente no respondió | Sí |
+| 6 | ¿Seguimos el brandboard «Señal Neón»? (P-16) | Toda la interfaz | Sí |
+| 7 | ¿Las horas son las de Ecuador continental? (S-21, R10) | Temporizadores y cron | Sí |
+| 8 | ¿Está bien reabrir una completada y el aviso «por vencer» con la app cerrada? (SH4, SH3) | Should ya entregados | Sí |
+
+No se le pregunta al cliente el 2 de diciembre (no se le preguntó nunca, o no cambia la demo): S-09, S-12, S-31, S-37, S-39, S-40, S-42, S-44, S-46, S-47, S-48, y el volumen exacto de tareas. Detalle en `docs/cliente/preguntas.md` sección 8.
+
 ## 9. Trazabilidad
 
 | Regla | Respuesta o nota del cliente | Decisión del equipo (D-S-xx) | Supuesto abierto |
 | --- | --- | --- | --- |
-| R1 | Descripción · N-11 | D-S-17 | — |
+| R1 | Descripción · N-11 · P-02 | D-S-17 | [SUPUESTO] correo no solo estudiantil |
 | R2 | N-11 | — | — |
 | R3 | N-13 | D-S-03 · D-S-04 | — |
 | R4 | P-03 | D-S-14 | — |
@@ -308,14 +327,14 @@ Son decisiones del equipo, no respuestas del cliente. Se citan como D-S-xx.
 | R8 | Descripción · N-01 | D-S-07 | — |
 | R9 | N-03 | D-S-20 | — |
 | R10 | — | — | S-21 |
-| R11 | P-09 · P-14 · N-05 · N-09 · N-21 · N-22 · P-01 | D-S-22 · D-S-24 | — |
+| R11 | P-09 · P-14 · N-05 · N-09 · N-21 · N-22 · P-01 | D-S-22 · D-S-24 | [SUPUESTO] ejecución al marcar, no al abrir |
 | R12 | P-12 · N-15 · P-09 | D-S-23 | S-38 |
 | R13 | P-09 | D-S-23 | S-48 |
 | R14 | P-12 | D-S-15 | S-39 |
 | R15 | N-05 | — | — |
 | R16 | P-01 · P-05 · N-09 · N-22 | D-S-24 | S-40 |
 | R17 | P-10 | D-S-26 | S-41 |
-| R18 | P-11 (sin respuesta) | D-S-27 | — |
+| R18 | P-11 (sin respuesta) | D-S-27 | [SUPUESTO] se puede desmarcar |
 | R19 | N-23 | D-S-02 | — |
 | R20 | N-09 | — | S-40 |
 | R21 | P-05 | — | S-42 |
@@ -328,7 +347,7 @@ Son decisiones del equipo, no respuestas del cliente. Se citan como D-S-xx.
 | R28 | P-02 · N-18 | D-S-35 · D-S-05 | S-45 |
 | R29 | N-20 | D-S-36 | — |
 | R30 | N-04 · N-05 · N-10 | D-S-13 | S-31 |
-| R31 | N-21 | D-S-32 | — |
+| R31 | N-21 | D-S-32 | [SUPUESTO] pendientes primero |
 | R32 | N-07 · N-08 | D-S-33 | S-46 |
 | R33 | N-06 | — | — |
 | R34 | P-06 | D-S-34 | — |

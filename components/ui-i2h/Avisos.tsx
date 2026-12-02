@@ -58,7 +58,7 @@ function AvisoVisual({
 
   return (
     <div
-      className={`flex w-full max-w-full items-center gap-esp-3 border border-borde bg-superficie p-esp-4 text-texto ${ESTILO[variante]}`}
+      className={`entrada-ui flex w-full max-w-full items-center gap-esp-3 border border-borde bg-superficie p-esp-4 text-texto ${ESTILO[variante]}`}
       role={variante === "error" ? "alert" : "status"}
       aria-live={variante === "error" ? "assertive" : "polite"}
     >
@@ -109,8 +109,6 @@ export function avisar({
   mensaje: string;
   accion?: AccionAviso;
 }) {
-  const persistente = variante !== "confirmacion";
-
   toast.custom(
     (id) => (
       <AvisoVisual
@@ -120,8 +118,6 @@ export function avisar({
         onCerrar={() => toast.dismiss(id)}
       />
     ),
-    {
-      duration: persistente ? Infinity : 4000,
-    },
+    { duration: 5000 },
   );
 }

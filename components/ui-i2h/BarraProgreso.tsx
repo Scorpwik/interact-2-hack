@@ -25,7 +25,7 @@ export function BarraProgreso({
         aria-label={`${marcados} de ${total} pasos`}
       >
         <div
-          className="h-full"
+          className="progreso-lineal h-full"
           style={{
             width: `${ancho}%`,
             backgroundImage: "var(--progreso)",

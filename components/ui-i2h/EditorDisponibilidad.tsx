@@ -15,7 +15,7 @@ export function EditorDisponibilidad({
   onChange,
 }: {
   bloques: BloqueDisponibilidad[];
-  dias?: string[];
+  dias?: { valor: string; etiqueta: string }[];
   onChange: (bloques: BloqueDisponibilidad[]) => void;
 }) {
   return (
@@ -38,8 +38,8 @@ export function EditorDisponibilidad({
                 className={`min-h-esp-7 border-2 border-borde-control bg-superficie px-esp-2 text-cuerpo ${FOCO}`}
               >
                 {dias.map((dia) => (
-                  <option key={dia} value={dia}>
-                    {dia}
+                  <option key={dia.valor} value={dia.valor}>
+                    {dia.etiqueta}
                   </option>
                 ))}
               </select>
@@ -96,7 +96,7 @@ export function EditorDisponibilidad({
         onClick={() =>
           onChange([
             ...bloques,
-            { dia: dias?.[0] ?? "", desde: "08:00", hasta: "18:00" },
+            { dia: dias?.[0]?.valor ?? "", desde: "08:00", hasta: "18:00" },
           ])
         }
         className={`inline-flex min-h-esp-7 items-center gap-esp-2 self-start font-texto text-boton font-semibold text-accion ${FOCO}`}

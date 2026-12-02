@@ -1,10 +1,14 @@
 "use client";
 
-import { CircleAlert } from "lucide-react";
+import Link from "next/link";
+import { ArrowLeft, CircleAlert } from "lucide-react";
 
 import { Boton } from "@/components/ui-i2h/Boton";
 import { CampoTexto } from "@/components/ui-i2h/Campo";
 import { Icono } from "@/components/ui-i2h/Icono";
+
+const FOCO =
+  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foco";
 
 export function RecuperarVista({
   correo,
@@ -24,6 +28,13 @@ export function RecuperarVista({
   return (
     <main className="flex min-h-dvh flex-col justify-center bg-fondo px-esp-4 py-esp-6">
       <div className="mx-auto flex w-full max-w-[32rem] flex-col gap-esp-5">
+        <Link
+          href="/login"
+          className={`presionable inline-flex min-h-esp-7 items-center gap-esp-2 self-start font-texto text-boton font-semibold text-accion ${FOCO}`}
+        >
+          <Icono icono={ArrowLeft} />
+          Regresar
+        </Link>
         <h1 className="font-display text-h1 font-black uppercase">
           Recuperar contraseña
         </h1>

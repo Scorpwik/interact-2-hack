@@ -34,7 +34,17 @@ export function FormularioNuevoUsuario() {
           avisar({ variante: "error", mensaje: resultado.error });
           return resultado;
         }
-        avisar({ variante: "confirmacion", mensaje: "Usuario guardado." });
+        const correoEnviado =
+          resultado.datos &&
+          typeof resultado.datos === "object" &&
+          "correoEnviado" in resultado.datos &&
+          resultado.datos.correoEnviado === true;
+        avisar({
+          variante: correoEnviado ? "confirmacion" : "error",
+          mensaje: correoEnviado
+            ? "Usuario guardado. Enviamos la bienvenida con su correo y contraseña."
+            : "Usuario guardado. No se pudo enviar el correo de bienvenida.",
+        });
         router.push("/usuarios");
         router.refresh();
         return resultado;

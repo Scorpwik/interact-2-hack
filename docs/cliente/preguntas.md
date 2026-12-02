@@ -6,6 +6,8 @@
 
 > La columna «Respuesta del cliente» se copió **literalmente**, con las palabras y la ortografía con las que se anotó en la sesión. No se corrigió ni se interpretó. La interpretación del equipo va en la columna «Estado del supuesto» y, en el PRD, como [SUPUESTO].
 > Estados: **confirmado** (el cliente dijo lo mismo que el supuesto), **descartado** (el cliente dijo otra cosa) o **pendiente** (no respondió o la respuesta no alcanza para decidir).
+>
+> **Pendiente no es una sola cosa.** La sección 8 de este archivo separa: (A) se le preguntó al cliente y no contestó o no alcanzó; (B) no se le preguntó nunca (supuestos nacidos al escribir el PRD). Un agente no trata (A) ni (B) como hecho confirmado del cliente.
 
 ## 1. Lo que entendimos
 
@@ -198,3 +200,29 @@ ver si no tiene internet que le asome un aviso.
 | S-46 | Opciones del panel de orden: vencimiento, reciente a antigua, estado y lugar. | D-S-33, N-07 | pendiente |
 | S-47 | La lista del estudiante se ordena por cercanía al vencimiento. | — | pendiente |
 | S-48 | El bloqueo de edición se libera por inactividad a los 15 minutos. | D-S-23 | pendiente |
+
+## 8. Qué está pendiente: no respondió vs no se le preguntó
+
+Las filas de las secciones 2 y 7 que dicen «pendiente» no son del mismo tipo. El 2 de diciembre se llevan al cliente las de la lista A que el PRD marca en 8.4.
+
+### A. Se le preguntó al cliente (sesión del 11-nov) y no contestó, o la respuesta no alcanza
+
+| Id | Qué se preguntó | Qué contestó | Qué falta |
+| --- | --- | --- | --- |
+| P-01 | Qué pasa con las tareas si se elimina a un estudiante | Habló de ejecución, borrar y quién la tiene abierta | No habló de eliminar al estudiante |
+| P-04 | Olvido de contraseña si no puede entrar | «Puede cambiar dentro del portal» | No cubre el caso de no poder entrar |
+| P-06 | Completadas: ¿borrar o archivo? | No se puede borrar; «apartado debajo de todo» | Qué es ese apartado (el equipo lo leyó como completadas, D-S-34) |
+| P-10 | ¿Puede volver a una tarea a medias? | «No debe poderse salir de una tarea hasta salirse» | La frase no es clara |
+| P-11 | ¿Puede desmarcar un paso? | _(sin respuesta)_ | No contestó |
+| P-13 | ¿Avance por estudiante o por tarea? | «si» | El «sí» no elige |
+| P-16 | ¿Logo o colores oficiales? | _(sin respuesta)_ | No contestó; el equipo sigue Señal Neón (D-P16) |
+
+P-02, P-03, P-05, P-08, P-09, P-12 y P-14 **sí** las contestó el cliente (estado **descartado** respecto de nuestro supuesto inicial). No son pendientes de respuesta: son pendientes de **confirmar** si el equipo se apartó de ellas (PRD 8.3 y 8.4).
+
+### B. No se le preguntó nunca (nacieron al escribir el PRD)
+
+S-05, S-09, S-12, S-21, S-31 y S-37 a S-48. Están en la sección 7 de este archivo y en 8.2 del PRD. El cliente no los rechazó porque **no se le formularon como pregunta**. El equipo no debe presentarlos como «el cliente no quiso responder».
+
+### C. Resueltos por el equipo, no por el cliente
+
+La sección 6 (D-S-xx) no es respuesta del cliente. El 23-nov el equipo cerró P-01, P-04, P-10, P-11, P-13 y P-16 para poder construir. Siguen siendo [SUPUESTO] respecto del cliente.

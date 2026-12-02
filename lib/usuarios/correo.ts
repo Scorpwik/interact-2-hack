@@ -2,9 +2,13 @@
 
 import type { EmailOtpType } from "@supabase/supabase-js";
 
+import { crearClienteAdmin } from "@/lib/supabase/admin";
 import { crearClienteServidor } from "@/lib/supabase/servidor";
 import type { ResultadoAccion } from "@/lib/tipos";
-import { textoBienvenida } from "@/lib/usuarios/bienvenida";
+import {
+  plantillaBienvenida,
+  plantillaRecuperacion,
+} from "@/lib/usuarios/plantillas-correo";
 import { enviarCorreo } from "@/lib/usuarios/smtp";
 
 function origenPublico(): string {
@@ -29,9 +33,21 @@ function tipoOtp(valor: string): EmailOtpType {
 }
 
 async function enviarEnlaceDeRecuperacion(correo: string): Promise<void> {
-  const supabase = await crearClienteServidor();
-  await supabase.auth.resetPasswordForEmail(correo, {
-    redirectTo: `${origenPublico()}/login`,
+  const origen = origenPublico();
+  const admin = crearClienteAdmin();
+  const { data, error } = await admin.auth.admin.generateLink({
+    type: "recovery",
+    email: correo,
+    options: { redirectTo: `${origen}/login` },
+  });
+  const enlace = data?.properties?.action_link;
+  if (error || !enlace) return;
+  const mensaje = plantillaRecuperacion({ enlace, origen });
+  await enviarCorreo({
+    para: correo,
+    asunto: mensaje.asunto,
+    texto: mensaje.texto,
+    html: mensaje.html,
   });
 }
 
@@ -53,7 +69,7 @@ export async function enviarAccesoAlCrear(datos: {
 }): Promise<boolean> {
   const correo = datos.correo.trim();
   if (!correo) return false;
-  const mensaje = textoBienvenida({
+  const mensaje = plantillaBienvenida({
     nombre: datos.nombre,
     correo,
     contrasena: datos.contrasena,
@@ -63,6 +79,7 @@ export async function enviarAccesoAlCrear(datos: {
     para: correo,
     asunto: mensaje.asunto,
     texto: mensaje.texto,
+    html: mensaje.html,
   });
   return envio.ok;
 }

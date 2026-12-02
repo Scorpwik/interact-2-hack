@@ -3,6 +3,7 @@ import { crearClienteServidor } from "@/lib/supabase/servidor";
 import { fechaEnEcuador } from "@/lib/tareas/validacion";
 import { formatearHora, temporizador } from "@/lib/tiempo";
 import type {
+  BloqueDisponibilidad,
   OpcionResponsable,
   PersonaResumen,
   TareaTarjeta,
@@ -163,30 +164,43 @@ export async function listarOpcionesResponsables(
     ids.length > 0
       ? await supabase
           .from("disponibilidades")
-          .select("perfil, desde, hasta")
-          .eq("dia", dia)
+          .select("perfil, dia, desde, hasta")
           .in("perfil", ids)
-      : { data: [] as { perfil: string; desde: string; hasta: string }[] };
+      : {
+          data: [] as {
+            perfil: string;
+            dia: string;
+            desde: string;
+            hasta: string;
+          }[],
+        };
 
-  const porPerfil = new Map<string, string[]>();
+  const porPerfil = new Map<string, BloqueDisponibilidad[]>();
   for (const bloque of bloques ?? []) {
-    const texto = `${horaCorta(bloque.desde)}–${horaCorta(bloque.hasta)}`;
     const lista = porPerfil.get(bloque.perfil) ?? [];
-    lista.push(texto);
+    lista.push({
+      dia: bloque.dia,
+      desde: horaCorta(bloque.desde),
+      hasta: horaCorta(bloque.hasta),
+    });
     porPerfil.set(bloque.perfil, lista);
   }
 
   return estudiantes.map((estudiante) => {
-    const horarios = porPerfil.get(estudiante.id);
-    const disponible = Boolean(horarios && horarios.length > 0);
+    const delPerfil = porPerfil.get(estudiante.id) ?? [];
+    const deHoy = delPerfil.filter((bloque) => bloque.dia === dia);
+    const horarios = deHoy.map(
+      (bloque) => `${bloque.desde}–${bloque.hasta}`,
+    );
+    const disponible = deHoy.length > 0;
     return {
       id: estudiante.id,
       nombre: estudiante.nombre,
-      disponibilidadTexto: disponible
-        ? (horarios ?? []).join(", ")
-        : "Sin horario hoy",
+      disponibilidadTexto:
+        horarios.length > 0 ? horarios.join(", ") : "Sin horario hoy",
       disponible,
       seleccionado: false,
+      bloques: delPerfil,
     };
   });
 }

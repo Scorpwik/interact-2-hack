@@ -45,6 +45,9 @@ export async function proxy(request: NextRequest) {
 
   if (!usuarioId) {
     if (publica) return respuesta;
+    if (request.headers.has("next-action") || request.headers.has("Next-Action")) {
+      return respuesta;
+    }
     const login = request.nextUrl.clone();
     login.pathname = "/login";
     login.search = "";

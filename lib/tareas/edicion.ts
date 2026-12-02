@@ -157,6 +157,15 @@ export async function tomarBloqueo(tareaId: string): Promise<ResultadoAccion<voi
   if (!perfil || perfil.rol !== "admin") {
     return { ok: false, error: "No puedes editar tareas." };
   }
+  const fila = await filaVista(tareaId);
+  const estado = fila?.estado ?? "";
+  const marcados = fila?.pasos_marcados ?? 0;
+  if (
+    !puedeEditarCompleto(estado, marcados) &&
+    !puedeAgregarResponsables(estado, marcados)
+  ) {
+    return { ok: false, error: mensajeNoEditar(estado) };
+  }
   const supabase = await crearClienteServidor();
   const { error } = await (supabase as unknown as ClienteRpc).rpc("tomar_bloqueo", {
     p_tarea: tareaId,

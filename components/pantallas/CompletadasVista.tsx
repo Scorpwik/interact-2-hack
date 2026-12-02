@@ -12,7 +12,7 @@ export function CompletadasVista({ tareas }: { tareas: TareaTarjeta[] }) {
         <ul className="flex flex-col gap-esp-4">
           {tareas.map((tarea) => (
             <li key={tarea.id} className="min-w-0">
-              <TarjetaTarea tarea={tarea} />
+              <TarjetaTarea tarea={tarea} href={`/tarea/${tarea.id}`} />
             </li>
           ))}
         </ul>

@@ -73,3 +73,16 @@ Los puntos 1–3 son «no pasa» de producto. 4–6 son de recorrido / datos.
 - [ ] Dos dispositivos a la vez para #7 (tablero + lista).
 - [ ] Tras `npm run demo`, repetir #3 (alta), #4 (urgente nueva), #9 (completar) y #10 (reasignar y ver Terminadas).
 - [ ] Segunda sesión de administrador para «En edición» (R13).
+
+## Retest 2 de diciembre de 2026 (~10:25 America/Guayaquil)
+
+**Entorno:** producción [https://interact-2-hack.vercel.app](https://interact-2-hack.vercel.app), sesión ya abierta de Ana Torres. Chrome con viewport 390×844. **Sin celular físico. Sin modo avión. Sin segunda pantalla de administrador.** No se corrió `npm run demo`.
+
+| # | Resultado obtenido | Pasa |
+| --- | --- | --- |
+| 5 | Lista de Ana: cinco vencidas (incluye «trasn»). Logo Interact2Hack a la izquierda. Barra inferior Mis tareas / Completadas / Perfil. **No hay** kicker «VENCE PRIMERO» ni `TarjetaSenal`. | **no pasa** (sigue el recorte de vistas; falta celular real) |
+| Detalle | `/tarea/ee0c7c3b-…` «Preparar Sala 3»: «Regresar a Mis tareas»; pasos como botones; «Completar tarea» deshabilitado. **No** hay `ItemChecklist` ni `DeslizarParaCompletar`. | **no pasa** (conexión de vistas, Joshua) |
+| 8 | No se probó modo avión. | **no se pudo comprobar** |
+| Demo | Todas las tareas de Ana vencidas (~44 h). Cumplimiento del guion no aplica. | **no pasa** hasta `npm run demo` |
+
+Las correcciones de avisos (DESIGN.md §5.8) y del checklist del catálogo están en la rama `fix/revision-demo`. No están en producción hasta el merge.

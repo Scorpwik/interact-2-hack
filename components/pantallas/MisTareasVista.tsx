@@ -12,7 +12,7 @@ export function MisTareasVista({
   completadas: TareaTarjeta[];
 }) {
   return (
-    <div className="mx-auto flex w-full max-w-[1200px] flex-col gap-esp-6">
+    <div className="mx-auto flex w-full max-w-[length:var(--ancho-contenido,1200px)] flex-col gap-esp-6">
       <h1 className="font-display text-h1 font-black uppercase">Mis tareas</h1>
       {senal ? (
         <TarjetaSenal tarea={senal} href={`/tarea/${senal.id}`} />

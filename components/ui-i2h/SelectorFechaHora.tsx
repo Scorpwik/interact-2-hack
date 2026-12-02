@@ -169,7 +169,7 @@ export function SelectorFechaHora({
         <div
           role="dialog"
           aria-label="Elegir fecha y hora"
-          className="absolute z-20 mt-esp-2 w-full border-2 border-borde-control bg-superficie p-esp-3 shadow-[var(--sombra-flotante)]"
+          className="absolute z-20 mt-esp-2 w-full min-w-0 border-2 border-borde-control bg-superficie p-esp-3 shadow-[var(--sombra-flotante)]"
         >
           <div className="mb-esp-3 flex items-center justify-between gap-esp-2">
             <button
@@ -180,7 +180,7 @@ export function SelectorFechaHora({
             >
               <Icono icono={ChevronLeft} />
             </button>
-            <p className="font-display text-h2 font-black uppercase">
+            <p className="min-w-0 flex-1 break-words text-center font-display text-h2 font-black uppercase">
               {MESES[mes - 1]} {anio}
             </p>
             <button
@@ -213,7 +213,7 @@ export function SelectorFechaHora({
                   aria-pressed={elegido}
                   aria-label={`${dia} de ${MESES[mes - 1]} de ${anio}`}
                   onClick={() => elegirDia(dia)}
-                  className={`inline-flex h-esp-7 items-center justify-center font-texto text-cuerpo ${FOCO} ${elegido ? "bg-accion text-texto-sobre-accion" : "text-texto"} ${esHoy && !elegido ? "outline-2 outline-foco" : ""}`}
+                  className={`inline-flex min-h-esp-7 w-full items-center justify-center font-texto text-cuerpo ${FOCO} ${elegido ? "bg-accion text-texto-sobre-accion" : "text-texto"} ${esHoy && !elegido ? "outline-2 outline-foco" : ""}`}
                 >
                   {dia}
                 </button>

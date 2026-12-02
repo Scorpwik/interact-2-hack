@@ -1,6 +1,7 @@
 "use client";
 
-import { useMemo, useState, useTransition } from "react";
+import { useMemo, useRef, useState, useTransition } from "react";
+import { flushSync } from "react-dom";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 
@@ -35,7 +36,9 @@ export function DetalleTableroCliente({
   const enLinea = useEnLinea();
   const [pasos, setPasos] = useState<PasoVista[]>(inicial.pasos);
   const [observacion, setObservacion] = useState("");
-  const [pendiente, startTransition] = useTransition();
+  const [guardando, setGuardando] = useState(false);
+  const guardandoCuenta = useRef(0);
+  const [, startTransition] = useTransition();
   const [confirmarReabrir, setConfirmarReabrir] = useState(false);
 
   const completada = inicial.estado === "completada";
@@ -59,13 +62,27 @@ export function DetalleTableroCliente({
     iniciadaPor: inicial.iniciadaPor,
   };
 
+  function marcarGuardando() {
+    guardandoCuenta.current += 1;
+    setGuardando(true);
+  }
+
+  function terminarGuardado() {
+    guardandoCuenta.current = Math.max(0, guardandoCuenta.current - 1);
+    setGuardando(guardandoCuenta.current > 0);
+  }
+
   async function alternar(id: string, marcado: boolean) {
     if (soloLectura || sinConexion) return;
     const anteriores = pasos;
-    setPasos((lista) =>
-      lista.map((item) => (item.id === id ? { ...item, marcado } : item)),
-    );
+    flushSync(() => {
+      setPasos((lista) =>
+        lista.map((item) => (item.id === id ? { ...item, marcado } : item)),
+      );
+      marcarGuardando();
+    });
     const resultado = await marcarPaso(id, marcado, inicial.id);
+    terminarGuardado();
     if (!resultado.ok) {
       setPasos(anteriores);
       avisar({
@@ -82,9 +99,11 @@ export function DetalleTableroCliente({
   }
 
   async function completar() {
-    if (soloLectura || sinConexion || motivo) return;
+    if (soloLectura || sinConexion || motivo || guardando) return;
+    flushSync(() => marcarGuardando());
     const resultado = await completarTarea(inicial.id, observacion);
     if (!resultado.ok) {
+      terminarGuardado();
       avisar({ variante: "error", mensaje: resultado.error });
       return;
     }
@@ -105,14 +124,14 @@ export function DetalleTableroCliente({
         sinConexion={sinConexion}
         observacion={observacion}
         onAlternarPaso={(id, marcado) => {
-          startTransition(() => void alternar(id, marcado));
+          void alternar(id, marcado);
         }}
         onCambiarObservacion={setObservacion}
         onCompletar={() => {
-          startTransition(() => void completar());
+          void completar();
         }}
         motivoBloqueo={
-          pendiente ? "Guardando" : soloLectura ? "Solo lectura" : motivo
+          guardando ? "Guardando…" : soloLectura ? "Solo lectura" : motivo
         }
         soloLectura={soloLectura}
       />
@@ -161,8 +180,9 @@ export function DetalleTableroCliente({
           });
         }}
       />
-      <section className="flex flex-col gap-esp-3">
-        <h2 className="font-display text-h2 font-bold uppercase">Historial</h2>
+      <section className="flex flex-col gap-esp-3 border-t-4 border-t-accion pt-esp-4">
+        <p className="kicker">Historial</p>
+        <h2 className="font-display text-h2 font-black uppercase">Historial</h2>
         <HistorialEjecucion eventos={eventos} />
       </section>
     </div>

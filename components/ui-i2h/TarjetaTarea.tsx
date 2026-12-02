@@ -18,7 +18,7 @@ export function TarjetaTarea({
   const enEdicion = tarea.marcas.includes("en_edicion");
   const contenido = (
     <>
-      <div className="flex flex-col items-start gap-esp-2">
+      <div className="flex flex-wrap items-start justify-between gap-esp-3">
         <div className="flex min-w-0 flex-wrap gap-esp-2">
           <Insignia tipo={tarea.estado} />
           {ORDEN_MARCAS.filter((marca) => tarea.marcas.includes(marca)).map(
@@ -37,7 +37,9 @@ export function TarjetaTarea({
             ),
           )}
         </div>
-        <Temporizador t={tarea.temporizador} />
+        <div className="ml-auto shrink-0 text-right">
+          <Temporizador t={tarea.temporizador} />
+        </div>
       </div>
       <h3
         className={`mt-esp-2 break-words font-texto text-titulo-tarea font-semibold md:mt-esp-3 ${tarea.estado === "completada" || enEdicion ? "text-texto-suave" : "text-texto"}`}
@@ -61,7 +63,8 @@ export function TarjetaTarea({
     </>
   );
 
-  const clases = `presionable block min-h-esp-7 min-w-0 border-2 border-borde bg-superficie p-esp-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foco md:p-esp-4 ${enEdicion ? "text-texto-suave" : "hover:border-borde-control"}`;
+  const ahora = tarea.estado === "en_ejecucion" ? "border-l-4 border-l-exito" : "";
+  const clases = `presionable block min-h-esp-7 min-w-0 border-2 border-borde bg-superficie p-esp-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foco ${ahora} ${enEdicion ? "text-texto-suave" : "hover:border-borde-control"}`;
 
   if (enEdicion || !href) {
     return <article className={clases}>{contenido}</article>;

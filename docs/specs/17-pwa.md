@@ -4,7 +4,7 @@
 
 ## 1. Objetivo
 
-Permitir instalar Señal de Turno en el celular con nombre, colores e íconos, sin trabajo sin conexión (W3).
+Permitir instalar Interact2Hack en el celular con nombre, colores e íconos, sin trabajo sin conexión (W3).
 
 ## 2. Requisitos que cubre
 

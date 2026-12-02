@@ -1,4 +1,4 @@
-# AGENTS.md — harness de desarrollo · Señal de Turno
+# AGENTS.md — harness de desarrollo · Interact2Hack
 
 Este archivo es el harness para los agentes de Cursor (y para cualquier persona) que programen la herramienta de organización de staff del Interact2Hack. **Léelo entero antes de cada tarea.** Equipo: Joshua Lozada y Raymond Portilla. Entrega: Avance 3, miércoles 2 de diciembre de 2026.
 

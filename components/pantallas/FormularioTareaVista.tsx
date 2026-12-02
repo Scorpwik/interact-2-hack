@@ -89,55 +89,69 @@ export function FormularioTareaVista({
   }
 
   return (
-    <form onSubmit={enviar} className="flex max-w-full flex-col gap-esp-5" noValidate>
+    <form
+      onSubmit={enviar}
+      className="mx-auto flex w-full max-w-3xl flex-col gap-esp-5 pb-esp-4"
+      noValidate
+    >
       <h1 className="font-display text-h1 font-black uppercase">
         {modo === "crear" ? "Nueva tarea" : "Editar tarea"}
       </h1>
-      <CampoTexto
-        etiqueta="Nombre"
-        name="nombre"
-        obligatorio
-        defaultValue={valores.nombre}
-        error={errores.nombre}
-      />
-      <AreaTexto
-        etiqueta="Descripción"
-        name="descripcion"
-        defaultValue={valores.descripcion}
-        error={errores.descripcion}
-      />
-      <SelectorFechaHora
-        etiqueta="Fecha y hora de vencimiento"
-        name="vence"
-        obligatorio
-        ayuda="Hora de Ecuador"
-        value={vence}
-        onChange={cambiarVence}
-        error={venceCorregido ? undefined : errores.vence}
-      />
-      <CampoSelect
-        etiqueta="Lugar"
-        name="lugar"
-        obligatorio
-        defaultValue={valores.lugar}
-        error={errores.lugar}
-        placeholder="Elige un lugar"
-        opciones={Array.from(new Set([...lugares, valores.lugar].filter(Boolean))).map(
-          (nombre) => ({ valor: nombre, texto: nombre }),
-        )}
-      />
-      <EditorPasos pasos={pasos} onChange={setPasos} error={errores.pasos} />
-      <CasillaUrgente marcada={urgente} onChange={setUrgente} />
-      <SelectorResponsables
-        opciones={visibles}
-        urgente={urgente}
-        onAlternar={alternar}
-      />
-      {errores.responsables ? (
-        <p role="alert" className="font-texto text-meta text-error">
-          {errores.responsables}
-        </p>
-      ) : null}
+      <section className="flex flex-col gap-esp-4 border-2 border-borde border-t-4 border-t-accion bg-superficie p-esp-4">
+        <p className="kicker">Datos</p>
+        <h2 className="font-display text-h2 font-black uppercase">Datos</h2>
+        <CampoTexto
+          etiqueta="Nombre"
+          name="nombre"
+          obligatorio
+          defaultValue={valores.nombre}
+          error={errores.nombre}
+        />
+        <AreaTexto
+          etiqueta="Descripción"
+          name="descripcion"
+          defaultValue={valores.descripcion}
+          error={errores.descripcion}
+        />
+        <SelectorFechaHora
+          etiqueta="Fecha y hora de vencimiento"
+          name="vence"
+          obligatorio
+          ayuda="Hora de Ecuador"
+          value={vence}
+          onChange={cambiarVence}
+          error={venceCorregido ? undefined : errores.vence}
+        />
+        <CampoSelect
+          etiqueta="Lugar"
+          name="lugar"
+          obligatorio
+          defaultValue={valores.lugar}
+          error={errores.lugar}
+          placeholder="Elige un lugar"
+          opciones={Array.from(new Set([...lugares, valores.lugar].filter(Boolean))).map(
+            (nombre) => ({ valor: nombre, texto: nombre }),
+          )}
+        />
+      </section>
+      <section className="border-2 border-borde border-t-4 border-t-accion bg-superficie p-esp-4">
+        <EditorPasos pasos={pasos} onChange={setPasos} error={errores.pasos} />
+      </section>
+      <section className="flex flex-col gap-esp-4 border-2 border-borde border-t-4 border-t-accion bg-superficie p-esp-4">
+        <p className="kicker">Asignación</p>
+        <h2 className="font-display text-h2 font-black uppercase">Asignación</h2>
+        <CasillaUrgente marcada={urgente} onChange={setUrgente} />
+        <SelectorResponsables
+          opciones={visibles}
+          urgente={urgente}
+          onAlternar={alternar}
+        />
+        {errores.responsables ? (
+          <p role="alert" className="font-texto text-meta text-error">
+            {errores.responsables}
+          </p>
+        ) : null}
+      </section>
       <div className="flex flex-wrap gap-esp-3">
         <Boton variante="primario" type="submit" cargando={cargando}>
           Guardar tarea

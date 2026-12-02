@@ -1,10 +1,10 @@
 ---
 name: mobile-first-responsive
-description: Diseña y revisa layouts mobile-first de Señal de Turno (celular del estudiante, escritorio del administrador) con Tailwind, áreas táctiles y sin scroll horizontal. Usar al adaptar una pantalla a celular y escritorio, al corregir un problema de responsive o al revisar una vista en 360, 390, 768 y 1280 px.
+description: Diseña y revisa layouts mobile-first de Interact2Hack (celular del estudiante, escritorio del administrador) con Tailwind, áreas táctiles y sin scroll horizontal. Usar al adaptar una pantalla a celular y escritorio, al corregir un problema de responsive o al revisar una vista en 360, 390, 768 y 1280 px.
 license: MIT
 ---
 
-Adaptación para Señal de Turno de la skill propia de Joshua Lozada (ver `ATTRIBUTION.md`). **Las medidas las fija `DESIGN.md`; si esta skill y DESIGN.md no coinciden, manda DESIGN.md.**
+Adaptación para Interact2Hack de la skill propia de Joshua Lozada (ver `ATTRIBUTION.md`). **Las medidas las fija `DESIGN.md`; si esta skill y DESIGN.md no coinciden, manda DESIGN.md.**
 
 Lee antes: `AGENTS.md`, `DESIGN.md` §4 (tokens, rejilla), §5 (componentes), §6 (accesibilidad) y §9 (D-06, D-15, D-16, D-17).
 

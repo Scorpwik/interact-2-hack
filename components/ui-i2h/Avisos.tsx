@@ -45,28 +45,30 @@ function AvisoVisual({
     variante === "confirmacion" ? (
       <span
         aria-hidden
-        className="flex size-esp-6 items-center justify-center font-texto text-h2 font-semibold text-exito"
+        className="font-texto text-meta font-semibold text-exito"
       >
         ✓
       </span>
     ) : variante === "error" ? (
-      <Icono icono={CircleAlert} className="text-error" />
+      <Icono icono={CircleAlert} tamanio={16} className="text-error" />
     ) : variante === "bloqueo" ? (
-      <Icono icono={Lock} className="text-texto-suave" />
+      <Icono icono={Lock} tamanio={16} className="text-texto-suave" />
     ) : variante === "por_vencer" ? (
-      <Icono icono={Hourglass} className="text-aviso" />
+      <Icono icono={Hourglass} tamanio={16} className="text-aviso" />
     ) : (
-      <Icono icono={TriangleAlert} className="text-aviso" />
+      <Icono icono={TriangleAlert} tamanio={16} className="text-aviso" />
     );
 
   return (
     <div
-      className={`entrada-ui flex w-full min-w-0 flex-col items-stretch gap-esp-3 border border-borde bg-superficie p-esp-4 text-texto md:flex-row md:items-center ${ESTILO[variante]}`}
+      className={`entrada-ui flex w-full min-w-0 flex-wrap items-center gap-x-esp-3 gap-y-esp-2 border border-borde bg-superficie px-esp-3 py-esp-2 text-texto ${ESTILO[variante]}`}
       role={variante === "error" ? "alert" : "status"}
       aria-live={variante === "error" ? "assertive" : "polite"}
     >
       {glifo}
-      <p className="min-w-0 flex-1 break-words font-texto text-cuerpo">{mensaje}</p>
+      <p className="min-w-0 flex-1 font-texto text-meta leading-snug text-pretty">
+        {mensaje}
+      </p>
       {accion ? (
         accion.href ? (
           <a
@@ -109,7 +111,13 @@ const idsPorVariante: Record<VarianteAviso, string[]> = {
 
 const metas = new Map<string, MetaAviso>();
 
-const VARIANTES_DE_PAGINA: VarianteAviso[] = ["confirmacion", "error"];
+const VARIANTES_DE_PAGINA: VarianteAviso[] = [
+  "confirmacion",
+  "error",
+  "por_vencer",
+  "tarea_abierta",
+  "bloqueo",
+];
 
 function rutaDelNavegador(): string {
   if (typeof window === "undefined") return "";
@@ -173,19 +181,24 @@ export function ContenedorAvisos() {
 
   return createPortal(
     <Toaster
-      position="bottom-center"
+      position="top-center"
       offset={{
-        top: "var(--esp-4)",
+        top: "calc(var(--esp-8) + var(--esp-4))",
         right: "var(--esp-4)",
-        bottom: "calc(var(--esp-7) + var(--esp-4))",
+        bottom: "calc(var(--esp-8) + var(--esp-5))",
+        left: "var(--esp-4)",
+      }}
+      mobileOffset={{
+        top: "calc(var(--esp-8) + var(--esp-3))",
+        right: "var(--esp-4)",
+        bottom: "calc(var(--esp-8) + var(--esp-5))",
         left: "var(--esp-4)",
       }}
       style={{ zIndex: 40 }}
-      visibleToasts={4}
+      visibleToasts={2}
       toastOptions={{
         unstyled: true,
-        className:
-          "w-[min(100%,var(--ancho-contenido,1200px))] max-w-[min(100%,var(--ancho-contenido,1200px))]",
+        className: "w-full max-w-[min(100%,var(--ancho-aviso))]",
       }}
     />,
     document.body,
@@ -207,9 +220,9 @@ function milisegundosDeToken(nombre: string, respaldo: number): number {
 
 function duracionAviso(variante: VarianteAviso): number {
   if (variante === "confirmacion") {
-    return milisegundosDeToken("--mov-aviso-confirmacion", 4000);
+    return milisegundosDeToken("--mov-aviso-confirmacion", 2000);
   }
-  return Number.POSITIVE_INFINITY;
+  return milisegundosDeToken("--mov-aviso-estado", 4000);
 }
 
 export function avisar({
@@ -229,7 +242,7 @@ export function avisar({
   if (previo?.temporizador !== undefined) window.clearTimeout(previo.temporizador);
 
   let temporizador: number | undefined;
-  if (variante === "confirmacion" && typeof window !== "undefined") {
+  if (typeof window !== "undefined") {
     temporizador = window.setTimeout(() => {
       cerrarAviso(idFijo);
     }, duracionAviso(variante));
@@ -251,7 +264,7 @@ export function avisar({
         onCerrar={() => cerrarAviso(String(id))}
       />
     ),
-    // El cierre de la confirmación lo lleva el temporizador de arriba.
+    // El cierre lo lleva el temporizador de arriba.
     // Sonner pausa el suyo al pasar el cursor y lo reinicia si el contenedor se vuelve a montar.
     { id: idFijo, duration: Number.POSITIVE_INFINITY },
   );

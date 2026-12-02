@@ -1,6 +1,6 @@
 # Tareas de Raymond Portilla · Avance 3
 
-Tu parte del Avance 3 es la **interfaz de Señal de Turno**: el sistema de componentes de DESIGN.md con su catálogo, la navegación, las pantallas, la app instalable, los datos de demo, el README y las revisiones de diseño y de la demo. Joshua se encarga de la base de datos, la autenticación, las reglas de negocio y de conectar las pantallas con los datos reales.
+Tu parte del Avance 3 es la **interfaz de Interact2Hack**: el sistema de componentes de DESIGN.md con su catálogo, la navegación, las pantallas, la app instalable, los datos de demo, el README y las revisiones de diseño y de la demo. Joshua se encarga de la base de datos, la autenticación, las reglas de negocio y de conectar las pantallas con los datos reales.
 
 Trabajamos con Cursor **los dos a la vez desde el primer minuto**, en dos carriles que no comparten archivos: el tuyo es el **carril B (interfaz)** y el de Joshua el **carril A (datos y reglas)**. Los pasos están ordenados en **rondas** (PLAN.md, sección 4): en cada ronda tú haces tu paso y Joshua el suyo, cada uno en su rama. Tus componentes reciben los datos por props con los tipos de `lib/tipos.ts` (contratos en `docs/specs/01-contratos-ui.md`), así que los construyes y pruebas en `/catalogo` con datos de ejemplo sin esperar a la base de datos.
 
@@ -74,7 +74,7 @@ Trabajamos con Cursor **los dos a la vez desde el primer minuto**, en dos carril
 ```text
 Lee AGENTS.md, docs/plan/PLAN.md (paso P2), docs/specs/00-arquitectura.md, docs/specs/01-contratos-ui.md y DESIGN.md completo (sobre todo secciones 4, 5.1, 5.5, 5.6, 5.8, 6, 8 y 9). Mira docs/diseno/bocetos.html y docs/diseno/brand-board.html como referencia visual. Estás en la rama feat/ui-base.
 Solo puedes crear o modificar archivos en components/ui-i2h/, app/catalogo/ y docs/specs/03-ui-base.md. No modifiques package.json, app/globals.css ni lib/: si te falta algo de ahí, anótalo en el PR.
-Objetivo: los componentes base de Señal de Turno, presentacionales, con las props exactas de docs/specs/01-contratos-ui.md.
+Objetivo: los componentes base de Interact2Hack, presentacionales, con las props exactas de docs/specs/01-contratos-ui.md.
 1. Escribe primero docs/specs/03-ui-base.md con la plantilla (si ya la escribiste en la ronda 0, solo revísala) (componentes, props, estados visuales, criterios D-##). Commit: docs(specs): componentes base de la interfaz.
 2. Insignia({ tipo, detalle? }): los 5 estados y las 4 marcas con su ícono lucide (strokeWidth 2.4, 16 px) y su texto exacto; «Sin asignar» con borde punteado, «Urgente» con fondo --marca-urgente-fondo, «En ejecución» con el punto lima.
 3. Boton: variantes primario, secundario y peligro; estados de DESIGN.md §5.6; prop cargando muestra «Guardando…» sin girar; prop motivoDeshabilitado muestra el motivo.
@@ -290,7 +290,7 @@ El último commit, «docs(plan): avance de P10», cambia en docs/plan/estado.md 
 Lee AGENTS.md, DESIGN.md sección 4 y docs/plan/PLAN.md (paso P16). Estás en la rama feat/pwa. Solo puedes crear o modificar public/manifest.webmanifest, public/iconos/ y docs/specs/17-pwa.md.
 Objetivo: que la herramienta se pueda instalar en el celular.
 1. Escribe docs/specs/17-pwa.md. Commit: docs(specs): app instalable.
-2. public/manifest.webmanifest: name «Señal de Turno · Staff Interact2Hack», short_name «Señal de Turno», start_url «/», display «standalone», background_color y theme_color #050307, lang «es». Commit: feat(pwa): manifest con nombre, colores y pantalla de inicio.
+2. public/manifest.webmanifest: name «Interact2Hack», short_name «Interact2Hack», start_url «/», display «standalone», background_color y theme_color #050307, lang «es». Commit: feat(pwa): manifest con nombre, colores y pantalla de inicio.
 3. Íconos PNG de 192 y 512 px y uno maskable, en public/iconos/, con fondo negro #050307 y la marca de Señal Neón (usa el ícono de app del brandboard de docs/diseno/ como referencia; sin esquinas redondeadas propias). Commit: feat(pwa): íconos de la app.
 4. En el PR, indica a Joshua las dos líneas que hay que agregar en app/layout.tsx (link al manifest y theme-color); no edites ese archivo.
 Skills de Cursor para este paso (docs/plan/skills.md): docs de Next.js para metadata y manifest en node_modules/next/dist/docs/; /web-design-guidelines para revisión del manifest y de los íconos. Ábrelas solo cuando hagan falta; si una skill contradice el PRD, DESIGN.md o este prompt, mandan el PRD y DESIGN.md.
@@ -443,7 +443,7 @@ El último commit, «docs(plan): avance de P31», cambia en docs/plan/estado.md 
 Lee AGENTS.md, docs/plan/PLAN.md (paso P21), docs/specs/09-datos-demo.md, PRD R11, R12, R27 y la sección «Datos de ejemplo» de docs/diseno/bocetos.html. Estás en la rama feat/datos-demo. Solo puedes crear o modificar datos-demo/demo.json y README.md.
 Objetivo: un juego de datos de demo que muestre todo el MVP, y el README del proyecto.
 1. datos-demo/demo.json exactamente con el formato de la spec 09: el administrador Mateo Cruz; los estudiantes Ana Torres, Luis Mena y Sofía Paredes, y uno más; disponibilidades del día 0; tareas de los bocetos (Preparar Sala 3 para mentorías en ejecución con 3 de 5 pasos y venceEnMinutos 42; Armar mesas de check-in pendiente; Llevar extensiones eléctricas a la Sala 3 urgente; Reponer agua en la mesa de mentores vencida; Ordenar la mesa de premiación sin asignar; Revisar el proyector del teatro completada; Pegar la señalética de baños completada fuera de hora). Correos @example.com, teléfonos 099 000 0000, contraseñas de demo. Ningún dato real del cliente. Commit: feat(demo): datos de demo con los cinco estados y las marcas.
-2. README.md: qué es Señal de Turno, requisitos, instalación (npm install), variables (.env.example), npm run dev / lint / typecheck / test / build, cómo cargar la demo (el script lo indica docs/specs/09-datos-demo.md), cómo se trabaja (enlace a AGENTS.md y docs/plan/PLAN.md), equipo y créditos de las fuentes (SIL OFL). Commit: docs(readme): instalación, uso, datos de demo y flujo de trabajo.
+2. README.md: qué es Interact2Hack, requisitos, instalación (npm install), variables (.env.example), npm run dev / lint / typecheck / test / build, cómo cargar la demo (el script lo indica docs/specs/09-datos-demo.md), cómo se trabaja (enlace a AGENTS.md y docs/plan/PLAN.md), equipo y créditos de las fuentes (SIL OFL). Commit: docs(readme): instalación, uso, datos de demo y flujo de trabajo.
 Skills de Cursor para este paso (docs/plan/skills.md): /ux-writing para textos de los datos de demo y del README. Ábrelas solo cuando hagan falta; si una skill contradice el PRD, DESIGN.md o este prompt, mandan el PRD y DESIGN.md.
 El último commit, «docs(plan): avance de P21», cambia en docs/plan/estado.md solo la línea de P21 («— pendiente» → «— hecho»); no toques otras líneas de ese archivo.
 ```

@@ -1,10 +1,10 @@
 ---
 name: ui-design-critique
-description: Revisa una página o componente de Señal de Turno y entrega un informe en español con problemas concretos y prioridades, contrastado con DESIGN.md y el PRD. Usar al pedir una crítica de diseño, una revisión de una pantalla o una auditoría UX de un componente.
+description: Revisa una página o componente de Interact2Hack y entrega un informe en español con problemas concretos y prioridades, contrastado con DESIGN.md y el PRD. Usar al pedir una crítica de diseño, una revisión de una pantalla o una auditoría UX de un componente.
 license: MIT
 ---
 
-Adaptación para Señal de Turno de la skill propia de Joshua Lozada, basada en marcos públicos de crítica de diseño y en las heurísticas de Nielsen (ver `ATTRIBUTION.md`).
+Adaptación para Interact2Hack de la skill propia de Joshua Lozada, basada en marcos públicos de crítica de diseño y en las heurísticas de Nielsen (ver `ATTRIBUTION.md`).
 
 **Primero:** lee `AGENTS.md`, `DESIGN.md` (§5 componentes, §8 reglas para el agente, §9 criterios D-01 a D-20) y, si la pantalla aplica reglas de negocio, las R# del PRD que cita el paso. **DESIGN.md decide; esta crítica recomienda.** No propongas cambiar tokens, fuentes, colores ni la dirección visual: si algo de DESIGN.md parece un problema, anótalo como pregunta.
 

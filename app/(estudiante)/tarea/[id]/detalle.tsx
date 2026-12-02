@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useMemo, useState, useTransition } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import { useRouter } from "next/navigation";
 
 import { avisar } from "@/components/ui-i2h/Avisos";
@@ -25,7 +26,8 @@ export function DetalleTareaCliente({
   const enLinea = useEnLinea();
   const [pasos, setPasos] = useState<PasoVista[]>(inicial.pasos);
   const [observacion, setObservacion] = useState("");
-  const [pendiente, startTransition] = useTransition();
+  const [guardando, setGuardando] = useState(false);
+  const guardandoCuenta = useRef(0);
 
   useEffect(() => {
     if (!esResponsable || inicial.estado === "completada") return;
@@ -47,13 +49,27 @@ export function DetalleTareaCliente({
 
   const tarea: TareaDetalle = { ...inicial, pasos };
 
+  function marcarGuardando() {
+    guardandoCuenta.current += 1;
+    setGuardando(true);
+  }
+
+  function terminarGuardado() {
+    guardandoCuenta.current = Math.max(0, guardandoCuenta.current - 1);
+    setGuardando(guardandoCuenta.current > 0);
+  }
+
   async function alternar(id: string, marcado: boolean) {
     if (soloLectura || sinConexion) return;
     const anteriores = pasos;
-    setPasos((lista) =>
-      lista.map((item) => (item.id === id ? { ...item, marcado } : item)),
-    );
+    flushSync(() => {
+      setPasos((lista) =>
+        lista.map((item) => (item.id === id ? { ...item, marcado } : item)),
+      );
+      marcarGuardando();
+    });
     const resultado = await marcarPaso(id, marcado, inicial.id);
+    terminarGuardado();
     if (!resultado.ok) {
       setPasos(anteriores);
       avisar({
@@ -73,9 +89,11 @@ export function DetalleTareaCliente({
   }
 
   async function completar() {
-    if (soloLectura || sinConexion || motivo) return;
+    if (soloLectura || sinConexion || motivo || guardando) return;
+    flushSync(() => marcarGuardando());
     const resultado = await completarTarea(inicial.id, observacion);
     if (!resultado.ok) {
+      terminarGuardado();
       avisar({ variante: "error", mensaje: resultado.error });
       return;
     }
@@ -96,15 +114,15 @@ export function DetalleTareaCliente({
         sinConexion={sinConexion}
         observacion={observacion}
         onAlternarPaso={(id, marcado) => {
-          startTransition(() => void alternar(id, marcado));
+          void alternar(id, marcado);
         }}
         onCambiarObservacion={setObservacion}
         onCompletar={() => {
-          startTransition(() => void completar());
+          void completar();
         }}
         motivoBloqueo={
-          pendiente
-            ? "Guardando"
+          guardando
+            ? "Guardando…"
             : completada
               ? "Solo lectura"
               : !esResponsable

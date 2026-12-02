@@ -41,7 +41,7 @@ export function MarcoApp({
         accionCerrarSesion={accionCerrarSesion}
       />
       <div
-        className={`min-w-0 flex-1 px-esp-4 pb-[calc(var(--esp-7)+var(--esp-4))] md:pb-esp-6 ${sinConexion ? "pt-[calc(var(--esp-7)+var(--esp-4))]" : "pt-esp-4"}`}
+        className={`min-w-0 flex-1 px-esp-4 pb-[calc(var(--esp-8)+var(--esp-5))] md:pb-esp-6 ${sinConexion ? "pt-[calc(var(--esp-7)+var(--esp-4))]" : "pt-esp-4"}`}
       >
         <div className="mx-auto w-full min-w-0 max-w-[length:var(--ancho-contenido,1200px)]">
           <ActivarAvisosCliente />

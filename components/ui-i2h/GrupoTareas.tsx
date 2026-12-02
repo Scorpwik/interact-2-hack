@@ -28,7 +28,8 @@ export function GrupoTareas({
         : "text-texto";
 
   return (
-    <section className="flex flex-col gap-esp-4">
+    <section className="flex flex-col gap-esp-4 border-t-4 border-t-accion pt-esp-4">
+      <p className="kicker">{titulo}</p>
       <h2 className={color}>
         <button
           type="button"
@@ -47,7 +48,7 @@ export function GrupoTareas({
         </button>
       </h2>
       {abierto ? (
-        <div className="grid grid-cols-1 gap-esp-4 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-esp-5 md:grid-cols-2 lg:grid-cols-3">
           {children}
         </div>
       ) : null}

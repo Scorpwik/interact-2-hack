@@ -48,7 +48,7 @@
 
 | # | Hallazgo | Gravedad | Decisión | Razón |
 | --- | --- | --- | --- | --- |
-| C-15 | El detector dijo «jerarquía tipográfica plana»: h1, h2 y h3 a 16 px. | Baja | **Rechazado** | Falso positivo. No resuelve `var()`. En DESIGN.md el h1 es 40 px, el h2 es 28 px (40/28 = 1,43) y el cuerpo es 16 px. En el navegador, «Señal de Turno» se lee muy por encima del texto. |
+| C-15 | El detector dijo «jerarquía tipográfica plana»: h1, h2 y h3 a 16 px. | Baja | **Rechazado** | Falso positivo. No resuelve `var()`. En DESIGN.md el h1 es 40 px, el h2 es 28 px (40/28 = 1,43) y el cuerpo es 16 px. En el navegador, «Interact2Hack» se lee muy por encima del texto. |
 | C-16 | La acción del aviso («Ver tarea») medía 32 px de alto. | Media | **Aceptado** | D-06 pide 48 px. En la plantilla pasó a `var(--tactil-min)`. DESIGN.md, sección 5.8, lo deja escrito. |
 | C-17 | El nombre de la tarjeta señal estaba fijo en 18 px, y las cifras del tablero en 40 px, fuera del token. | Baja | **Aceptado** | Pasaron a `--fs-titulo-tarea` (17 px) y `--fs-h1` (40 px). El tamaño que se ve no cambia de forma útil; deja de haber un número suelto. |
 | C-18 | Quitar filtros para dejar 4 opciones o menos. | Baja | **Rechazado** | R32 pide esas opciones. Se agrupan en una sola fila que salta de línea. |

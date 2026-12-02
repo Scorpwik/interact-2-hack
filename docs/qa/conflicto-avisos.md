@@ -1,16 +1,21 @@
 # Duración de avisos
 
 **Fecha:** 2 de diciembre de 2026  
-**Manda:** DESIGN.md §5.8 (PRD › DESIGN.md › spec).
+**Manda:** decisión del dueño (Joshua), registrada en DESIGN.md §5.8.
 
-| Variante | DESIGN.md §5.8 | Pedido de la prueba del 30-nov |
+| Variante | Antes | Ahora |
 | --- | --- | --- |
-| Confirmación | 4 s, se puede cerrar | Que ninguno se quede para siempre |
-| Error | Hasta que se cierre | Que ninguno se quede para siempre |
-| Por vencer | Hasta que se abra o cierre | — |
-| Tarea abierta | Mientras aplique | — |
-| Bloqueo | Mientras aplique | — |
+| Confirmación | 4 s, se puede cerrar | **2 s**, se puede cerrar |
+| Error | Hasta que se cierre | **4 s**, se puede cerrar |
+| Por vencer | Hasta que se abra o cierre | **4 s**, se puede cerrar |
+| Tarea abierta | Mientras aplique | **4 s**, se puede cerrar |
+| Bloqueo | Mientras aplique | **4 s**, se puede cerrar |
+| Sin conexión | Banda fija mientras dure | Igual: no es un aviso emergente |
 
-La prueba pidió que ningún aviso se quede para siempre. Eso choca con error, por vencer, tarea abierta y bloqueo. Se deja DESIGN.md: confirmación 4 s; el resto hasta que la persona lo cierre (botón «Cerrar»). No se usa el cierre automático de 5 s.
+La prueba del 30 de noviembre pedía que ningún aviso se quedara para siempre. DESIGN.md §5.8 dejaba error, por vencer, tarea abierta y bloqueo hasta pulsar «Cerrar». El dueño reemplaza esa regla: todos los avisos emergentes se cierran solos y conservan el botón «Cerrar».
 
-Cuando Joshua agregue `--mov-aviso-confirmacion: 4000ms` en `app/globals.css`, `avisar()` lo lee. Hasta entonces el respaldo es 4000 ms según §5.8.
+En `app/globals.css`, `--mov-aviso-confirmacion` es 2000 ms y `--mov-aviso-estado` es 4000 ms. `avisar()` los lee. Si el token no está, el respaldo es el mismo valor.
+
+Siguen vigentes estas dos reglas: no se apilan avisos con la misma variante y el mismo texto, y los avisos se cierran al cambiar de página.
+
+El aviso es compacto (Sora 13 px, poco relleno, ancho máximo 20 rem, arriba de la vista) para no tapar el deslizador ni la barra inferior en 390 px.

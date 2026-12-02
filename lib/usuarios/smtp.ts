@@ -84,13 +84,13 @@ async function porSmtp(datos: {
 
   try {
     await leerRespuesta(crudo);
-    await orden(crudo, "EHLO senal-de-turno");
+    await orden(crudo, "EHLO interact2hack");
     const canal = implicito ? (crudo as tls.TLSSocket) : await (async () => {
       await orden(crudo, "STARTTLS");
       return mejorar(crudo, host);
     })();
     if (!implicito) {
-      await orden(canal, "EHLO senal-de-turno");
+      await orden(canal, "EHLO interact2hack");
     }
     await orden(canal, "AUTH LOGIN");
     await orden(canal, Buffer.from(usuario, "utf8").toString("base64"));

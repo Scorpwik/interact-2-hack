@@ -1,6 +1,6 @@
 # Equipo
 
-**Señal de Turno** · Proyecto final de Desarrollo Web 2 (USFQ) · Avance 3.
+**Interact2Hack** · Proyecto final de Desarrollo Web 2 (USFQ) · Avance 3.
 
 | Persona | Rol en la entrega |
 | --- | --- |

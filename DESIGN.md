@@ -1,4 +1,4 @@
-# DESIGN.md — Señal de Turno
+# DESIGN.md — Interact2Hack
 
 **Sistema de diseño de la herramienta de organización de staff del Interact2Hack** · v1.0 · 24 de noviembre de 2026
 **Equipo:** Joshua Lozada (datos y reglas) y Raymond Portilla (interfaz y DESIGN.md) · **Producto:** `docs/prd/PRD.md` · **Identidad:** Interact2Hack · Brandboard extendido · Señal Neón v1.0
@@ -7,7 +7,7 @@
 
 ## 1. Nombre y propósito
 
-**Señal de Turno** es el sistema visual de la herramienta con la que los administradores reparten tareas en forma de checklist y los estudiantes del staff las ejecutan durante el hackathon. Tiene un solo propósito: que **cualquiera sepa en un vistazo qué tarea toca, dónde, cuánto falta y en qué estado está**, desde el celular o desde el escritorio, aunque la conexión del evento falle.
+**Interact2Hack** es el sistema visual de la herramienta con la que los administradores reparten tareas en forma de checklist y los estudiantes del staff las ejecutan durante el hackathon. Tiene un solo propósito: que **cualquiera sepa en un vistazo qué tarea toca, dónde, cuánto falta y en qué estado está**, desde el celular o desde el escritorio, aunque la conexión del evento falle.
 
 Sigue la identidad oficial del evento, Señal Neón v1.0 (negro, morado neón, lima escaso, Big Shoulders Display y Sora, esquinas rectas). El cliente no respondió P-16 («¿Hay logo o colores oficiales…?»). Usar Señal Neón es una **decisión del equipo (D-P16)**: «Sí, ese es el panel de colores, tipografía y muestras de animaciones que debemos seguir».
 
@@ -306,12 +306,16 @@ Cada componente cubre lo que necesita un perfil del PRD:
 ### 5.8 Aviso
 | Variante | Cuándo (PRD) | Cómo se ve | Duración |
 | --- | --- | --- | --- |
-| **Confirmación** | Cada acción correcta (R37) | Superficie, borde izquierdo lima de 4 px, «✓» y texto blanco: «Paso guardado» | 4 s, se puede cerrar |
-| **Error** | Cada acción que falla (R37) | Superficie, borde izquierdo rojo de 4 px, «!» y texto blanco, con «Reintentar» | Hasta que se cierre |
+| **Confirmación** | Cada acción correcta (R37) | Superficie, borde izquierdo lima de 4 px, «✓» y texto blanco: «Paso guardado» | 2 s, se puede cerrar |
+| **Error** | Cada acción que falla (R37) | Superficie, borde izquierdo rojo de 4 px, «!» y texto blanco, con «Reintentar» | 4 s, se puede cerrar |
 | **Sin conexión** | No hay internet (R19) | **Banda fija** arriba, superficie y borde inferior ámbar de 4 px: «Sin conexión. No puedes marcar pasos hasta que vuelva internet.» | Mientras dure |
-| **Por vencer** | Faltan 60 min o menos (R14) | Dentro de la herramienta: aviso ámbar «⧗ "Preparar Sala 3" vence en 60 min» con «Ver tarea» | Hasta que se abra o cierre |
-| **Tarea abierta** | Intenta empezar otra (R17) | En línea, ámbar: «Termina "Preparar Sala 3" antes de empezar otra tarea.» + «Ir a esa tarea» | Mientras aplique |
-| **Bloqueo** | Intenta editar o borrar donde no se puede (R21, R22) | En línea, texto suave + candado: «No se puede editar: la tarea está en ejecución.» | Mientras aplique |
+| **Por vencer** | Faltan 60 min o menos (R14) | Dentro de la herramienta: aviso ámbar «⧗ "Preparar Sala 3" vence en 60 min» con «Ver tarea» | 4 s, se puede cerrar |
+| **Tarea abierta** | Intenta empezar otra (R17) | En línea, ámbar: «Termina "Preparar Sala 3" antes de empezar otra tarea.» + «Ir a esa tarea» | 4 s, se puede cerrar |
+| **Bloqueo** | Intenta editar o borrar donde no se puede (R21, R22) | En línea, texto suave + candado: «No se puede editar: la tarea está en ejecución.» | 4 s, se puede cerrar |
+
+Decisión del dueño (2 de diciembre de 2026): los avisos emergentes se cierran solos. La confirmación dura 2 s (`--mov-aviso-confirmacion`). Error, por vencer, tarea abierta y bloqueo duran 4 s (`--mov-aviso-estado`). Todos conservan el botón «Cerrar». No se apilan dos avisos con la misma variante y el mismo texto. Al cambiar de página se cierran. La banda de sin conexión no es un aviso emergente y sigue visible mientras no haya internet.
+
+El aviso emergente es compacto: texto Sora de 13 px, poco relleno, ancho máximo de 20 rem, una sola línea cuando el texto cabe, y colocado arriba para no tapar el deslizador ni la barra inferior. Ver `docs/qa/conflicto-avisos.md`.
 
 La acción del aviso («Ver tarea», «Reintentar», «Ir a esa tarea») es un control de 48 px de alto (D-06), no un enlace de texto.
 
@@ -513,7 +517,7 @@ print(round(contraste(mezcla('#FFFFFF', 0.45, '#0B0612'), hx('#0B0612')), 2))  #
 | SD-04 | «Completada» usa el morado #A46CFB (con «✓»), el mismo color que la acción principal; se distinguen porque el botón va relleno y la insignia solo con borde. | ¿Les parece claro, o prefieren otro tratamiento? |
 | SD-05 | No hay modo claro (el brandboard dice que no se ofrece). | ¿Hay espacios al aire libre donde se vaya a usar con sol directo? |
 | SD-06 | Destinos de navegación (5.11). | ¿Son esos destinos los que esperan? |
-| SD-07 | Nombre del sistema: «Señal de Turno». | ¿Les gusta el nombre? |
+| SD-07 | Nombre del producto: «Interact2Hack». | Decidido por Joshua el 2 de diciembre de 2026. |
 | SD-08 | En el brand board, los nombres de personas, horas y tareas son datos de ejemplo, no del cliente. Los lugares (Hall principal, Sala 3 · Edificio Galileo, Teatro Calderón de la Barca) salen de las muestras ilustrativas del brandboard. | ¿Conocen los lugares reales del evento? |
 | SD-09 | El 25 de noviembre de 2026 se corrió `impeccable detect` y, aparte, la evaluación de diseño de `/impeccable critique` (C-20 a C-27). No se ejecutó `/impeccable init` ni `/impeccable document`. | Hecho. Los hallazgos están en `docs/diseno/criticas/`. |
 | SD-10 | El texto de la notificación con la herramienta cerrada (R14) es el mismo que el del aviso por vencer. | ¿Está bien ese texto? |

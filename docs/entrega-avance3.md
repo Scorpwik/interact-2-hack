@@ -1,4 +1,4 @@
-# Entrega · Avance 3 · Señal de Turno
+# Entrega · Avance 3 · Interact2Hack
 
 **USFQ · Desarrollo Web 2** · Demo con el cliente: miércoles 2 de diciembre de 2026  
 **Equipo:** Joshua Lozada y Raymond Portilla  

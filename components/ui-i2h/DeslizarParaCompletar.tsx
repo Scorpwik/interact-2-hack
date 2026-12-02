@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useRef, useState, type PointerEvent as PointerReact } from "react";
+import { useEffect, useId, useRef, useState, type PointerEvent as PointerReact } from "react";
 
 import { DialogoConfirmar } from "./DialogoConfirmar";
 
@@ -19,10 +19,18 @@ export function DeslizarParaCompletar({
 }) {
   const pistaRef = useRef<HTMLDivElement>(null);
   const arrastre = useRef(false);
+  const bloqueadoPrevio = useRef(bloqueado);
   const [progreso, setProgreso] = useState(completada ? 1 : 0);
   const [confirmar, setConfirmar] = useState(false);
   const etiquetaId = useId();
   const inerte = bloqueado || sinConexion || completada;
+
+  useEffect(() => {
+    if (bloqueadoPrevio.current && !bloqueado && !completada) {
+      setProgreso(0);
+    }
+    bloqueadoPrevio.current = bloqueado;
+  }, [bloqueado, completada]);
 
   function completar() {
     setProgreso(1);

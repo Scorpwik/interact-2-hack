@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { flushSync } from "react-dom";
 import { useRouter } from "next/navigation";
 
 import { avisar } from "@/components/ui-i2h/Avisos";
@@ -70,7 +71,7 @@ export function FormularioEditarTarea({
         errores={errores}
         cargando={cargando}
         accion={async (formData) => {
-          setCargando(true);
+          flushSync(() => setCargando(true));
           const resultado = await editarTarea(tareaId, formData);
           setCargando(false);
           if (!resultado.ok) {

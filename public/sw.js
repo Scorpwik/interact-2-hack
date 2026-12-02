@@ -1,5 +1,5 @@
 self.addEventListener("push", (evento) => {
-  let datos = { titulo: "Señal de Turno", cuerpo: "Una tarea está por vencer.", url: "/" };
+  let datos = { titulo: "Interact2Hack", cuerpo: "Una tarea está por vencer.", url: "/" };
   try {
     if (evento.data) {
       const leido = evento.data.json();

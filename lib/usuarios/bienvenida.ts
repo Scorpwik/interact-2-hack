@@ -7,11 +7,11 @@ export function textoBienvenida(datos: {
   const nombre = datos.nombre.trim() || "hola";
   const origen = datos.origen.replace(/\/$/, "");
   return {
-    asunto: "Tu cuenta en Señal de Turno",
+    asunto: "Tu cuenta en Interact2Hack",
     texto: [
       `Hola ${nombre}.`,
       "",
-      "Ya tienes cuenta en Señal de Turno, la herramienta de staff del Interact2Hack.",
+      "Ya tienes cuenta en Interact2Hack, la herramienta de staff del evento.",
       "",
       `Correo: ${datos.correo}`,
       `Contraseña: ${datos.contrasena}`,

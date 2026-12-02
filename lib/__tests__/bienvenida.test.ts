@@ -10,7 +10,7 @@ describe("textoBienvenida", () => {
       contrasena: "clave-demo",
       origen: "http://localhost:3000/",
     });
-    expect(mensaje.asunto).toBe("Tu cuenta en Señal de Turno");
+    expect(mensaje.asunto).toBe("Tu cuenta en Interact2Hack");
     expect(mensaje.texto).toContain("Hola Ana Torres.");
     expect(mensaje.texto).toContain("Correo: ana@example.com");
     expect(mensaje.texto).toContain("Contraseña: clave-demo");

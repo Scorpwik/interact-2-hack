@@ -23,7 +23,7 @@ export function MisTareasVista({
       {senal ? (
         <TarjetaSenal tarea={senal} href={`/tarea/${senal.id}`} />
       ) : null}
-      <ul className="flex flex-col gap-esp-3 md:gap-esp-4">
+      <ul className="flex flex-col gap-esp-5">
         {tareas.map((tarea) => (
           <li key={tarea.id} className="min-w-0">
             <TarjetaTarea tarea={tarea} href={`/tarea/${tarea.id}`} />
@@ -31,11 +31,12 @@ export function MisTareasVista({
         ))}
       </ul>
       {completadas.length > 0 ? (
-        <section className="flex flex-col gap-esp-4">
+        <section className="flex flex-col gap-esp-4 border-t-4 border-t-accion pt-esp-4">
+          <p className="kicker">Completadas</p>
           <h2 className="font-display text-h2 font-black uppercase">
             Completadas
           </h2>
-          <ul className="flex flex-col gap-esp-4">
+          <ul className="flex flex-col gap-esp-5">
             {completadas.map((tarea) => (
               <li key={tarea.id} className="min-w-0">
                 <TarjetaTarea tarea={tarea} href={`/tarea/${tarea.id}`} />

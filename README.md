@@ -1,4 +1,4 @@
-# Señal de Turno
+# Interact2Hack
 
 Herramienta de organización de staff del Interact2Hack. El estudiante ve qué le toca ahora y el administrador ve el tablero de cumplimiento. Proyecto final de Desarrollo Web 2 (USFQ).
 

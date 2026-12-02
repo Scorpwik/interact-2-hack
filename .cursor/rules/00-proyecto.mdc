@@ -1,5 +1,5 @@
 ---
-description: Reglas generales del proyecto Señal de Turno (staff Interact2Hack)
+description: Reglas generales del proyecto Interact2Hack
 alwaysApply: true
 ---
 - Antes de cualquier cambio, lee `AGENTS.md`, el paso correspondiente de `docs/plan/PLAN.md` y su spec en `docs/specs/`.

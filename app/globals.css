@@ -85,12 +85,14 @@
   /* Movimiento */
   --mov-ui: 200ms;
   --mov-barrido: 900ms;   /* solo entrada de la tarjeta señal, una vez */
-  --mov-aviso-confirmacion: 4000ms;
+  --mov-aviso-confirmacion: 2000ms;
+  --mov-aviso-estado: 4000ms;
   --curva: cubic-bezier(0.16, 1, 0.3, 1);
   --curva-barrido: cubic-bezier(0.7, 0, 0.2, 1);
 
   /* Layout */
   --ancho-contenido: 1200px;
+  --ancho-aviso: 20rem;
   --alto-pista-progreso: 6px;
 }
 /* tokens:fin */
@@ -273,6 +275,20 @@
   html {
     @apply font-texto;
   }
+  :focus-visible {
+    scroll-margin-top: var(--esp-4);
+    scroll-margin-bottom: calc(var(--esp-8) + var(--esp-5));
+  }
+}
+
+.kicker {
+  font-family: var(--fuente-texto-local), var(--fuente-texto);
+  font-weight: 600;
+  font-size: var(--fs-kicker);
+  line-height: 1.2;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-accion);
 }
 
 @keyframes entrada-ui {

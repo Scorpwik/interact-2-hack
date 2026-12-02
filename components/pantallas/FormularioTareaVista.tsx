@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type FormEvent } from "react";
+import { useState, type FormEvent } from "react";
 import Link from "next/link";
 
 import { Boton } from "@/components/ui-i2h/Boton";
@@ -44,11 +44,12 @@ export function FormularioTareaVista({
   const [vence, setVence] = useState(valores.vence);
   const [lista, setLista] = useState(opciones);
   const [venceCorregido, setVenceCorregido] = useState(false);
-  const visibles = opcionesSegunVence(lista, vence, urgente);
-
-  useEffect(() => {
+  const [erroresVistos, setErroresVistos] = useState(errores);
+  if (errores !== erroresVistos) {
+    setErroresVistos(errores);
     setVenceCorregido(false);
-  }, [errores.vence]);
+  }
+  const visibles = opcionesSegunVence(lista, vence, urgente);
 
   function alternar(id: string) {
     setLista((actual) =>

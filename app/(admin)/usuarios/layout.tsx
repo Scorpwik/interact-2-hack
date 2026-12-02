@@ -6,7 +6,7 @@ export const instant = false;
 
 export default function LayoutUsuarios({ children }: { children: ReactNode }) {
   return (
-    <MarcoConPerfil destinoActivo="usuarios" exigeAdmin>
+    <MarcoConPerfil destinoActivo="personas" exigeAdmin>
       {children}
     </MarcoConPerfil>
   );

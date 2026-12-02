@@ -1,4 +1,12 @@
-import type { ReactNode } from "react";
+"use client";
+
+import { useState, type ReactNode } from "react";
+import { ChevronDown } from "lucide-react";
+
+import { Icono } from "./Icono";
+
+const FOCO =
+  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foco";
 
 export function GrupoTareas({
   titulo,
@@ -11,6 +19,7 @@ export function GrupoTareas({
   tono?: "aviso" | "error" | "normal";
   children: ReactNode;
 }) {
+  const [abierto, setAbierto] = useState(true);
   const color =
     tono === "aviso"
       ? "text-aviso"
@@ -20,12 +29,28 @@ export function GrupoTareas({
 
   return (
     <section className="flex flex-col gap-esp-4">
-      <h2 className={`font-display text-h2 font-black uppercase ${color}`}>
-        {titulo} · {cantidad}
+      <h2 className={color}>
+        <button
+          type="button"
+          aria-expanded={abierto}
+          onClick={() => setAbierto((actual) => !actual)}
+          className={`flex w-full min-h-esp-7 items-center gap-esp-2 text-left ${FOCO}`}
+        >
+          <span className="min-w-0 flex-1 font-display text-h2 font-black uppercase">
+            {titulo} · {cantidad}
+          </span>
+          <span
+            className={`inline-flex shrink-0 transition-transform duration-(--mov-ui) ease-(--curva) motion-reduce:transition-none ${abierto ? "rotate-180" : ""}`}
+          >
+            <Icono icono={ChevronDown} />
+          </span>
+        </button>
       </h2>
-      <div className="grid grid-cols-1 gap-esp-4 md:grid-cols-2 lg:grid-cols-3">
-        {children}
-      </div>
+      {abierto ? (
+        <div className="grid grid-cols-1 gap-esp-4 md:grid-cols-2 lg:grid-cols-3">
+          {children}
+        </div>
+      ) : null}
     </section>
   );
 }

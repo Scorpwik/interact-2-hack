@@ -19,7 +19,7 @@ export default async function PaginaReasignar({
   const tarea = await obtenerTareaTarjeta(id);
   if (!tarea) notFound();
   if (tarea.estado !== "vencida") {
-    redirect("/tareas");
+    redirect("/tablero");
   }
   const opciones = (await listarOpcionesResponsables()).map((opcion) => ({
     ...opcion,

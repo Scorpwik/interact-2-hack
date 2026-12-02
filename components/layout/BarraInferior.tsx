@@ -6,7 +6,7 @@ import type { ReactNode } from "react";
 import { Icono } from "@/components/ui-i2h/Icono";
 import type { Rol } from "@/lib/tipos";
 
-import { destinosDe, type ClaveDestino } from "./destinos";
+import { destinosDe, destinoEstaActivo } from "./destinos";
 
 const FOCO =
   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foco";
@@ -40,7 +40,7 @@ export function BarraInferior({
         className={`grid w-full ${destinosDe(rol).length === 3 ? "grid-cols-3" : "grid-cols-4"}`}
       >
         {destinosDe(rol).map((destino) => {
-          const activo = destino.clave === (destinoActivo as ClaveDestino);
+          const activo = destinoEstaActivo(destino.clave, destinoActivo);
           return (
             <li key={destino.clave} className="min-w-0">
               <Link

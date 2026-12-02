@@ -10,9 +10,10 @@ const TONO: Record<TemporizadorVista["tono"], string> = {
 export function Temporizador({ t }: { t: TemporizadorVista }) {
   return (
     <p
-      className={`font-display text-temporizador font-black uppercase ${TONO[t.tono]}`}
+      className={`font-display text-temporizador font-black uppercase leading-none ${TONO[t.tono]}`}
     >
-      {t.palabra} {t.valor}
+      <span className="block font-texto text-kicker font-semibold">{t.palabra}</span>
+      {t.valor}
     </p>
   );
 }

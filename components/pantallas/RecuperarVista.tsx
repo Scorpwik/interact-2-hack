@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { ArrowLeft, CircleAlert } from "lucide-react";
 
+import { LogoMarca } from "@/components/layout/LogoMarca";
 import { Boton } from "@/components/ui-i2h/Boton";
 import { CampoTexto } from "@/components/ui-i2h/Campo";
 import { Icono } from "@/components/ui-i2h/Icono";
@@ -35,6 +36,7 @@ export function RecuperarVista({
           <Icono icono={ArrowLeft} />
           Regresar
         </Link>
+        <LogoMarca className="text-h1" />
         <h1 className="font-display text-h1 font-black uppercase">
           Recuperar contraseña
         </h1>

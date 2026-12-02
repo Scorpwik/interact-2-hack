@@ -18,7 +18,7 @@ export function TarjetaTarea({
   const enEdicion = tarea.marcas.includes("en_edicion");
   const contenido = (
     <>
-      <div className="flex flex-wrap items-start justify-between gap-esp-2">
+      <div className="flex flex-col items-start gap-esp-2">
         <div className="flex min-w-0 flex-wrap gap-esp-2">
           <Insignia tipo={tarea.estado} />
           {ORDEN_MARCAS.filter((marca) => tarea.marcas.includes(marca)).map(
@@ -40,32 +40,28 @@ export function TarjetaTarea({
         <Temporizador t={tarea.temporizador} />
       </div>
       <h3
-        className={`mt-esp-3 break-words font-texto text-titulo-tarea font-semibold ${tarea.estado === "completada" || enEdicion ? "text-texto-suave" : "text-texto"}`}
+        className={`mt-esp-2 break-words font-texto text-titulo-tarea font-semibold md:mt-esp-3 ${tarea.estado === "completada" || enEdicion ? "text-texto-suave" : "text-texto"}`}
       >
         {tarea.nombre}
       </h3>
       <p className="mt-esp-1 break-words font-texto text-meta text-texto-suave">
         {tarea.lugar}
       </p>
-      <div className="mt-esp-3">
+      <div className="mt-esp-2 md:mt-esp-3">
         <BarraProgreso
           marcados={tarea.pasosMarcados}
           total={tarea.pasosTotal}
         />
       </div>
-      <p className="mt-esp-3 font-texto text-meta text-texto-suave">
-        {iniciales(tarea)}
+      <p className="mt-esp-2 font-texto text-meta text-texto-suave md:mt-esp-3">
+        {tarea.estado === "completada" && tarea.completadaPor
+          ? `${tarea.completadaPor}${tarea.completadaEn ? ` · ${tarea.completadaEn}` : ""}`
+          : nombres(tarea)}
       </p>
-      {tarea.estado === "completada" && tarea.completadaPor ? (
-        <p className="mt-esp-1 font-texto text-meta text-texto-suave">
-          {tarea.completadaPor}
-          {tarea.completadaEn ? ` · ${tarea.completadaEn}` : ""}
-        </p>
-      ) : null}
     </>
   );
 
-  const clases = `presionable block min-h-esp-7 min-w-0 border-2 border-borde bg-superficie p-esp-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foco ${enEdicion ? "text-texto-suave" : "hover:border-borde-control"}`;
+  const clases = `presionable block min-h-esp-7 min-w-0 border-2 border-borde bg-superficie p-esp-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foco md:p-esp-4 ${enEdicion ? "text-texto-suave" : "hover:border-borde-control"}`;
 
   if (enEdicion || !href) {
     return <article className={clases}>{contenido}</article>;
@@ -78,11 +74,11 @@ export function TarjetaTarea({
   );
 }
 
-function iniciales(tarea: TareaTarjeta) {
+function nombres(tarea: TareaTarjeta) {
   if (tarea.paraTodos) return "Todos";
   const personas = tarea.responsables;
   if (personas.length === 0) return "Sin responsables";
-  const visibles = personas.slice(0, 3).map((p) => p.iniciales).join(" ");
+  const visibles = personas.slice(0, 3).map((persona) => persona.nombre);
   const resto = personas.length - 3;
-  return resto > 0 ? `${visibles} +${resto}` : visibles;
+  return resto > 0 ? `${visibles.join(" · ")} · +${resto}` : visibles.join(" · ");
 }

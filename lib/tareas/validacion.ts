@@ -8,7 +8,7 @@ export const esquemaTareaNueva = z.object({
   vence: z
     .string()
     .regex(LOCAL_ECUADOR, "Escribe la fecha y hora de vencimiento."),
-  lugar: z.string().trim().min(1, "Escribe el lugar o aula."),
+  lugar: z.string().trim().min(1, "Elige un lugar."),
   pasos: z
     .array(z.string().trim().min(1, "Escribe el texto de cada paso."))
     .min(1, "Deja al menos un paso."),

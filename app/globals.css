@@ -95,6 +95,20 @@
 }
 /* tokens:fin */
 
+@media (max-width: 767px) {
+  :root {
+    --fs-cifra: 40px;
+    --fs-temporizador: 24px;
+  }
+}
+
+@media (min-width: 768px) {
+  :root {
+    --fs-cifra: 72px;
+    --fs-h1: 48px;
+  }
+}
+
 :root {
   --background: var(--color-fondo);
   --foreground: var(--color-texto);

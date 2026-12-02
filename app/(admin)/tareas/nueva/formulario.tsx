@@ -10,8 +10,10 @@ import type { OpcionResponsable } from "@/lib/tipos";
 
 export function FormularioNuevaTarea({
   opciones,
+  lugares,
 }: {
   opciones: OpcionResponsable[];
+  lugares: string[];
 }) {
   const router = useRouter();
   const [errores, setErrores] = useState<Record<string, string>>({});
@@ -29,6 +31,7 @@ export function FormularioNuevaTarea({
         urgente: false,
       }}
       opciones={opciones}
+      lugares={lugares}
       errores={errores}
       cargando={cargando}
       accion={async (formData) => {
@@ -42,7 +45,7 @@ export function FormularioNuevaTarea({
         }
         setErrores({});
         avisar({ variante: "confirmacion", mensaje: "Tarea guardada." });
-        router.push("/tareas");
+        router.push("/tablero");
         router.refresh();
         return resultado;
       }}

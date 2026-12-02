@@ -15,7 +15,7 @@ export function MisTareasVista({
   const vacia = !senal && tareas.length === 0 && completadas.length === 0;
 
   return (
-    <div className="flex w-full min-w-0 flex-col gap-esp-6">
+    <div className="flex w-full min-w-0 flex-col gap-esp-4 md:gap-esp-6">
       <h1 className="font-display text-h1 font-black uppercase">Mis tareas</h1>
       {vacia ? (
         <EstadoVacio mensaje="Todavía no tienes tareas." />
@@ -23,7 +23,7 @@ export function MisTareasVista({
       {senal ? (
         <TarjetaSenal tarea={senal} href={`/tarea/${senal.id}`} />
       ) : null}
-      <ul className="flex flex-col gap-esp-4">
+      <ul className="flex flex-col gap-esp-3 md:gap-esp-4">
         {tareas.map((tarea) => (
           <li key={tarea.id} className="min-w-0">
             <TarjetaTarea tarea={tarea} href={`/tarea/${tarea.id}`} />

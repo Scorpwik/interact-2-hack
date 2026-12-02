@@ -1,6 +1,9 @@
 "use client";
 
+import Link from "next/link";
+
 import { EstadoCargando } from "@/components/ui-i2h/EstadoCargando";
+import { EstadoVacio } from "@/components/ui-i2h/EstadoVacio";
 import { GrupoTareas } from "@/components/ui-i2h/GrupoTareas";
 import { IndicadorCumplimiento } from "@/components/ui-i2h/IndicadorCumplimiento";
 import { PanelFiltros } from "@/components/ui-i2h/PanelFiltros";
@@ -8,10 +11,22 @@ import { TarjetaTarea } from "@/components/ui-i2h/TarjetaTarea";
 import { TotalesPorEstado } from "@/components/ui-i2h/TotalesPorEstado";
 import type { TareaTarjeta, TotalesTablero } from "@/lib/tipos";
 
+const FOCO =
+  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foco";
+
+function BotonNuevaTarea() {
+  return (
+    <Link
+      href="/tareas/nueva"
+      className={`inline-flex min-h-esp-7 items-center justify-center bg-accion px-esp-4 font-texto text-boton font-semibold text-texto-sobre-accion ${FOCO}`}
+    >
+      Nueva tarea
+    </Link>
+  );
+}
+
 const ORDENES = [
   { clave: "vencimiento", texto: "Por vencimiento" },
-  { clave: "reciente", texto: "Más reciente" },
-  { clave: "estado", texto: "Por estado" },
   { clave: "lugar", texto: "Por lugar" },
 ];
 
@@ -34,9 +49,17 @@ export function TableroVista({
 
   if (totales.total === 0) {
     return (
-      <p className="font-texto text-cuerpo">
-        Todavía no hay tareas. Crear la primera
-      </p>
+      <div className="flex flex-col gap-esp-6">
+        <h1 className="font-display text-h1 font-black uppercase">Tablero</h1>
+        <EstadoVacio
+          mensaje="Todavía no hay tareas."
+          accion={
+            <Link href="/tareas/nueva" className={`text-accion ${FOCO}`}>
+              Crear la primera
+            </Link>
+          }
+        />
+      </div>
     );
   }
 
@@ -45,12 +68,19 @@ export function TableroVista({
   return (
     <div className="flex flex-col gap-esp-6">
       <h1 className="font-display text-h1 font-black uppercase">Tablero</h1>
-      <IndicadorCumplimiento
-        completadas={totales.completada}
-        total={totales.total}
-      />
-      <TotalesPorEstado totales={totales} />
-      <PanelFiltros orden={orden} ordenes={ORDENES} onCambiar={onCambiar} />
+      <div className="grid grid-cols-1 items-center gap-esp-5 md:grid-cols-2">
+        <IndicadorCumplimiento
+          completadas={totales.completada}
+          total={totales.total}
+        />
+        <div className="md:justify-self-end">
+          <TotalesPorEstado totales={totales} />
+        </div>
+      </div>
+      <div className="flex flex-wrap items-end justify-between gap-esp-3">
+        <PanelFiltros orden={orden} ordenes={ORDENES} onCambiar={onCambiar} />
+        <BotonNuevaTarea />
+      </div>
       {visibles.map((grupo) => (
         <GrupoTareas
           key={grupo.clave}

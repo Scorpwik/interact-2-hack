@@ -4,7 +4,7 @@ import { useState, type FormEvent } from "react";
 import Link from "next/link";
 
 import { Boton } from "@/components/ui-i2h/Boton";
-import { CampoTexto, AreaTexto } from "@/components/ui-i2h/Campo";
+import { CampoTexto, AreaTexto, CampoSelect } from "@/components/ui-i2h/Campo";
 import { SelectorFechaHora } from "@/components/ui-i2h/SelectorFechaHora";
 import { CasillaUrgente } from "@/components/ui-i2h/CasillaUrgente";
 import { EditorPasos } from "@/components/ui-i2h/EditorPasos";
@@ -28,6 +28,7 @@ export function FormularioTareaVista({
   modo,
   valores,
   opciones,
+  lugares = [],
   errores,
   accion,
   cargando,
@@ -35,6 +36,7 @@ export function FormularioTareaVista({
   modo: "crear" | "editar";
   valores: ValoresFormularioTarea;
   opciones: OpcionResponsable[];
+  lugares?: string[];
   errores: Record<string, string>;
   accion: AccionFormulario;
   cargando?: boolean;
@@ -113,12 +115,16 @@ export function FormularioTareaVista({
         onChange={cambiarVence}
         error={venceCorregido ? undefined : errores.vence}
       />
-      <CampoTexto
-        etiqueta="Lugar o aula"
+      <CampoSelect
+        etiqueta="Lugar"
         name="lugar"
         obligatorio
         defaultValue={valores.lugar}
         error={errores.lugar}
+        placeholder="Elige un lugar"
+        opciones={Array.from(new Set([...lugares, valores.lugar].filter(Boolean))).map(
+          (nombre) => ({ valor: nombre, texto: nombre }),
+        )}
       />
       <EditorPasos pasos={pasos} onChange={setPasos} error={errores.pasos} />
       <CasillaUrgente marcada={urgente} onChange={setUrgente} />
@@ -136,7 +142,7 @@ export function FormularioTareaVista({
         <Boton variante="primario" type="submit" cargando={cargando}>
           Guardar tarea
         </Boton>
-        <Link href="/tareas" className={FOCO_ENLACE}>
+        <Link href="/tablero" className={FOCO_ENLACE}>
           Cancelar
         </Link>
       </div>

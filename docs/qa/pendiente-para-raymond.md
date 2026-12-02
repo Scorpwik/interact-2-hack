@@ -19,11 +19,11 @@ Esto es lo más grave. El catálogo se ve como DESIGN.md. Las rutas con datos, n
 
 | Qué se ve hoy | Qué tiene que verse | Dónde está el recorte | Quién lo conecta |
 | --- | --- | --- | --- |
-| Lista simple en Mis tareas. La tarea más próxima solo cambia el borde a morado. | `MisTareasVista`: una sola `TarjetaSenal` morada («VENCE PRIMERO», cifra en Big Shoulders) y el resto con `TarjetaTarea`. | `app/(estudiante)/mis-tareas/page.tsx` | Joshua. Tú confirmas que la vista ya recibe la señal y la lista. |
-| El detalle del estudiante es un formulario armado a mano, con botón «Completar tarea». | `DetalleTareaVista`: `ItemChecklist` (fila de 56 px, candado si no hay red) y `DeslizarParaCompletar`. | `app/(estudiante)/tarea/[id]/detalle.tsx` | Joshua. |
-| El temporizador sale como texto chico de Sora («Faltan 42 min»). | Componente `Temporizador`: Big Shoulders 28 px y el color del tono. | Mis tareas, detalle y lista de tareas. | Joshua, cuando monte las tarjetas. |
-| `/tareas` es una lista de textos. La fila no es un enlace. | `TarjetaTarea` con enlace al detalle. | `app/(admin)/tareas/page.tsx` | Joshua. |
-| Login, perfil, usuarios, estudiantes, completadas y reasignar tienen marcado propio. | Usar `LoginVista`, `PerfilVista`, `UsuariosVista`, `EstudiantesVista`, `CompletadasVista` y `ReasignarVista` donde todavía haya marcado a mano. | `app/(auth)/`, `app/(admin)/`, `app/(estudiante)/`, `app/perfil/` | Joshua. Tú revisas cada vista en el catálogo por si le falta una prop. |
+| Lista simple en Mis tareas. | `MisTareasVista` + `TarjetaSenal`. | `app/(estudiante)/mis-tareas/page.tsx` | **Hecho** 2-dic (`docs/qa/conexion-vistas.md`). |
+| Detalle armado a mano. | `DetalleTareaVista`. | `app/(estudiante)/tarea/[id]/detalle.tsx` | **Hecho** 2-dic. |
+| Temporizador en Sora. | `Temporizador` en la tarjeta. | Mis tareas, detalle, `/tareas`. | **Hecho** 2-dic. |
+| `/tareas` lista de textos. | `TarjetaTarea` con enlace a `/tablero/[id]`. | `app/(admin)/tareas/page.tsx` | **Hecho** 2-dic. |
+| Login y completadas a mano. | `LoginVista`, `CompletadasVista`. El resto ya estaba. | `app/(auth)/login`, `app/(estudiante)/completadas` | **Hecho** 2-dic. |
 
 Prueba de aceptación (P30, producción, 30 de noviembre): en Mis tareas de Ana **no apareció** «VENCE PRIMERO». Quedó como **no pasa**.
 
@@ -50,13 +50,13 @@ Prueba de aceptación (P30, producción, 30 de noviembre): en Mis tareas de Ana 
 
 Estos salieron en la prueba del 30 de noviembre y en las revisiones de diseño. El dueño es el carril A.
 
-- [ ] Conectar las vistas de la tabla de la sección 1.
-- [ ] **R28.** En `/tareas/nueva`, con vencimiento a las 18:30, Luis Mena (disponible 08:00–14:00) sigue habilitado. Tiene que salir deshabilitado, salvo que la tarea sea urgente.
-- [ ] **Guardar tarea en producción.** «Guardar tarea» no dejó la tarea creada: el envío terminó en `/login`.
-- [ ] **R21.** Se pudo abrir editar en una vencida con pasos marcados («Preparar Sala 3»). Solo se edita Pendiente, o Sin asignar sin pasos marcados.
+- [x] Conectar las vistas de la tabla de la sección 1. Hecho 2-dic.
+- [x] **R28.** Selector según hora de vencimiento (`opcionesSegunVence`).
+- [x] **Guardar tarea.** El proxy no redirige a `/login` un POST con `Next-Action`.
+- [x] **R21.** `tomarBloqueo` rechaza vencida con pasos.
 - [ ] **R13.** No se probó «En edición» con dos administradores a la vez.
-- [ ] Token `--ancho-contenido: 1200px` (y, si hace falta, uno para la pista de 6 px) en `app/globals.css`.
-- [ ] `components/ui/dialog.tsx` trae `rounded-xl` de shadcn. Radio 0 en todo. Ese archivo no se edita a mano: lo regenera o lo ajusta Joshua.
+- [x] Token `--ancho-contenido`, `--alto-pista-progreso` y `--mov-aviso-confirmacion` en `app/globals.css`.
+- [x] `components/ui/dialog.tsx` radio 0.
 - [ ] Correo de bienvenida al crear un estudiante: hace falta `RESEND_API_KEY` y `RESEND_FROM`, o `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS` y `SMTP_FROM`, en `.env.local` y en Vercel. Sin eso la cuenta se crea y el aviso dice que el correo no salió.
 - [ ] El enlace de restablecer contraseña abre `/login`, cambia el código por una sesión y sigue a `/recuperar/nueva`. Hay que pedir un enlace nuevo: los viejos no sirven. `/login` tiene que estar permitido como redirección en Supabase.
 - [ ] `npm run demo` en producción unos 15 minutos antes del miércoles. Sin eso el guion no cuadra: todo sale vencido y el cumplimiento queda en 0 %.

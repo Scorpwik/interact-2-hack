@@ -89,6 +89,7 @@ export function DetalleTareaVista({
         value={observacion}
         onChange={(evento) => onCambiarObservacion(evento.target.value)}
         ayuda="Obligatorio para completar"
+        disabled={sinConexion || soloLectura}
       />
       <DeslizarParaCompletar
         bloqueado={bloqueado || Boolean(soloLectura)}

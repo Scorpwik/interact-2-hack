@@ -27,7 +27,14 @@ export interface TareaDetalle extends TareaTarjeta {
   descripcion?: string; pasos: PasoVista[]; companeros: PersonaResumen[]; observaciones: ObservacionVista[];
 }
 
-export interface OpcionResponsable { id: string; nombre: string; disponibilidadTexto: string; disponible: boolean; seleccionado: boolean }
+export interface OpcionResponsable {
+  id: string;
+  nombre: string;
+  disponibilidadTexto: string;
+  disponible: boolean;
+  seleccionado: boolean;
+  bloques?: BloqueDisponibilidad[];
+}
 export interface TotalesTablero { sin_asignar: number; pendiente: number; en_ejecucion: number; vencida: number; completada: number; por_vencer: number; total: number }
 export interface UsuarioFila { id: string; nombre: string; correo: string; telefono: string; rol: Rol; esSuperAdmin: boolean }
 export interface EstudianteFila { id: string; nombre: string; numTareas: number; disponibilidadTexto: string; horasRestantesTexto?: string }

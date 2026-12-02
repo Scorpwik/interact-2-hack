@@ -13,16 +13,23 @@ export function EditorDisponibilidad({
   bloques,
   dias,
   onChange,
+  error,
 }: {
   bloques: BloqueDisponibilidad[];
   dias?: { valor: string; etiqueta: string }[];
   onChange: (bloques: BloqueDisponibilidad[]) => void;
+  error?: string;
 }) {
   return (
     <fieldset className="flex flex-col gap-esp-2">
       <legend className="font-texto text-insignia font-semibold">
         Disponibilidad
       </legend>
+      {error ? (
+        <p role="alert" className="font-texto text-meta text-error">
+          {error}
+        </p>
+      ) : null}
       {bloques.map((bloque, indice) => (
         <div key={indice} className="flex flex-wrap items-end gap-esp-2">
           <label className="flex min-w-0 flex-1 flex-col gap-esp-1 font-texto text-meta">

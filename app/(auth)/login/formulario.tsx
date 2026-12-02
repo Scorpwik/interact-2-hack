@@ -14,6 +14,15 @@ export function FormularioLogin({ accion }: { accion: AccionFormulario }) {
       error={error}
       cargando={cargando}
       accion={async (formData) => {
+        const correo = String(formData.get("correo") ?? "").trim();
+        const contrasena = String(formData.get("contrasena") ?? "");
+        if (!correo || !contrasena) {
+          setError("Escribe tu correo y tu contraseña.");
+          return {
+            ok: false as const,
+            error: "Escribe tu correo y tu contraseña.",
+          };
+        }
         setCargando(true);
         setError(undefined);
         const resultado = await accion(formData);

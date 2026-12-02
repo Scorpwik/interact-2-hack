@@ -16,7 +16,7 @@ function ContenidoEnlace({ children }: { children: ReactNode }) {
   return (
     <span
       aria-busy={pending || undefined}
-      className={`flex min-h-esp-7 w-full flex-col items-center justify-center gap-esp-1 ${pending ? "opacity-60" : ""}`}
+      className={`flex min-h-esp-7 w-full min-w-0 flex-col items-center justify-center gap-esp-1 ${pending ? "opacity-60" : ""}`}
     >
       {children}
       {pending ? <span className="sr-only">Cargando</span> : null}
@@ -36,20 +36,22 @@ export function BarraInferior({
       aria-label="Principal"
       className="fixed inset-x-0 bottom-0 z-10 border-t border-borde bg-superficie md:hidden"
     >
-      <ul className="flex">
+      <ul
+        className={`grid w-full ${destinosDe(rol).length === 3 ? "grid-cols-3" : "grid-cols-4"}`}
+      >
         {destinosDe(rol).map((destino) => {
           const activo = destino.clave === (destinoActivo as ClaveDestino);
           return (
-            <li key={destino.clave} className="min-w-0 flex-1">
+            <li key={destino.clave} className="min-w-0">
               <Link
                 href={destino.href}
                 prefetch
                 aria-current={activo ? "page" : undefined}
-                className={`flex min-h-esp-7 flex-col items-center justify-center px-esp-1 ${FOCO} ${activo ? "text-texto" : "text-texto-suave"}`}
+                className={`flex min-h-esp-7 w-full flex-col items-center justify-center px-esp-1 text-center ${FOCO} ${activo ? "text-texto" : "text-texto-suave"}`}
               >
                 <ContenidoEnlace>
                   <Icono icono={destino.icono} tamanio={24} />
-                  <span className="max-w-full truncate font-texto text-kicker font-semibold">
+                  <span className="block w-full text-center font-texto text-kicker font-semibold leading-tight break-words">
                     {destino.texto}
                   </span>
                   {activo ? (

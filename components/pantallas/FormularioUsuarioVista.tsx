@@ -75,11 +75,18 @@ export function FormularioUsuarioVista({
         <select
           name="rol"
           defaultValue={valores.rol}
+          aria-invalid={Boolean(errores.rol)}
+          aria-describedby={errores.rol ? "rol-error" : undefined}
           className="min-h-esp-7 border-2 border-borde-control bg-superficie px-esp-3 font-texto text-cuerpo focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foco"
         >
           <option value="estudiante">Estudiante</option>
           <option value="admin">Administrador</option>
         </select>
+        {errores.rol ? (
+          <span id="rol-error" role="alert" className="font-texto text-meta font-normal text-error">
+            {errores.rol}
+          </span>
+        ) : null}
       </label>
       {modo === "crear" ? (
         <CampoTexto
@@ -91,7 +98,12 @@ export function FormularioUsuarioVista({
           error={errores.contrasena}
         />
       ) : null}
-      <EditorDisponibilidad bloques={bloques} dias={DIAS_SEMANA} onChange={setBloques} />
+      <EditorDisponibilidad
+        bloques={bloques}
+        dias={DIAS_SEMANA}
+        onChange={setBloques}
+        error={errores.disponibilidad}
+      />
       <div className="flex flex-wrap gap-esp-3">
         <Boton variante="primario" type="submit" cargando={cargando}>
           Guardar usuario

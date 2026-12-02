@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState, useTransition } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 
 import { avisar } from "@/components/ui-i2h/Avisos";
@@ -14,8 +15,12 @@ import {
   marcarPaso,
 } from "@/lib/ejecucion/acciones";
 import { motivoCompletar } from "@/lib/ejecucion/motivo";
+import { EliminarTareaBoton } from "@/app/(admin)/tareas/[id]/editar/eliminar-boton";
 import { reabrirTarea } from "@/lib/tareas/reabrir";
 import type { EventoEjecucion, PasoVista, TareaDetalle } from "@/lib/tipos";
+
+const FOCO =
+  "inline-flex min-h-esp-7 items-center justify-center border-2 border-accion px-esp-4 font-texto text-boton font-semibold text-accion focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foco";
 
 export function DetalleTableroCliente({
   inicial,
@@ -34,6 +39,13 @@ export function DetalleTableroCliente({
   const [confirmarReabrir, setConfirmarReabrir] = useState(false);
 
   const completada = inicial.estado === "completada";
+  const puedeEditar =
+    inicial.estado === "pendiente" || inicial.estado === "sin_asignar";
+  const puedeEliminar =
+    inicial.estado === "pendiente" ||
+    inicial.estado === "vencida" ||
+    (inicial.estado === "sin_asignar" && inicial.pasosMarcados === 0);
+  const puedeReasignar = inicial.estado === "vencida";
   const soloLectura = completada || !esResponsable;
   const sinConexion = !enLinea;
   const motivo = useMemo(
@@ -104,6 +116,21 @@ export function DetalleTableroCliente({
         }
         soloLectura={soloLectura}
       />
+      {puedeEditar || puedeEliminar || puedeReasignar ? (
+        <div className="flex flex-wrap gap-esp-3">
+          {puedeEditar ? (
+            <Link href={`/tareas/${inicial.id}/editar`} className={FOCO}>
+              Editar
+            </Link>
+          ) : null}
+          {puedeReasignar ? (
+            <Link href={`/tareas/${inicial.id}/reasignar`} className={FOCO}>
+              Reasignar
+            </Link>
+          ) : null}
+          {puedeEliminar ? <EliminarTareaBoton tareaId={inicial.id} /> : null}
+        </div>
+      ) : null}
       {completada ? (
         <Boton
           variante="secundario"

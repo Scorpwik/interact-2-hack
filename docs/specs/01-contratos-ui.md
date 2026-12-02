@@ -63,7 +63,7 @@ export interface EstudianteFila { id: string; nombre: string; numTareas: number;
 export interface BloqueDisponibilidad { dia: string; desde: string; hasta: string }   // "2026-12-02", "08:00", "14:00"
 export interface EventoEjecucion { tipo: 'inicio' | 'paso' | 'completada'; persona: PersonaResumen; horaTexto: string; detalle?: string }   // detalle: texto del paso
 
-export type ResultadoAccion<T = void> = { ok: true; datos: T } | { ok: false; error: string };
+export type ResultadoAccion<T = void> = { ok: true; datos: T } | { ok: false; error: string; campos?: Record<string, string> };
 export type AccionFormulario = (formData: FormData) => Promise<ResultadoAccion<unknown>>;
 ```
 
@@ -84,8 +84,8 @@ export type AccionFormulario = (formData: FormData) => Promise<ResultadoAccion<u
 | `ItemChecklist` | `paso: PasoVista; sinConexion?; soloLectura?; onAlternar(id, marcado)` | P8 |
 | `DeslizarParaCompletar` | `bloqueado: boolean; motivo?: string; sinConexion?; completada?; onCompletar()` | P8 |
 | `MisTareasVista`, `DetalleTareaVista` | `senal?: TareaTarjeta; tareas: TareaTarjeta[]; completadas: TareaTarjeta[]` · `tarea: TareaDetalle; sinConexion; observacion; motivoBloqueo?; soloLectura?; onAlternarPaso; onCambiarObservacion; onCompletar` | P8 |
-| `TotalesPorEstado`, `IndicadorCumplimiento`, `GrupoTareas`, `PanelFiltros`, `TableroVista` | `totales: TotalesTablero` · `completadas; total` · `titulo; cantidad; tono?` · `porVencer: boolean; orden: string; ordenes: { clave: string; texto: string }[]; onCambiar` · `totales; grupos; porVencer; orden; onCambiar` | P10 |
-| `FilaUsuario`, `FilaEstudiante`, `EditorDisponibilidad`, `DialogoConfirmar`, `EstadoVacio`, `EstadoCargando` | `usuario: UsuarioFila; onEditar?; onEliminar?; onCambiarContrasena?` · `estudiante: EstudianteFila; href?` · `bloques: BloqueDisponibilidad[]; onChange` · `abierto; titulo; mensaje; textoConfirmar; variante; onConfirmar; onCancelar` · `mensaje; accion?` · `filas` | P13 |
+| `TotalesPorEstado`, `IndicadorCumplimiento`, `GrupoTareas`, `PanelFiltros`, `TableroVista` | `totales: TotalesTablero` · `completadas; total` · `titulo; cantidad; tono?` · `orden: string; ordenes: { clave: string; texto: string }[]; onCambiar` · `totales; grupos; orden; onCambiar` | P10 |
+| `FilaUsuario`, `FilaEstudiante`, `EditorDisponibilidad`, `DialogoConfirmar`, `EstadoVacio`, `EstadoCargando` | `usuario: UsuarioFila; onEditar?; onEliminar?; onCambiarContrasena?` · `estudiante: EstudianteFila; href?` · `bloques: BloqueDisponibilidad[]; onChange; error?` · `abierto; titulo; mensaje; textoConfirmar; variante; onConfirmar; onCancelar` · `mensaje; accion?` · `filas?; forma?` | P13 |
 | `UsuariosVista`, `FormularioUsuarioVista`, `EstudiantesVista`, `PerfilVista`, `CompletadasVista` | listas de los tipos de arriba + `accion: AccionFormulario` donde hay formulario | P13 |
 | `HistorialEjecucion`, `ReasignarVista` | `eventos: EventoEjecucion[]` · `tarea: TareaTarjeta; opciones: OpcionResponsable[]; seleccionados: string[]; nuevaHora: string; errores?: Record<string,string>; enviando: boolean; onCambiarHora(v); onAlternar(id); onGuardar(); onCancelar()` | P31 |
 | `RecuperarVista`, `AvisoActivarAvisos` | `correo: string; estado: 'formulario' \| 'enviado'; error?: string; cargando: boolean; onCambiar(v); onEnviar()` · `estado: 'pedir' \| 'activado' \| 'bloqueado'; onActivar()` | P32 |
@@ -106,7 +106,8 @@ Un administrador también puede ser responsable y ejecutar tareas (R8, D-S-07): 
 
 - Un componente no recibe datos crudos de la base: recibe `TareaTarjeta`, `TareaDetalle` u otro tipo de esta spec.
 - Si falta una prop, se agrega primero aquí y en `lib/tipos.ts`, no en el componente.
-- `ResultadoAccion` nunca lanza al cliente: o `ok: true` con datos, o `ok: false` con `error` en español.
+- `ResultadoAccion` nunca lanza al cliente: o `ok: true` con datos, o `ok: false` con `error` en español. Si el error es de un campo, `campos` indica bajo cuál mostrarlo.
+- `EstadoCargando` admite `forma` según la pantalla (`tablero`, `mis-tareas`, `tareas`, `completadas`, `usuarios`, `estudiantes`, `formulario-tarea`, `formulario-usuario`, `detalle`, `detalle-admin`, `perfil`, `reasignar`, `contrasena`). Solo bloques grises de esa forma, sin texto visible.
 
 ## 6. Supuestos y preguntas
 

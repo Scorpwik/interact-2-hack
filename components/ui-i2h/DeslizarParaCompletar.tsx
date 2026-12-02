@@ -74,6 +74,11 @@ export function DeslizarParaCompletar({
       <div
         ref={pistaRef}
         className="relative h-[length:var(--alto-paso)] overflow-hidden border-2 border-borde-control"
+        onPointerDown={(evento) => {
+          if (inerte) return;
+          if ((evento.target as HTMLElement).closest("button")) return;
+          setConfirmar(true);
+        }}
       >
         <div
           className="absolute inset-y-0 left-0 bg-accion"

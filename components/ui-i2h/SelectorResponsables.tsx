@@ -45,11 +45,6 @@ export function SelectorResponsables({
                   </span>
                 </span>
               </button>
-              {bloqueada ? (
-                <p className="px-esp-3 pt-esp-1 font-texto text-meta text-texto-suave">
-                  {opcion.disponibilidadTexto}
-                </p>
-              ) : null}
             </li>
           );
         })}

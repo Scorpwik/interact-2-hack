@@ -565,7 +565,11 @@ function CatalogoPantallas() {
           },
         ]}
       />
-      <EstadoCargando filas={3} />
+      <EstadoCargando forma="tablero" />
+      <EstadoCargando forma="mis-tareas" />
+      <EstadoCargando forma="tareas" />
+      <EstadoCargando forma="usuarios" />
+      <EstadoCargando forma="formulario-tarea" />
       <Boton variante="peligro" onClick={() => setDialogo(true)}>
         Abrir confirmación
       </Boton>
@@ -583,7 +587,6 @@ function CatalogoPantallas() {
 }
 
 function CatalogoTablero() {
-  const [porVencer, setPorVencer] = useState(false);
   const [orden, setOrden] = useState("vencimiento");
 
   return (
@@ -605,12 +608,8 @@ function CatalogoTablero() {
         { clave: "sin_asignar", titulo: "Sin asignar", tareas: [] },
         { clave: "completada", titulo: "Completada", tareas: [] },
       ]}
-      porVencer={porVencer}
       orden={orden}
-      onCambiar={(cambio) => {
-        if (cambio.porVencer !== undefined) setPorVencer(cambio.porVencer);
-        if (cambio.orden) setOrden(cambio.orden);
-      }}
+      onCambiar={(cambio) => setOrden(cambio.orden)}
     />
   );
 }

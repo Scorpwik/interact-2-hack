@@ -1,5 +1,7 @@
 "use client";
 
+import { useEffect, useRef } from "react";
+import { usePathname } from "next/navigation";
 import { CircleAlert, Hourglass, Lock, TriangleAlert } from "lucide-react";
 import { toast, Toaster } from "sonner";
 
@@ -90,7 +92,38 @@ function AvisoVisual({
   );
 }
 
+const idsPorVariante: Record<VarianteAviso, Array<string | number>> = {
+  confirmacion: [],
+  error: [],
+  por_vencer: [],
+  tarea_abierta: [],
+  bloqueo: [],
+};
+
+function recordarAviso(variante: VarianteAviso, id: string | number) {
+  const lista = idsPorVariante[variante];
+  if (!lista.includes(id)) lista.push(id);
+}
+
+function cerrarVariantes(variantes: VarianteAviso[]) {
+  for (const variante of variantes) {
+    for (const id of idsPorVariante[variante]) {
+      toast.dismiss(id);
+    }
+    idsPorVariante[variante] = [];
+  }
+}
+
 export function ContenedorAvisos() {
+  const ruta = usePathname();
+  const previa = useRef(ruta);
+
+  useEffect(() => {
+    if (previa.current === ruta) return;
+    previa.current = ruta;
+    cerrarVariantes(["confirmacion", "error"]);
+  }, [ruta]);
+
   return (
     <Toaster
       position="bottom-center"
@@ -133,6 +166,10 @@ export function avisar({
   mensaje: string;
   accion?: AccionAviso;
 }) {
+  if (variante === "confirmacion") {
+    cerrarVariantes(["error"]);
+  }
+  const idFijo = `${variante}:${mensaje}`;
   toast.custom(
     (id) => (
       <AvisoVisual
@@ -142,6 +179,7 @@ export function avisar({
         onCerrar={() => toast.dismiss(id)}
       />
     ),
-    { duration: duracionAviso(variante) },
+    { id: idFijo, duration: duracionAviso(variante) },
   );
+  recordarAviso(variante, idFijo);
 }

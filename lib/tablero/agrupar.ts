@@ -10,7 +10,11 @@ export type ClaveGrupo =
   | "sin_asignar"
   | "completada";
 
-export type TareaTablero = TareaTarjeta & { venceEnIso: string };
+export type TareaTablero = TareaTarjeta & {
+  venceEnIso: string;
+  completadaEnIso?: string | null;
+  editandoDesdeIso?: string | null;
+};
 
 export const ORDEN_GRUPOS: ClaveGrupo[] = [
   "pendiente",

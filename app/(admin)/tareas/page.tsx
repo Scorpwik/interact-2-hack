@@ -15,7 +15,7 @@ export default async function PaginaTareas() {
   const tareas = await listarTareasTarjeta();
 
   return (
-    <div className="mx-auto flex w-full max-w-[length:var(--ancho-contenido,1200px)] flex-col gap-esp-5">
+    <div className="flex w-full min-w-0 flex-col gap-esp-5">
       <div className="flex flex-wrap items-end justify-between gap-esp-3">
         <h1 className="font-display text-h1 font-black uppercase">Tareas</h1>
         <Link
@@ -38,7 +38,10 @@ export default async function PaginaTareas() {
         <ul className="grid grid-cols-1 gap-esp-4 md:grid-cols-2 lg:grid-cols-3">
           {tareas.map((tarea) => (
             <li key={tarea.id} className="min-w-0">
-              <TarjetaTarea tarea={tarea} href={`/tablero/${tarea.id}`} />
+              <TarjetaTarea
+                tarea={tarea}
+                href={`/tablero/${tarea.id}?desde=tareas`}
+              />
             </li>
           ))}
         </ul>

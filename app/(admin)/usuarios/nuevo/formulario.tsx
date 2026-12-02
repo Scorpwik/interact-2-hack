@@ -30,10 +30,11 @@ export function FormularioNuevoUsuario() {
         const resultado = await crearUsuario(formData);
         setCargando(false);
         if (!resultado.ok) {
-          setErrores({ nombre: resultado.error });
+          setErrores(resultado.campos ?? {});
           avisar({ variante: "error", mensaje: resultado.error });
           return resultado;
         }
+        setErrores({});
         const correoEnviado =
           resultado.datos &&
           typeof resultado.datos === "object" &&

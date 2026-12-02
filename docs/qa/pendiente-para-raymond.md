@@ -37,9 +37,9 @@ Prueba de aceptación (P30, producción, 30 de noviembre): en Mis tareas de Ana 
 - [ ] **Revisar la barra.** El logo de Interact2Hack va a la izquierda, en el lugar del nombre. El nombre de la sesión queda solo para el lector de pantalla. En una ruta interna (editar, un estudiante, una ficha) aparece «Regresar». En recuperar contraseña también.
 - [ ] **Revisar el día al crear estudiante.** Es una lista lunes–domingo, no un texto libre.
 - [ ] **Revisar que un error no borre el formulario.** Crear tarea, editar, login, perfil y contraseña conservan lo escrito si el guardado falla.
-- [ ] **Avisos.** Hoy todos se cierran a los 5 s. DESIGN.md §5.8 pide otra cosa: confirmación 4 s, error hasta que se cierre, por vencer y bloqueo mientras apliquen. El pedido de la prueba fue que ninguno se quede para siempre. Hay que dejar escrito cuál de las dos reglas manda y ajustarlo en `Avisos.tsx`.
-- [ ] **D-09 en tus componentes.** Siguen medidas escritas a mano: `max-w-[1200px]` en catálogo, `MisTareasVista`, `DetalleTareaVista` y la barra; la pista de `BarraProgreso` mide 6 px (DESIGN.md §5.2 no tiene token). Pídele a Joshua el token en `app/globals.css` y cambia las clases. No edites `globals.css`.
-- [ ] **Catálogo.** `ItemChecklist` del catálogo llama `onAlternar={() => undefined}`, así que el visto nuevo no se puede probar ahí. Dale estado local a ese ejemplo para poder marcar y desmarcar.
+- [x] **Avisos.** Hecho en `fix/revision-demo`: manda DESIGN.md §5.8 (confirmación 4 s; error, por vencer, tarea abierta y bloqueo hasta cerrar). Conflicto escrito en `docs/qa/conflicto-avisos.md`. El aviso en 360 px va en columna para que el texto no se parta letra a letra.
+- [x] **D-09 en tus componentes.** Clases con `var(--ancho-contenido, 1200px)` y `var(--alto-pista-progreso, 6px)`. Falta que Joshua pegue los tokens en `app/globals.css`.
+- [x] **Catálogo.** El checklist de `/catalogo` tiene estado local: se puede marcar y desmarcar y se ve la marca lima.
 - [ ] **Apartado de capturas.** `/revision` junta una imagen de cada sección del catálogo, el calendario, entrar y recuperar. Cuando cierres un cambio visual, vuelve a sacar la captura de esa sección. El enlace está en el catálogo: «Ver capturas de los apartados».
 - [ ] **360 px.** Sin scroll horizontal (D-15) en calendario, barra con logo, checklist y deslizador.
 - [ ] **Reducir movimiento (D-16).** Con la preferencia activa no queda animación: ni la marca, ni la barra de carga, ni la entrada de página, ni el barrido de la tarjeta señal.

@@ -1,4 +1,4 @@
-import { fechaEnEcuador } from "@/lib/tareas/validacion";
+import { fechaISOEnEcuador } from "@/lib/usuarios/dias";
 import { crearClienteServidor } from "@/lib/supabase/servidor";
 import { textoHorasRestantes } from "@/lib/usuarios/horas";
 import type {
@@ -61,7 +61,7 @@ export async function listarEstudiantesPanel(
   ahora?: Date,
 ): Promise<EstudianteFila[]> {
   const supabase = await crearClienteServidor();
-  const dia = fechaEnEcuador(ahora ?? new Date());
+  const dia = fechaISOEnEcuador(ahora ?? new Date());
   const { data: estudiantes } = await supabase
     .from("perfiles")
     .select("id, nombre")

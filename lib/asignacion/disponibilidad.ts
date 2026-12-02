@@ -1,10 +1,10 @@
-import {
-  fechaEnEcuador,
-  instanteDesdeLocalEcuador,
-} from "@/lib/tareas/validacion";
 import { formatearHora } from "@/lib/tiempo";
 import type { BloqueDisponibilidad, OpcionResponsable } from "@/lib/tipos";
-import { claveDia } from "@/lib/usuarios/dias";
+import { claveDia, fechaISOEnEcuador } from "@/lib/usuarios/dias";
+
+function instanteDesdeLocalEcuador(local: string): Date {
+  return new Date(`${local}:00-05:00`);
+}
 
 function horaCorta(valor: string): string {
   return valor.slice(0, 5);
@@ -14,7 +14,7 @@ export function bloquesDelDia(
   disponibilidades: BloqueDisponibilidad[],
   venceEn: Date,
 ): BloqueDisponibilidad[] {
-  const clave = claveDia(fechaEnEcuador(venceEn));
+  const clave = claveDia(fechaISOEnEcuador(venceEn));
   if (!clave) return [];
   return disponibilidades.filter((bloque) => claveDia(bloque.dia) === clave);
 }

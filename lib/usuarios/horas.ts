@@ -1,4 +1,4 @@
-import { fechaEnEcuador } from "@/lib/tareas/validacion";
+import { fechaISOEnEcuador } from "@/lib/usuarios/dias";
 import { formatearHora, textoDuracion } from "@/lib/tiempo";
 import type { BloqueDisponibilidad } from "@/lib/tipos";
 
@@ -11,7 +11,7 @@ export function minutosDisponiblesRestantes(
   bloques: BloqueDisponibilidad[],
   ahora: Date,
 ): number {
-  const dia = fechaEnEcuador(ahora);
+  const dia = fechaISOEnEcuador(ahora);
   const ahoraMin = aMinutos(formatearHora(ahora));
   let total = 0;
   for (const bloque of bloques) {

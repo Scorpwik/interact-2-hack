@@ -1,7 +1,7 @@
 import { calcularEstado, calcularMarcas } from "@/lib/estados";
 import { crearClienteServidor } from "@/lib/supabase/servidor";
-import { fechaEnEcuador } from "@/lib/tareas/validacion";
 import { formatearHora, temporizador } from "@/lib/tiempo";
+import { fechaISOEnEcuador } from "@/lib/usuarios/dias";
 import type {
   BloqueDisponibilidad,
   OpcionResponsable,
@@ -177,7 +177,7 @@ export async function listarOpcionesResponsables(
 ): Promise<OpcionResponsable[]> {
   const supabase = await crearClienteServidor();
   const instante = ahora ?? new Date();
-  const dia = fechaEnEcuador(instante);
+  const dia = fechaISOEnEcuador(instante);
   const { data: estudiantes, error } = await supabase
     .from("perfiles")
     .select("id, nombre")

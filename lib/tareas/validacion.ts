@@ -69,5 +69,11 @@ export function validarTareaNueva(formData: FormData): ResultadoValidacionTarea 
       errores: { vence: "Escribe la fecha y hora de vencimiento." },
     };
   }
+  if (venceEn.getTime() <= Date.now()) {
+    return {
+      ok: false,
+      errores: { vence: "Elige una fecha y hora futuras." },
+    };
+  }
   return { ok: true, datos: resultado.data, venceEn };
 }

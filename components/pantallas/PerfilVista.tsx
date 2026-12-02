@@ -38,12 +38,14 @@ export function PerfilVista({
           etiqueta="Contraseña actual"
           name="actual"
           type="password"
+          autoComplete="current-password"
           obligatorio
         />
         <CampoTexto
           etiqueta="Contraseña nueva"
           name="nueva"
           type="password"
+          autoComplete="new-password"
           obligatorio
         />
         {error ? (

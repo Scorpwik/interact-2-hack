@@ -15,7 +15,7 @@ export function MisTareasVista({
   const vacia = !senal && tareas.length === 0 && completadas.length === 0;
 
   return (
-    <div className="mx-auto flex w-full max-w-[length:var(--ancho-contenido,1200px)] flex-col gap-esp-6">
+    <div className="flex w-full min-w-0 flex-col gap-esp-6">
       <h1 className="font-display text-h1 font-black uppercase">Mis tareas</h1>
       {vacia ? (
         <EstadoVacio mensaje="Todavía no tienes tareas." />

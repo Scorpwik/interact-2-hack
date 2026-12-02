@@ -1,1 +1,1 @@
-export { CargandoFormulario as default } from "@/components/ui-i2h/CargandoRuta";
+export { CargandoPerfil as default } from "@/components/ui-i2h/CargandoRuta";

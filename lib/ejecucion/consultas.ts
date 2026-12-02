@@ -73,7 +73,7 @@ export async function listarMisTareas(perfilId: string): Promise<{
     }
   }
 
-  const tarjetas: TareaTarjeta[] = [];
+  const tarjetas: { tarea: TareaTarjeta; completadaIso: string }[] = [];
   for (const fila of filas ?? []) {
     const tarjeta = aTareaTarjeta(
       fila,
@@ -81,23 +81,22 @@ export async function listarMisTareas(perfilId: string): Promise<{
       ahora,
     );
     if (!tarjeta) continue;
-    tarjetas.push(
-      fila.completada_en
-        ? { ...tarjeta, completadaEn: fila.completada_en }
-        : tarjeta,
-    );
+    tarjetas.push({ tarea: tarjeta, completadaIso: fila.completada_en ?? "" });
   }
 
   const propias = tarjetas.filter(
-    (tarea) =>
-      tarea.paraTodos ||
-      tarea.responsables.some((persona) => persona.id === perfilId),
+    (item) =>
+      item.tarea.paraTodos ||
+      item.tarea.responsables.some((persona) => persona.id === perfilId),
   );
-  const abiertas = propias.filter((tarea) => tarea.estado !== "completada");
+  const abiertas = propias
+    .filter((item) => item.tarea.estado !== "completada")
+    .map((item) => item.tarea);
   const completadas = propias
-    .filter((tarea) => tarea.estado === "completada")
-    .sort((a, b) => (a.completadaEn ?? "").localeCompare(b.completadaEn ?? ""));
-  completadas.reverse();
+    .filter((item) => item.tarea.estado === "completada")
+    .sort((a, b) => a.completadaIso.localeCompare(b.completadaIso))
+    .reverse()
+    .map((item) => item.tarea);
 
   const senal = abiertas[0];
 

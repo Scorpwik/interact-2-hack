@@ -89,6 +89,7 @@ export function SelectorFechaHora({
 
   function elegirDia(dia: number) {
     cambiar(armarLocal(anio, mes, dia, hora, minuto));
+    setAbierto(false);
   }
 
   function moverHora(delta: number) {
@@ -169,7 +170,7 @@ export function SelectorFechaHora({
         <div
           role="dialog"
           aria-label="Elegir fecha y hora"
-          className="absolute z-20 mt-esp-2 w-full min-w-0 border-2 border-borde-control bg-superficie p-esp-3 shadow-[var(--sombra-flotante)]"
+          className="relative z-10 mt-esp-2 w-full min-w-0 border-2 border-borde-control bg-superficie p-esp-3"
         >
           <div className="mb-esp-3 flex items-center justify-between gap-esp-2">
             <button

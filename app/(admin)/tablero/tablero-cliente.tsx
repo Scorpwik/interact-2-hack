@@ -23,8 +23,12 @@ function recalcular(tareas: TareaTablero[], ahora: Date): TareaTablero[] {
       venceEn,
       ahora,
       urgente: Boolean(tarea.paraTodos),
-      editandoDesde: null,
-      completadaEn: tarea.completadaEn ? new Date(tarea.completadaEn) : null,
+      editandoDesde: tarea.editandoDesdeIso
+        ? new Date(tarea.editandoDesdeIso)
+        : null,
+      completadaEn: tarea.completadaEnIso
+        ? new Date(tarea.completadaEnIso)
+        : null,
     };
     return {
       ...tarea,
@@ -47,13 +51,8 @@ function leerOrden(valor: string | null): OrdenTablero {
   return "vencimiento";
 }
 
-function escribirFiltros(
-  pathname: string,
-  porVencer: boolean,
-  orden: OrdenTablero,
-) {
+function escribirOrden(pathname: string, orden: OrdenTablero) {
   const query = new URLSearchParams();
-  if (porVencer) query.set("porVencer", "1");
   if (orden !== "vencimiento") query.set("orden", orden);
   const texto = query.toString();
   const url = texto ? `${pathname}?${texto}` : pathname;
@@ -70,9 +69,6 @@ export function TableroCliente({
   const pathname = usePathname();
   const params = useSearchParams();
   const [ahora, setAhora] = useState(() => new Date());
-  const [porVencer, setPorVencer] = useState(
-    () => params.get("porVencer") === "1",
-  );
   const [orden, setOrden] = useState(() => leerOrden(params.get("orden")));
 
   useEffect(() => {
@@ -82,26 +78,20 @@ export function TableroCliente({
 
   const tareas = useMemo(() => recalcular(inicial, ahora), [inicial, ahora]);
   const totales = useMemo(() => contarTotales(tareas), [tareas]);
-  const grupos = useMemo(
-    () => agrupar(tareas, { porVencer, orden }),
-    [tareas, porVencer, orden],
-  );
+  const grupos = useMemo(() => agrupar(tareas, { orden }), [tareas, orden]);
 
-  function onCambiar(cambio: { porVencer?: boolean; orden?: string }) {
-    const siguientePorVencer = cambio.porVencer ?? porVencer;
-    const siguienteOrden = leerOrden(cambio.orden ?? orden);
-    setPorVencer(siguientePorVencer);
+  function onCambiar(cambio: { orden: string }) {
+    const siguienteOrden = leerOrden(cambio.orden);
     setOrden(siguienteOrden);
-    escribirFiltros(pathname, siguientePorVencer, siguienteOrden);
+    escribirOrden(pathname, siguienteOrden);
   }
 
   return (
-    <div className="mx-auto w-full max-w-5xl">
+    <div className="w-full min-w-0">
       <TiempoRealTablero perfilId={perfilId} />
       <TableroVista
         totales={totales}
         grupos={grupos}
-        porVencer={porVencer}
         orden={orden}
         onCambiar={onCambiar}
       />

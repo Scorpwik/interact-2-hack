@@ -103,7 +103,13 @@ export function DetalleTareaCliente({
           startTransition(() => void completar());
         }}
         motivoBloqueo={
-          pendiente ? "Guardando" : soloLectura ? "Solo lectura" : motivo
+          pendiente
+            ? "Guardando"
+            : completada
+              ? "Solo lectura"
+              : !esResponsable
+                ? "No eres responsable"
+                : motivo
         }
         soloLectura={soloLectura}
       />

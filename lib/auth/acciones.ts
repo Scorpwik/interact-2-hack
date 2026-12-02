@@ -37,6 +37,11 @@ export const iniciarSesion: AccionFormulario = async (formData) => {
 
 export async function cerrarSesion(): Promise<void> {
   const supabase = await crearClienteServidor();
+  await (
+    supabase as unknown as {
+      rpc: (fn: string) => PromiseLike<{ error: unknown }>;
+    }
+  ).rpc("liberar_bloqueos_mios");
   await supabase.auth.signOut();
   redirect("/login");
 }

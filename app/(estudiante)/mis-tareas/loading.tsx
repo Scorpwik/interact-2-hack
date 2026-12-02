@@ -1,1 +1,1 @@
-export { default } from "@/components/ui-i2h/CargandoRuta";
+export { CargandoMisTareas as default } from "@/components/ui-i2h/CargandoRuta";

@@ -8,53 +8,36 @@ function chip(activo: boolean): string {
 }
 
 export function PanelFiltros({
-  porVencer,
   orden,
   ordenes,
   onCambiar,
 }: {
-  porVencer: boolean;
   orden: string;
   ordenes: { clave: string; texto: string }[];
-  onCambiar: (cambio: { porVencer?: boolean; orden?: string }) => void;
+  onCambiar: (cambio: { orden: string }) => void;
 }) {
   return (
-    <div className="flex min-w-0 flex-col gap-esp-4">
-      <fieldset className="min-w-0">
-        <legend className="mb-esp-2 font-texto text-insignia font-semibold">
-          Filtrar
-        </legend>
-        <button
-          type="button"
-          aria-pressed={porVencer}
-          onClick={() => onCambiar({ porVencer: !porVencer })}
-          className={chip(porVencer)}
-        >
-          {porVencer ? "✓ " : ""}Por vencer
-        </button>
-      </fieldset>
-      <fieldset className="min-w-0">
-        <legend className="mb-esp-2 font-texto text-insignia font-semibold">
-          Ordenar
-        </legend>
-        <div className="flex min-w-0 flex-wrap gap-esp-2">
-          {ordenes.map((opcion) => {
-            const activo = opcion.clave === orden;
-            return (
-              <button
-                key={opcion.clave}
-                type="button"
-                aria-pressed={activo}
-                onClick={() => onCambiar({ orden: opcion.clave })}
-                className={chip(activo)}
-              >
-                {activo ? "✓ " : ""}
-                {opcion.texto}
-              </button>
-            );
-          })}
-        </div>
-      </fieldset>
-    </div>
+    <fieldset className="min-w-0">
+      <legend className="mb-esp-2 font-texto text-insignia font-semibold">
+        Ordenar
+      </legend>
+      <div className="flex min-w-0 flex-wrap gap-esp-2">
+        {ordenes.map((opcion) => {
+          const activo = opcion.clave === orden;
+          return (
+            <button
+              key={opcion.clave}
+              type="button"
+              aria-pressed={activo}
+              onClick={() => onCambiar({ orden: opcion.clave })}
+              className={chip(activo)}
+            >
+              {activo ? "✓ " : ""}
+              {opcion.texto}
+            </button>
+          );
+        })}
+      </div>
+    </fieldset>
   );
 }

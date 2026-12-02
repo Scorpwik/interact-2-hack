@@ -583,7 +583,6 @@ function CatalogoPantallas() {
 }
 
 function CatalogoTablero() {
-  const [porVencer, setPorVencer] = useState(false);
   const [orden, setOrden] = useState("vencimiento");
 
   return (
@@ -605,12 +604,8 @@ function CatalogoTablero() {
         { clave: "sin_asignar", titulo: "Sin asignar", tareas: [] },
         { clave: "completada", titulo: "Completada", tareas: [] },
       ]}
-      porVencer={porVencer}
       orden={orden}
-      onCambiar={(cambio) => {
-        if (cambio.porVencer !== undefined) setPorVencer(cambio.porVencer);
-        if (cambio.orden) setOrden(cambio.orden);
-      }}
+      onCambiar={(cambio) => setOrden(cambio.orden)}
     />
   );
 }

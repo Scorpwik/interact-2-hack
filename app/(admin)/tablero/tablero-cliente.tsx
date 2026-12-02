@@ -51,13 +51,8 @@ function leerOrden(valor: string | null): OrdenTablero {
   return "vencimiento";
 }
 
-function escribirFiltros(
-  pathname: string,
-  porVencer: boolean,
-  orden: OrdenTablero,
-) {
+function escribirOrden(pathname: string, orden: OrdenTablero) {
   const query = new URLSearchParams();
-  if (porVencer) query.set("porVencer", "1");
   if (orden !== "vencimiento") query.set("orden", orden);
   const texto = query.toString();
   const url = texto ? `${pathname}?${texto}` : pathname;
@@ -74,9 +69,6 @@ export function TableroCliente({
   const pathname = usePathname();
   const params = useSearchParams();
   const [ahora, setAhora] = useState(() => new Date());
-  const [porVencer, setPorVencer] = useState(
-    () => params.get("porVencer") === "1",
-  );
   const [orden, setOrden] = useState(() => leerOrden(params.get("orden")));
 
   useEffect(() => {
@@ -86,20 +78,12 @@ export function TableroCliente({
 
   const tareas = useMemo(() => recalcular(inicial, ahora), [inicial, ahora]);
   const totales = useMemo(() => contarTotales(tareas), [tareas]);
-  const grupos = useMemo(
-    () => agrupar(tareas, { porVencer, orden }),
-    [tareas, porVencer, orden],
-  );
+  const grupos = useMemo(() => agrupar(tareas, { orden }), [tareas, orden]);
 
-  function onCambiar(cambio: { porVencer?: boolean; orden?: string }) {
-    const cambiaOrden = cambio.orden !== undefined;
-    const siguientePorVencer = cambiaOrden
-      ? false
-      : (cambio.porVencer ?? porVencer);
-    const siguienteOrden = leerOrden(cambio.orden ?? orden);
-    setPorVencer(siguientePorVencer);
+  function onCambiar(cambio: { orden: string }) {
+    const siguienteOrden = leerOrden(cambio.orden);
     setOrden(siguienteOrden);
-    escribirFiltros(pathname, siguientePorVencer, siguienteOrden);
+    escribirOrden(pathname, siguienteOrden);
   }
 
   return (
@@ -108,7 +92,6 @@ export function TableroCliente({
       <TableroVista
         totales={totales}
         grupos={grupos}
-        porVencer={porVencer}
         orden={orden}
         onCambiar={onCambiar}
       />

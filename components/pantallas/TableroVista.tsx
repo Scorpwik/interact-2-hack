@@ -8,7 +8,7 @@ import { TotalesPorEstado } from "@/components/ui-i2h/TotalesPorEstado";
 import type { TareaTarjeta, TotalesTablero } from "@/lib/tipos";
 
 const ORDENES = [
-  { clave: "vencimiento", texto: "Más cerca de vencer" },
+  { clave: "vencimiento", texto: "Por vencimiento" },
   { clave: "reciente", texto: "Más reciente" },
   { clave: "estado", texto: "Por estado" },
   { clave: "lugar", texto: "Por lugar" },

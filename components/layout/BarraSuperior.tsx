@@ -39,10 +39,12 @@ export function BarraSuperior({
 }) {
   return (
     <header className="border-b border-borde bg-superficie">
-      <div className="mx-auto flex max-w-[length:var(--ancho-contenido,1200px)] flex-wrap items-center gap-esp-3 px-esp-4 py-esp-2">
-        <LogoMarca href={rol === "admin" ? "/tablero" : "/mis-tareas"} />
+      <div className="mx-auto flex min-w-0 max-w-[length:var(--ancho-contenido,1200px)] items-center gap-esp-3 px-esp-4 py-esp-2">
+        <div className="min-w-0 flex-1">
+          <LogoMarca href={rol === "admin" ? "/tablero" : "/mis-tareas"} />
+        </div>
         <p className="sr-only">Sesión de {nombreUsuario}</p>
-        <nav aria-label="Principal" className="hidden min-w-0 flex-1 md:block">
+        <nav aria-label="Principal" className="hidden min-w-0 flex-[2] md:block">
           <ul className="flex flex-wrap gap-esp-2">
             {destinosDe(rol).map((destino) => {
               const activo = destino.clave === (destinoActivo as ClaveDestino);
@@ -74,6 +76,7 @@ export function BarraSuperior({
           </ul>
         </nav>
         <form
+          className="shrink-0"
           action={async () => {
             await accionCerrarSesion();
           }}

@@ -8,7 +8,7 @@ export function LogoMarca({ href }: { href: string }) {
   return (
     <Link
       href={href}
-      className={`inline-flex min-h-esp-7 items-center gap-esp-2 ${FOCO}`}
+      className={`inline-flex min-h-esp-7 min-w-0 max-w-full items-center gap-esp-2 ${FOCO}`}
     >
       <span className="relative size-esp-7">
         <Image
@@ -19,7 +19,7 @@ export function LogoMarca({ href }: { href: string }) {
           className="object-contain"
         />
       </span>
-      <span className="font-display text-h2 font-black leading-none">
+      <span className="min-w-0 break-words font-display text-h2 font-black leading-none">
         Interact2Hack
       </span>
     </Link>

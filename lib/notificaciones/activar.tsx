@@ -29,7 +29,7 @@ export function ActivarAvisosCliente() {
   );
 
   return (
-    <div className="mx-auto w-full max-w-5xl px-esp-4 pt-esp-3">
+    <div className="w-full min-w-0 pb-esp-3">
       <AvisoActivarAvisos
         estado={estado === "pedir" ? estadoDePermiso(permiso) : estado}
         onActivar={() => {

@@ -29,10 +29,12 @@ export function EnlaceRegresar() {
   return (
     <Link
       href={destino.href}
-      className={`presionable mb-esp-4 inline-flex min-h-esp-7 items-center gap-esp-2 font-texto text-boton font-semibold text-accion ${FOCO}`}
+      className={`presionable mb-esp-4 inline-flex min-h-esp-7 max-w-full min-w-0 items-center gap-esp-2 py-esp-1 font-texto text-boton font-semibold text-accion ${FOCO}`}
     >
-      <Icono icono={ArrowLeft} />
-      Regresar a {destino.texto}
+      <span className="inline-flex shrink-0 items-center justify-center">
+        <Icono icono={ArrowLeft} />
+      </span>
+      <span className="min-w-0 text-left break-words">Regresar a {destino.texto}</span>
     </Link>
   );
 }

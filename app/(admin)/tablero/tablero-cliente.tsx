@@ -92,7 +92,10 @@ export function TableroCliente({
   );
 
   function onCambiar(cambio: { porVencer?: boolean; orden?: string }) {
-    const siguientePorVencer = cambio.porVencer ?? porVencer;
+    const cambiaOrden = cambio.orden !== undefined;
+    const siguientePorVencer = cambiaOrden
+      ? false
+      : (cambio.porVencer ?? porVencer);
     const siguienteOrden = leerOrden(cambio.orden ?? orden);
     setPorVencer(siguientePorVencer);
     setOrden(siguienteOrden);
@@ -100,7 +103,7 @@ export function TableroCliente({
   }
 
   return (
-    <div className="mx-auto w-full max-w-5xl">
+    <div className="w-full min-w-0">
       <TiempoRealTablero perfilId={perfilId} />
       <TableroVista
         totales={totales}

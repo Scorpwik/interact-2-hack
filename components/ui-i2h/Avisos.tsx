@@ -58,12 +58,12 @@ function AvisoVisual({
 
   return (
     <div
-      className={`entrada-ui flex w-full max-w-full items-center gap-esp-3 border border-borde bg-superficie p-esp-4 text-texto ${ESTILO[variante]}`}
+      className={`entrada-ui flex w-full min-w-0 flex-col items-stretch gap-esp-3 border border-borde bg-superficie p-esp-4 text-texto md:flex-row md:items-center ${ESTILO[variante]}`}
       role={variante === "error" ? "alert" : "status"}
       aria-live={variante === "error" ? "assertive" : "polite"}
     >
       {glifo}
-      <p className="min-w-0 flex-1 font-texto text-cuerpo">{mensaje}</p>
+      <p className="min-w-0 flex-1 break-words font-texto text-cuerpo">{mensaje}</p>
       {accion ? (
         accion.href ? (
           <a
@@ -95,9 +95,33 @@ export function ContenedorAvisos() {
     <Toaster
       position="bottom-center"
       visibleToasts={4}
-      toastOptions={{ unstyled: true, className: "w-full max-w-full" }}
+      toastOptions={{
+        unstyled: true,
+        className:
+          "w-[min(100%,var(--ancho-contenido,1200px))] max-w-[min(100%,var(--ancho-contenido,1200px))]",
+      }}
     />
   );
+}
+
+function milisegundosDeToken(nombre: string, respaldo: number): number {
+  if (typeof document === "undefined") return respaldo;
+  const crudo = getComputedStyle(document.documentElement)
+    .getPropertyValue(nombre)
+    .trim();
+  if (!crudo) return respaldo;
+  const numero = Number.parseFloat(crudo);
+  if (!Number.isFinite(numero)) return respaldo;
+  if (crudo.endsWith("ms")) return numero;
+  if (crudo.endsWith("s")) return numero * 1000;
+  return numero;
+}
+
+function duracionAviso(variante: VarianteAviso): number {
+  if (variante === "confirmacion") {
+    return milisegundosDeToken("--mov-aviso-confirmacion", 4000);
+  }
+  return Number.POSITIVE_INFINITY;
 }
 
 export function avisar({
@@ -118,6 +142,6 @@ export function avisar({
         onCerrar={() => toast.dismiss(id)}
       />
     ),
-    { duration: 5000 },
+    { duration: duracionAviso(variante) },
   );
 }

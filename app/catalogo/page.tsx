@@ -126,7 +126,7 @@ function Seccion({
 
 export default function PaginaCatalogo() {
   return (
-    <main className="mx-auto flex w-full max-w-[1200px] flex-col gap-esp-2 px-esp-4 py-esp-5">
+    <main className="mx-auto flex w-full max-w-[length:var(--ancho-contenido,1200px)] flex-col gap-esp-2 px-esp-4 py-esp-5">
       <ContenedorAvisos />
       <p className="font-texto text-kicker font-semibold uppercase tracking-[0.2em] text-accion">
         Datos de ejemplo
@@ -617,6 +617,26 @@ function CatalogoTablero() {
 
 function CatalogoTareas() {
   const [obs, setObs] = useState("");
+  const [pasos, setPasos] = useState(() =>
+    PASOS_SALA3.map((paso) => ({ ...paso })),
+  );
+
+  function alternarPaso(id: string, marcado: boolean) {
+    setPasos((actual) =>
+      actual.map((paso) =>
+        paso.id === id
+          ? {
+              ...paso,
+              marcado,
+              marcadoPor: marcado ? "Ana Torres" : undefined,
+              marcadoEn: marcado ? "09:31" : undefined,
+            }
+          : paso,
+      ),
+    );
+  }
+
+  const detalle: TareaDetalle = { ...DETALLE_SALA3, pasos };
 
   return (
     <div className="flex flex-col gap-esp-6">
@@ -678,11 +698,11 @@ function CatalogoTareas() {
         />
       </div>
       <div>
-        {PASOS_SALA3.map((paso) => (
+        {pasos.map((paso) => (
           <ItemChecklist
             key={paso.id}
             paso={paso}
-            onAlternar={() => undefined}
+            onAlternar={alternarPaso}
           />
         ))}
         <ItemChecklist
@@ -698,10 +718,10 @@ function CatalogoTareas() {
       />
       <DeslizarParaCompletar bloqueado={false} onCompletar={() => undefined} />
       <DetalleTareaVista
-        tarea={DETALLE_SALA3}
+        tarea={detalle}
         sinConexion={false}
         observacion={obs}
-        onAlternarPaso={() => undefined}
+        onAlternarPaso={alternarPaso}
         onCambiarObservacion={setObs}
         onCompletar={() => undefined}
       />

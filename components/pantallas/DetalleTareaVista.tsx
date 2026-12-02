@@ -38,7 +38,7 @@ export function DetalleTareaVista({
       : undefined);
 
   return (
-    <article className="mx-auto flex w-full max-w-[1200px] flex-col gap-esp-5">
+    <article className="mx-auto flex w-full max-w-[length:var(--ancho-contenido,1200px)] flex-col gap-esp-5">
       <div className="flex flex-wrap gap-esp-2">
         <Insignia tipo={tarea.estado} />
         {tarea.marcas.map((marca) => (

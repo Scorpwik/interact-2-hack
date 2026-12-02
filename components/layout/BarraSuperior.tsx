@@ -39,7 +39,7 @@ export function BarraSuperior({
 }) {
   return (
     <header className="border-b border-borde bg-superficie">
-      <div className="mx-auto flex max-w-[1200px] flex-wrap items-center gap-esp-3 px-esp-4 py-esp-2">
+      <div className="mx-auto flex max-w-[length:var(--ancho-contenido,1200px)] flex-wrap items-center gap-esp-3 px-esp-4 py-esp-2">
         <LogoMarca href={rol === "admin" ? "/tablero" : "/mis-tareas"} />
         <p className="sr-only">Sesión de {nombreUsuario}</p>
         <nav aria-label="Principal" className="hidden min-w-0 flex-1 md:block">

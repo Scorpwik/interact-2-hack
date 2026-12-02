@@ -18,9 +18,9 @@ export default async function PaginaDetalleTarea({
   const tarea = await obtenerDetalleTarea(id);
   if (!tarea) notFound();
 
-  const esResponsable = tarea.responsables.some(
-    (persona) => persona.id === perfil.id,
-  );
+  const esResponsable =
+    tarea.paraTodos ||
+    tarea.responsables.some((persona) => persona.id === perfil.id);
 
   return (
     <DetalleTareaCliente inicial={tarea} esResponsable={esResponsable} />

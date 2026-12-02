@@ -82,18 +82,47 @@ export async function listarEstudiantesPanel(
     tareaIds.length > 0
       ? await supabase
           .from("tareas_vista")
-          .select("id, estado")
+          .select("id, estado, urgente")
           .in("id", tareaIds)
-      : { data: [] as { id: string | null; estado: string | null }[] };
+      : {
+          data: [] as {
+            id: string | null;
+            estado: string | null;
+            urgente: boolean | null;
+          }[],
+        };
+  const { data: urgentes } = await supabase
+    .from("tareas_vista")
+    .select("id, estado")
+    .eq("urgente", true);
   const abiertas = new Set(
     (vistas ?? [])
       .filter((fila) => fila.id && fila.estado && fila.estado !== "completada")
       .map((fila) => fila.id as string),
   );
+  const urgentesAbiertas = new Set(
+    (urgentes ?? [])
+      .filter((fila) => fila.id && fila.estado && fila.estado !== "completada")
+      .map((fila) => fila.id as string),
+  );
+  const asignadasPorPerfil = new Map<string, Set<string>>();
   const conteo = new Map<string, number>();
   for (const fila of asignados ?? []) {
+    const propias = asignadasPorPerfil.get(fila.perfil) ?? new Set<string>();
+    propias.add(fila.tarea);
+    asignadasPorPerfil.set(fila.perfil, propias);
     if (!abiertas.has(fila.tarea)) continue;
     conteo.set(fila.perfil, (conteo.get(fila.perfil) ?? 0) + 1);
+  }
+  for (const estudiante of estudiantes) {
+    const propias = asignadasPorPerfil.get(estudiante.id) ?? new Set<string>();
+    let extra = 0;
+    for (const urgenteId of urgentesAbiertas) {
+      if (!propias.has(urgenteId)) extra += 1;
+    }
+    if (extra > 0) {
+      conteo.set(estudiante.id, (conteo.get(estudiante.id) ?? 0) + extra);
+    }
   }
 
   const { data: bloques } =
@@ -125,9 +154,8 @@ export async function listarEstudiantesPanel(
     nombre: estudiante.nombre,
     numTareas: conteo.get(estudiante.id) ?? 0,
     disponibilidadTexto: (porPerfil.get(estudiante.id) ?? []).join(", ") || "Sin horario hoy",
-    horasRestantesTexto: textoHorasRestantes(
-      bloquesPorPerfil.get(estudiante.id) ?? [],
-      instante,
-    ),
+    horasRestantesTexto: bloquesPorPerfil.has(estudiante.id)
+      ? textoHorasRestantes(bloquesPorPerfil.get(estudiante.id) ?? [], instante)
+      : undefined,
   }));
 }

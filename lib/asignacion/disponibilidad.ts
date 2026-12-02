@@ -4,19 +4,27 @@ import {
 } from "@/lib/tareas/validacion";
 import { formatearHora } from "@/lib/tiempo";
 import type { BloqueDisponibilidad, OpcionResponsable } from "@/lib/tipos";
+import { claveDia } from "@/lib/usuarios/dias";
 
 function horaCorta(valor: string): string {
   return valor.slice(0, 5);
+}
+
+export function bloquesDelDia(
+  disponibilidades: BloqueDisponibilidad[],
+  venceEn: Date,
+): BloqueDisponibilidad[] {
+  const clave = claveDia(fechaEnEcuador(venceEn));
+  if (!clave) return [];
+  return disponibilidades.filter((bloque) => claveDia(bloque.dia) === clave);
 }
 
 export function estaDisponible(
   disponibilidades: BloqueDisponibilidad[],
   venceEn: Date,
 ): boolean {
-  const dia = fechaEnEcuador(venceEn);
   const hora = formatearHora(venceEn);
-  return disponibilidades.some((bloque) => {
-    if (bloque.dia !== dia) return false;
+  return bloquesDelDia(disponibilidades, venceEn).some((bloque) => {
     const desde = horaCorta(bloque.desde);
     const hasta = horaCorta(bloque.hasta);
     return desde <= hora && hora <= hasta;
@@ -40,13 +48,17 @@ export function opcionesSegunVence(
   const hora = venceLocal.slice(11, 16);
   return opciones.map((opcion) => {
     if (!opcion.bloques) return opcion;
+    const delDia = bloquesDelDia(opcion.bloques, instante);
     const cubre = estaDisponible(opcion.bloques, instante);
+    const horarios = delDia.map(
+      (bloque) => `${horaCorta(bloque.desde)}–${horaCorta(bloque.hasta)}`,
+    );
     return {
       ...opcion,
       disponible: cubre,
       disponibilidadTexto: cubre
-        ? opcion.disponibilidadTexto
-        : opcion.bloques.length > 0
+        ? horarios.join(", ")
+        : delDia.length > 0
           ? `No cubre ${hora}`
           : "Sin horario ese día",
     };

@@ -34,10 +34,16 @@ describe("estaDisponible", () => {
     ).toBe(true);
   });
 
-  it("rechaza otro día aunque la hora coincida", () => {
+  it("rechaza otro día de la semana aunque la hora coincida", () => {
     expect(
       estaDisponible([bloque], new Date("2026-12-03T15:00:00.000Z")),
     ).toBe(false);
+  });
+
+  it("acepta el mismo día de la semana la semana siguiente", () => {
+    expect(
+      estaDisponible([bloque], new Date("2026-12-09T15:00:00.000Z")),
+    ).toBe(true);
   });
 
   it("rechaza una lista vacía", () => {
@@ -66,5 +72,11 @@ describe("opcionesSegunVence", () => {
   it("deja a todos si la tarea es urgente", () => {
     const [resultado] = opcionesSegunVence([luis], "2026-12-02T18:30", true);
     expect(resultado?.disponible).toBe(true);
+  });
+
+  it("dice Sin horario ese día si no hay bloque ese día de la semana", () => {
+    const [resultado] = opcionesSegunVence([luis], "2026-12-03T10:00", false);
+    expect(resultado?.disponible).toBe(false);
+    expect(resultado?.disponibilidadTexto).toBe("Sin horario ese día");
   });
 });

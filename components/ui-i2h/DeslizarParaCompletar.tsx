@@ -90,7 +90,7 @@ export function DeslizarParaCompletar({
     : sinConexion
       ? "Sin conexión"
       : bloqueado
-        ? (motivo ?? "Faltan pasos y la observación")
+        ? (motivo ?? "Faltan pasos")
         : "Desliza para completar →";
 
   return (

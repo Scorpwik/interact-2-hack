@@ -93,7 +93,7 @@ function Accion({
 function EsqueletoTarjetaTarea() {
   return (
     <div className="flex min-w-0 flex-col border-2 border-borde bg-superficie p-esp-4">
-      <div className="flex flex-wrap items-start justify-between gap-esp-2">
+      <div className="flex flex-col items-start gap-esp-2">
         <span
           className="inline-flex h-[calc(var(--esp-2)+var(--esp-4))] min-w-esp-9 border-2 border-borde-control"
           aria-hidden
@@ -141,39 +141,47 @@ function EsqueletoTablero() {
   return (
     <div className="flex flex-col gap-esp-6">
       <Titulo />
-      <div className="flex items-center gap-esp-4">
-        <div
-          className="size-esp-9 shrink-0 border-2 border-borde bg-superficie"
-          style={{ borderRadius: "var(--radio-circulo)" }}
+      <div className="grid grid-cols-1 items-center gap-esp-5 md:grid-cols-2">
+        <div className="flex items-center gap-esp-4">
+          <div
+            className="size-esp-9 shrink-0 border-2 border-borde bg-superficie"
+            style={{ borderRadius: "var(--radio-circulo)" }}
+            aria-hidden
+          />
+          <Bloque className="h-esp-3 w-esp-9" />
+        </div>
+        <ul className="flex max-w-[24rem] flex-col md:justify-self-end">
+          {Array.from({ length: 6 }, (_, indice) => (
+            <li
+              key={indice}
+              className="flex items-center justify-between gap-esp-2 border-b border-borde py-esp-1"
+            >
+              <span
+                className="inline-flex h-esp-4 w-esp-9 border-2 border-borde-control"
+                aria-hidden
+              />
+              <Bloque className="h-esp-2 w-esp-3" />
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div className="flex flex-wrap items-end justify-between gap-esp-3">
+        <div className="flex min-w-0 flex-col gap-esp-2">
+          <Bloque className="h-esp-2 w-1/6" />
+          <div className="flex min-w-0 flex-wrap gap-esp-2">
+            {Array.from({ length: 2 }, (_, indice) => (
+              <span
+                key={indice}
+                className={`inline-flex min-h-esp-7 w-1/5 min-w-esp-9 border-2 ${indice === 0 ? "border-accion" : "border-borde-control"}`}
+                aria-hidden
+              />
+            ))}
+          </div>
+        </div>
+        <span
+          className="inline-flex min-h-esp-7 w-esp-10 bg-accion"
           aria-hidden
         />
-        <Bloque className="h-esp-3 flex-1" />
-      </div>
-      <ul className="grid grid-cols-2 gap-esp-3 md:grid-cols-3 lg:grid-cols-6">
-        {Array.from({ length: 6 }, (_, indice) => (
-          <li
-            key={indice}
-            className="flex flex-col gap-esp-2 border border-borde p-esp-3"
-          >
-            <Bloque className="h-esp-6 w-1/3" />
-            <span
-              className="inline-flex h-[calc(var(--esp-2)+var(--esp-4))] w-2/3 border-2 border-borde-control"
-              aria-hidden
-            />
-          </li>
-        ))}
-      </ul>
-      <div className="flex min-w-0 flex-col gap-esp-2">
-        <Bloque className="h-esp-2 w-1/6" />
-        <div className="flex min-w-0 flex-wrap gap-esp-2">
-          {Array.from({ length: 4 }, (_, indice) => (
-            <span
-              key={indice}
-              className={`inline-flex min-h-esp-7 w-1/5 min-w-esp-9 border-2 ${indice === 0 ? "border-accion" : "border-borde-control"}`}
-              aria-hidden
-            />
-          ))}
-        </div>
       </div>
       {Array.from({ length: 3 }, (_, indice) => (
         <section key={indice} className="flex flex-col gap-esp-4">
@@ -187,9 +195,9 @@ function EsqueletoTablero() {
 
 function EsqueletoMisTareas() {
   return (
-    <div className="flex w-full min-w-0 flex-col gap-esp-6">
+    <div className="flex w-full min-w-0 flex-col gap-esp-4 md:gap-esp-6">
       <Titulo />
-      <div className="bg-accion p-esp-5">
+      <div className="bg-accion p-esp-4 md:p-esp-5">
         <Bloque className="h-esp-2 w-1/4 bg-superficie" />
         <Bloque className="mt-esp-2 h-esp-8 w-1/3 bg-superficie" />
         <Bloque className="mt-esp-3 h-esp-4 w-2/3 bg-superficie" />

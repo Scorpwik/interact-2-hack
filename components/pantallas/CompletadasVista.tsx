@@ -9,7 +9,7 @@ export function CompletadasVista({ tareas }: { tareas: TareaTarjeta[] }) {
       {tareas.length === 0 ? (
         <EstadoVacio mensaje="Todavía no hay tareas completadas." />
       ) : (
-        <ul className="flex flex-col gap-esp-4">
+        <ul className="flex flex-col gap-esp-3 md:gap-esp-4">
           {tareas.map((tarea) => (
             <li key={tarea.id} className="min-w-0">
               <TarjetaTarea tarea={tarea} href={`/tarea/${tarea.id}`} />

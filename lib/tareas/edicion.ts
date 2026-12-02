@@ -9,6 +9,7 @@ import {
 import { obtenerPerfilActual } from "@/lib/auth/sesion";
 import { crearClienteServidor } from "@/lib/supabase/servidor";
 import { listarOpcionesResponsables } from "@/lib/tareas/consultas";
+import { lugarExiste } from "@/lib/lugares/consultas";
 import { validarTareaNueva } from "@/lib/tareas/validacion";
 import type { EstadoTarea, OpcionResponsable, ResultadoAccion } from "@/lib/tipos";
 
@@ -245,6 +246,14 @@ export async function editarTarea(
   const validado = validarTareaNueva(formData);
   if (!validado.ok) {
     return { ok: false, error: "Revisa los campos.", campos: validado.errores };
+  }
+
+  if (!(await lugarExiste(validado.datos.lugar))) {
+    return {
+      ok: false,
+      error: "Revisa los campos.",
+      campos: { lugar: "Elige un lugar de la lista." },
+    };
   }
 
   const supabase = await crearClienteServidor();

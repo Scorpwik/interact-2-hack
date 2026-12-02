@@ -1,3 +1,4 @@
+import { PestanasPersonas } from "@/components/layout/PestanasPersonas";
 import { EstadoVacio } from "@/components/ui-i2h/EstadoVacio";
 import { FilaUsuario } from "@/components/ui-i2h/FilaUsuario";
 import type { UsuarioFila } from "@/lib/tipos";
@@ -16,8 +17,10 @@ export function UsuariosVista({
 }) {
   return (
     <div className="flex flex-col gap-esp-4">
+      <h1 className="font-display text-h1 font-black uppercase">Personas</h1>
+      <PestanasPersonas />
       <div className="flex flex-wrap items-center justify-between gap-esp-3">
-        <h1 className="font-display text-h1 font-black uppercase">Usuarios</h1>
+        <h2 className="font-display text-h2 font-black uppercase">Usuarios</h2>
         <Link
           href="/usuarios/nuevo"
           className="inline-flex min-h-esp-7 items-center bg-accion px-esp-4 font-texto text-boton font-semibold text-texto-sobre-accion focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foco"

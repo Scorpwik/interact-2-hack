@@ -21,11 +21,13 @@ export function FormularioEditarTarea({
   tareaId,
   valores,
   opciones,
+  lugares,
   puedeEliminar,
 }: {
   tareaId: string;
   valores: ValoresEdicion;
   opciones: OpcionResponsable[];
+  lugares: string[];
   puedeEliminar: boolean;
 }) {
   const router = useRouter();
@@ -55,7 +57,7 @@ export function FormularioEditarTarea({
 
   async function cancelar() {
     await liberarBloqueo(tareaId);
-    router.push("/tareas");
+    router.push("/tablero");
   }
 
   return (
@@ -64,6 +66,7 @@ export function FormularioEditarTarea({
         modo="editar"
         valores={valores}
         opciones={opciones}
+        lugares={lugares}
         errores={errores}
         cargando={cargando}
         accion={async (formData) => {
@@ -79,7 +82,7 @@ export function FormularioEditarTarea({
             return resultado;
           }
           avisar({ variante: "confirmacion", mensaje: "Tarea guardada." });
-          router.push("/tareas");
+          router.push("/tablero");
           router.refresh();
           return resultado;
         }}

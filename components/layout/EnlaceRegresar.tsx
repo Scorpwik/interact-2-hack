@@ -10,7 +10,7 @@ const FOCO =
   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foco";
 
 const DESTINOS: { prefijo: string; href: string; texto: string }[] = [
-  { prefijo: "/tareas/", href: "/tareas", texto: "Tareas" },
+  { prefijo: "/tareas/", href: "/tablero", texto: "Tablero" },
   { prefijo: "/usuarios/", href: "/usuarios", texto: "Usuarios" },
   { prefijo: "/estudiantes/", href: "/estudiantes", texto: "Estudiantes" },
   { prefijo: "/tablero/", href: "/tablero", texto: "Tablero" },
@@ -22,7 +22,7 @@ export function EnlaceRegresar() {
   const params = useSearchParams();
   const destino =
     params.get("desde") === "tareas"
-      ? { href: "/tareas", texto: "Tareas" }
+      ? { href: "/tablero", texto: "Tablero" }
       : DESTINOS.find((item) => ruta.startsWith(item.prefijo));
   if (!destino) return null;
 

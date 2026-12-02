@@ -43,6 +43,15 @@ import type {
 
 const ANA = { id: "ana", nombre: "Ana Torres", iniciales: "AT" };
 
+const LUGARES_CATALOGO = [
+  "Salón azul",
+  "Casa Blanca",
+  "Pabellón interno Da Vinci",
+  "Teatro Shakespeare",
+  "Teatro Calderón de la Barca",
+  "Sala 3",
+];
+
 const TAREA_SALA3: TareaTarjeta = {
   id: "sala-3",
   nombre: "Preparar Sala 3 para mentorías",
@@ -307,6 +316,7 @@ export default function PaginaCatalogo() {
                 ...opcion,
                 seleccionado: false,
               }))}
+              lugares={LUGARES_CATALOGO}
               errores={{}}
               accion={ACCION_CATALOGO}
             />
@@ -326,10 +336,11 @@ export default function PaginaCatalogo() {
                 urgente: false,
               }}
               opciones={OPCIONES_CATALOGO}
+              lugares={LUGARES_CATALOGO}
               errores={{
                 nombre: "Pon el nombre de la tarea",
                 vence: "Pon la hora de vencimiento",
-                lugar: "Pon el lugar o aula",
+                lugar: "Elige un lugar",
                 pasos: "Escribe al menos un paso",
               }}
               accion={ACCION_CATALOGO}
@@ -356,6 +367,7 @@ export default function PaginaCatalogo() {
                 urgente: false,
               }}
               opciones={OPCIONES_CATALOGO}
+              lugares={LUGARES_CATALOGO}
               errores={{}}
               accion={ACCION_CATALOGO}
             />
@@ -712,7 +724,7 @@ function CatalogoTareas() {
       </div>
       <DeslizarParaCompletar
         bloqueado
-        motivo="Faltan 2 pasos y la observación"
+        motivo="Faltan 2 pasos"
         onCompletar={() => undefined}
       />
       <DeslizarParaCompletar bloqueado={false} onCompletar={() => undefined} />

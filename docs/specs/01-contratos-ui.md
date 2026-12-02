@@ -79,14 +79,14 @@ export type AccionFormulario = (formData: FormData) => Promise<ResultadoAccion<u
 | `EditorPasos` | `pasos: string[]; onChange(pasos); error?` | P6 |
 | `SelectorResponsables` | `opciones: OpcionResponsable[]; urgente: boolean; onAlternar(id)` | P6 |
 | `CasillaUrgente` | `marcada: boolean; onChange(marcada)` | P6 |
-| `FormularioTareaVista` | `modo: 'crear' \| 'editar'; valores; opciones; errores: Record<string,string>; accion: AccionFormulario` | P6 |
+| `FormularioTareaVista` | `modo: 'crear' \| 'editar'; valores; opciones; lugares?: string[]; errores: Record<string,string>; accion: AccionFormulario` | P6 |
 | `TarjetaTarea`, `TarjetaSenal`, `Temporizador`, `BarraProgreso` | `tarea: TareaTarjeta; href?` · `t: TemporizadorVista` · `marcados; total` | P8 |
 | `ItemChecklist` | `paso: PasoVista; sinConexion?; soloLectura?; onAlternar(id, marcado)` | P8 |
 | `DeslizarParaCompletar` | `bloqueado: boolean; motivo?: string; sinConexion?; completada?; onCompletar()` | P8 |
 | `MisTareasVista`, `DetalleTareaVista` | `senal?: TareaTarjeta; tareas: TareaTarjeta[]; completadas: TareaTarjeta[]` · `tarea: TareaDetalle; sinConexion; observacion; motivoBloqueo?; soloLectura?; onAlternarPaso; onCambiarObservacion; onCompletar` | P8 |
 | `TotalesPorEstado`, `IndicadorCumplimiento`, `GrupoTareas`, `PanelFiltros`, `TableroVista` | `totales: TotalesTablero` · `completadas; total` · `titulo; cantidad; tono?` · `orden: string; ordenes: { clave: string; texto: string }[]; onCambiar` · `totales; grupos; orden; onCambiar` | P10 |
 | `FilaUsuario`, `FilaEstudiante`, `EditorDisponibilidad`, `DialogoConfirmar`, `EstadoVacio`, `EstadoCargando` | `usuario: UsuarioFila; onEditar?; onEliminar?; onCambiarContrasena?` · `estudiante: EstudianteFila; href?` · `bloques: BloqueDisponibilidad[]; onChange; error?` · `abierto; titulo; mensaje; textoConfirmar; variante; onConfirmar; onCancelar` · `mensaje; accion?` · `filas?; forma?` | P13 |
-| `UsuariosVista`, `FormularioUsuarioVista`, `EstudiantesVista`, `PerfilVista`, `CompletadasVista` | listas de los tipos de arriba + `accion: AccionFormulario` donde hay formulario | P13 |
+| `UsuariosVista`, `FormularioUsuarioVista`, `EstudiantesVista`, `PerfilVista`, `CompletadasVista`, `LugaresVista`, `FilaLugar`, `CampoSelect` | listas de los tipos de arriba + `accion: AccionFormulario` donde hay formulario · `lugares; formulario; onEditar?; onEliminar?` · `lugar: LugarFila; onEditar?; onEliminar?` · `etiqueta; name; opciones: { valor; texto }[]` | P13 |
 | `HistorialEjecucion`, `ReasignarVista` | `eventos: EventoEjecucion[]` · `tarea: TareaTarjeta; opciones: OpcionResponsable[]; seleccionados: string[]; nuevaHora: string; errores?: Record<string,string>; enviando: boolean; onCambiarHora(v); onAlternar(id); onGuardar(); onCancelar()` | P31 |
 | `RecuperarVista`, `AvisoActivarAvisos` | `correo: string; estado: 'formulario' \| 'enviado'; error?: string; cargando: boolean; onCambiar(v); onEnviar()` · `estado: 'pedir' \| 'activado' \| 'bloqueado'; onActivar()` | P32 |
 
@@ -97,7 +97,7 @@ export type AccionFormulario = (formData: FormData) => Promise<ResultadoAccion<u
 | Todos | `/login` | P5 |
 | Estudiante | `/mis-tareas`, `/tarea/[id]`, `/completadas` | P9 |
 | Ambos | `/perfil` (fuera de los grupos de rutas) | P14 |
-| Administrador | `/tablero`, `/tablero/[id]`, `/tareas`, `/tareas/nueva`, `/tareas/[id]/editar`, `/tareas/[id]/reasignar`, `/estudiantes`, `/usuarios` | P7, P11, P14, P15, P17, P20 |
+| Administrador | `/tablero`, `/tablero/[id]`, `/tareas`, `/tareas/nueva`, `/tareas/[id]/editar`, `/tareas/[id]/reasignar`, `/estudiantes`, `/usuarios`, `/lugares` | P7, P11, P14, P15, P17, P20 |
 | Público | `/catalogo` (componentes con datos de ejemplo) | P2 |
 
 Un administrador también puede ser responsable y ejecutar tareas (R8, D-S-07): desde el detalle de la tarea en `/tablero/[id]`, si es responsable, ve los controles de ejecución (P20). [SUPUESTO]

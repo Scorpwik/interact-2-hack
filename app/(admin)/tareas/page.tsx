@@ -38,7 +38,10 @@ export default async function PaginaTareas() {
         <ul className="grid grid-cols-1 gap-esp-4 md:grid-cols-2 lg:grid-cols-3">
           {tareas.map((tarea) => (
             <li key={tarea.id} className="min-w-0">
-              <TarjetaTarea tarea={tarea} href={`/tablero/${tarea.id}`} />
+              <TarjetaTarea
+                tarea={tarea}
+                href={`/tablero/${tarea.id}?desde=tareas`}
+              />
             </li>
           ))}
         </ul>

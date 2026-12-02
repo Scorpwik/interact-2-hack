@@ -15,6 +15,8 @@ import {
 } from "@/lib/tareas/edicion";
 import type { OpcionResponsable } from "@/lib/tipos";
 
+const liberacionesPendientes = new Map<string, number>();
+
 export function FormularioEditarTarea({
   tareaId,
   valores,
@@ -31,10 +33,24 @@ export function FormularioEditarTarea({
   const [cargando, setCargando] = useState(false);
 
   useEffect(() => {
-    const id = window.setInterval(() => {
+    const previo = liberacionesPendientes.get(tareaId);
+    if (previo) window.clearTimeout(previo);
+    const renovar = window.setInterval(() => {
       void renovarBloqueo(tareaId);
     }, 2 * 60 * 1000);
-    return () => window.clearInterval(id);
+    function alSalir() {
+      void liberarBloqueo(tareaId);
+    }
+    window.addEventListener("pagehide", alSalir);
+    return () => {
+      window.clearInterval(renovar);
+      window.removeEventListener("pagehide", alSalir);
+      const espera = window.setTimeout(() => {
+        void liberarBloqueo(tareaId);
+        liberacionesPendientes.delete(tareaId);
+      }, 400);
+      liberacionesPendientes.set(tareaId, espera);
+    };
   }, [tareaId]);
 
   async function cancelar() {

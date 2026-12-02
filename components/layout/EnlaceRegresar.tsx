@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useSearchParams } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
 
 import { Icono } from "@/components/ui-i2h/Icono";
@@ -19,7 +19,11 @@ const DESTINOS: { prefijo: string; href: string; texto: string }[] = [
 
 export function EnlaceRegresar() {
   const ruta = usePathname();
-  const destino = DESTINOS.find((item) => ruta.startsWith(item.prefijo));
+  const params = useSearchParams();
+  const destino =
+    params.get("desde") === "tareas"
+      ? { href: "/tareas", texto: "Tareas" }
+      : DESTINOS.find((item) => ruta.startsWith(item.prefijo));
   if (!destino) return null;
 
   return (

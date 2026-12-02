@@ -1,6 +1,6 @@
 "use client";
 
-import type { ReactNode } from "react";
+import { Suspense, type ReactNode } from "react";
 import { usePathname } from "next/navigation";
 
 import { ActivarAvisosCliente } from "@/lib/notificaciones/activar";
@@ -45,7 +45,9 @@ export function MarcoApp({
       >
         <ActivarAvisosCliente />
         <div key={ruta} className="entrada-ui">
-          <EnlaceRegresar />
+          <Suspense fallback={null}>
+            <EnlaceRegresar />
+          </Suspense>
           {children}
         </div>
       </div>

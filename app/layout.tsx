@@ -35,7 +35,7 @@ const fuenteTexto = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "Señal de Turno",
+  title: "Interact2Hack",
   description: "Organización de staff del Interact2Hack",
 };
 

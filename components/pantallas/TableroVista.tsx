@@ -1,5 +1,6 @@
 "use client";
 
+import { EstadoCargando } from "@/components/ui-i2h/EstadoCargando";
 import { GrupoTareas } from "@/components/ui-i2h/GrupoTareas";
 import { IndicadorCumplimiento } from "@/components/ui-i2h/IndicadorCumplimiento";
 import { PanelFiltros } from "@/components/ui-i2h/PanelFiltros";
@@ -28,13 +29,7 @@ export function TableroVista({
   cargando?: boolean;
 }) {
   if (cargando) {
-    return (
-      <div className="flex flex-col gap-esp-4" aria-busy="true">
-        <div className="h-esp-9 border border-borde bg-superficie" />
-        <div className="h-esp-9 border border-borde bg-superficie" />
-        <p className="font-texto text-cuerpo text-texto-suave">Cargando tablero</p>
-      </div>
-    );
+    return <EstadoCargando forma="tablero" />;
   }
 
   if (totales.total === 0) {

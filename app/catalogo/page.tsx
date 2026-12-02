@@ -565,7 +565,9 @@ function CatalogoPantallas() {
           },
         ]}
       />
-      <EstadoCargando filas={3} />
+      <EstadoCargando forma="tablero" />
+      <EstadoCargando forma="mis-tareas" />
+      <EstadoCargando forma="usuarios" />
       <Boton variante="peligro" onClick={() => setDialogo(true)}>
         Abrir confirmación
       </Boton>

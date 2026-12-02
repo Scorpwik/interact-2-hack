@@ -16,6 +16,11 @@ function crear(forma: FormaCarga) {
 
 export const CargandoTablero = crear("tablero");
 export const CargandoLista = crear("lista");
+export const CargandoUsuarios = crear("usuarios");
+export const CargandoEstudiantes = crear("estudiantes");
+export const CargandoTarjetas = crear("tarjetas");
 export const CargandoFormulario = crear("formulario");
 export const CargandoDetalle = crear("detalle");
 export const CargandoMisTareas = crear("mis-tareas");
+export const CargandoPerfil = crear("perfil");
+export const CargandoReasignar = crear("reasignar");

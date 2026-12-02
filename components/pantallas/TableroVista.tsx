@@ -73,9 +73,7 @@ export function TableroVista({
           completadas={totales.completada}
           total={totales.total}
         />
-        <div className="md:justify-self-end">
-          <TotalesPorEstado totales={totales} />
-        </div>
+        <TotalesPorEstado totales={totales} />
       </div>
       <div className="flex flex-wrap items-end justify-between gap-esp-3">
         <PanelFiltros orden={orden} ordenes={ORDENES} onCambiar={onCambiar} />

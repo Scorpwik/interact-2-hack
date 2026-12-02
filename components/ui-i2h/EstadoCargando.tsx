@@ -144,13 +144,13 @@ function EsqueletoTablero() {
       <div className="grid grid-cols-1 items-center gap-esp-5 md:grid-cols-2">
         <div className="flex items-center gap-esp-4">
           <div
-            className="size-esp-9 shrink-0 border-2 border-borde bg-superficie"
+            className="size-esp-10 shrink-0 border-2 border-borde bg-superficie md:size-[calc(var(--esp-10)+var(--esp-7))]"
             style={{ borderRadius: "var(--radio-circulo)" }}
             aria-hidden
           />
           <Bloque className="h-esp-3 w-esp-9" />
         </div>
-        <ul className="flex max-w-[24rem] flex-col md:justify-self-end">
+        <ul className="flex w-full min-w-0 flex-col">
           {Array.from({ length: 6 }, (_, indice) => (
             <li
               key={indice}

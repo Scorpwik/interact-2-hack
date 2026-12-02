@@ -13,7 +13,7 @@ const FILAS: { clave: keyof TotalesTablero; tipo: EstadoTarea | MarcaTarea }[] =
 
 export function TotalesPorEstado({ totales }: { totales: TotalesTablero }) {
   return (
-    <ul className="flex max-w-[24rem] flex-col">
+    <ul className="flex w-full min-w-0 flex-col">
       {FILAS.map((fila) => (
         <li
           key={fila.clave}

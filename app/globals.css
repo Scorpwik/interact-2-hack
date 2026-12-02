@@ -306,6 +306,13 @@
 
 .progreso-circular {
   background: conic-gradient(var(--color-exito) var(--cumplimiento), var(--progreso-pista) 0);
+  animation: llenar-cumplimiento var(--mov-barrido) var(--curva-barrido) both;
+}
+
+@keyframes llenar-cumplimiento {
+  from {
+    --cumplimiento: 0%;
+  }
 }
 
 @keyframes aparece-marca {
@@ -358,7 +365,8 @@
 @media (prefers-reduced-motion: reduce) {
   .entrada-ui,
   .barra-carga,
-  .aparece-marca {
+  .aparece-marca,
+  .progreso-circular {
     animation: none;
   }
 }

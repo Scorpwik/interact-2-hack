@@ -85,8 +85,13 @@
   /* Movimiento */
   --mov-ui: 200ms;
   --mov-barrido: 900ms;   /* solo entrada de la tarjeta señal, una vez */
+  --mov-aviso-confirmacion: 4000ms;
   --curva: cubic-bezier(0.16, 1, 0.3, 1);
   --curva-barrido: cubic-bezier(0.7, 0, 0.2, 1);
+
+  /* Layout */
+  --ancho-contenido: 1200px;
+  --alto-pista-progreso: 6px;
 }
 /* tokens:fin */
 

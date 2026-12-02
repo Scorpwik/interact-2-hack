@@ -9,6 +9,7 @@ import { SelectorFechaHora } from "@/components/ui-i2h/SelectorFechaHora";
 import { CasillaUrgente } from "@/components/ui-i2h/CasillaUrgente";
 import { EditorPasos } from "@/components/ui-i2h/EditorPasos";
 import { SelectorResponsables } from "@/components/ui-i2h/SelectorResponsables";
+import { opcionesSegunVence } from "@/lib/asignacion/disponibilidad";
 import type { AccionFormulario, OpcionResponsable } from "@/lib/tipos";
 
 export type ValoresFormularioTarea = {
@@ -40,7 +41,9 @@ export function FormularioTareaVista({
 }) {
   const [pasos, setPasos] = useState(valores.pasos);
   const [urgente, setUrgente] = useState(valores.urgente);
+  const [vence, setVence] = useState(valores.vence);
   const [lista, setLista] = useState(opciones);
+  const visibles = opcionesSegunVence(lista, vence, urgente);
 
   function alternar(id: string) {
     setLista((actual) =>
@@ -52,11 +55,23 @@ export function FormularioTareaVista({
     );
   }
 
+  function cambiarVence(siguiente: string) {
+    setVence(siguiente);
+    setLista((actual) => {
+      const segun = opcionesSegunVence(actual, siguiente, urgente);
+      return actual.map((opcion, indice) =>
+        segun[indice] && !segun[indice].disponible && !urgente
+          ? { ...opcion, seleccionado: false }
+          : opcion,
+      );
+    });
+  }
+
   function enviar(evento: FormEvent<HTMLFormElement>) {
     evento.preventDefault();
     const datos = new FormData(evento.currentTarget);
-    for (const opcion of lista) {
-      if (opcion.seleccionado) {
+    for (const opcion of visibles) {
+      if (opcion.seleccionado && (urgente || opcion.disponible)) {
         datos.append("responsables", opcion.id);
       }
     }
@@ -87,7 +102,8 @@ export function FormularioTareaVista({
         name="vence"
         obligatorio
         ayuda="Hora de Ecuador"
-        defaultValue={valores.vence}
+        value={vence}
+        onChange={cambiarVence}
         error={errores.vence}
       />
       <CampoTexto
@@ -100,7 +116,7 @@ export function FormularioTareaVista({
       <EditorPasos pasos={pasos} onChange={setPasos} error={errores.pasos} />
       <CasillaUrgente marcada={urgente} onChange={setUrgente} />
       <SelectorResponsables
-        opciones={lista}
+        opciones={visibles}
         urgente={urgente}
         onAlternar={alternar}
       />

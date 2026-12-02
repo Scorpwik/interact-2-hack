@@ -1,12 +1,16 @@
 "use client";
 
 import { type FormEvent } from "react";
+import Link from "next/link";
 import { CircleAlert } from "lucide-react";
 
 import { Boton } from "@/components/ui-i2h/Boton";
 import { CampoTexto } from "@/components/ui-i2h/Campo";
 import { Icono } from "@/components/ui-i2h/Icono";
 import type { AccionFormulario } from "@/lib/tipos";
+
+const FOCO =
+  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foco";
 
 export function LoginVista({
   accion,
@@ -64,6 +68,9 @@ export function LoginVista({
             Entrar
           </Boton>
         </form>
+        <Link href="/recuperar" className={`font-texto text-cuerpo text-accion ${FOCO}`}>
+          Recuperar contraseña
+        </Link>
       </div>
     </main>
   );

@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { connection } from "next/server";
 
-import { Insignia } from "@/components/ui-i2h/Insignia";
+import { EstadoVacio } from "@/components/ui-i2h/EstadoVacio";
+import { TarjetaTarea } from "@/components/ui-i2h/TarjetaTarea";
 import { listarTareasTarjeta } from "@/lib/tareas/consultas";
 
 const FOCO =
@@ -14,7 +15,7 @@ export default async function PaginaTareas() {
   const tareas = await listarTareasTarjeta();
 
   return (
-    <div className="mx-auto flex w-full max-w-3xl flex-col gap-esp-5">
+    <div className="mx-auto flex w-full max-w-[length:var(--ancho-contenido,1200px)] flex-col gap-esp-5">
       <div className="flex flex-wrap items-end justify-between gap-esp-3">
         <h1 className="font-display text-h1 font-black uppercase">Tareas</h1>
         <Link
@@ -25,29 +26,19 @@ export default async function PaginaTareas() {
         </Link>
       </div>
       {tareas.length === 0 ? (
-        <p className="font-texto text-cuerpo text-texto-suave">
-          Todavía no hay tareas.{" "}
-          <Link href="/tareas/nueva" className={`text-accion ${FOCO}`}>
-            Crear la primera
-          </Link>
-        </p>
+        <EstadoVacio
+          mensaje="Todavía no hay tareas."
+          accion={
+            <Link href="/tareas/nueva" className={`text-accion ${FOCO}`}>
+              Crear la primera
+            </Link>
+          }
+        />
       ) : (
-        <ul className="flex flex-col">
+        <ul className="grid grid-cols-1 gap-esp-4 md:grid-cols-2 lg:grid-cols-3">
           {tareas.map((tarea) => (
-            <li
-              key={tarea.id}
-              className="flex flex-col gap-esp-2 border-b border-borde py-esp-4"
-            >
-              <p className="font-texto text-cuerpo font-semibold">{tarea.nombre}</p>
-              <p className="font-texto text-meta text-texto-suave">
-                {tarea.lugar} · {tarea.venceEnTexto}
-              </p>
-              <div className="flex flex-wrap gap-esp-2">
-                <Insignia tipo={tarea.estado} />
-                {tarea.marcas.map((marca) => (
-                  <Insignia key={marca} tipo={marca} />
-                ))}
-              </div>
+            <li key={tarea.id} className="min-w-0">
+              <TarjetaTarea tarea={tarea} href={`/tablero/${tarea.id}`} />
             </li>
           ))}
         </ul>

@@ -1,7 +1,7 @@
 "use client";
 
 import { Boton } from "@/components/ui-i2h/Boton";
-import { CampoTexto } from "@/components/ui-i2h/Campo";
+import { SelectorFechaHora } from "@/components/ui-i2h/SelectorFechaHora";
 import { SelectorResponsables } from "@/components/ui-i2h/SelectorResponsables";
 import type { OpcionResponsable, TareaTarjeta } from "@/lib/tipos";
 
@@ -45,13 +45,12 @@ export function ReasignarVista({
       <p className="font-texto text-meta text-texto-suave">
         {tarea.pasosMarcados} de {tarea.pasosTotal} pasos marcados
       </p>
-      <CampoTexto
+      <SelectorFechaHora
         etiqueta="Nueva hora de vencimiento"
         name="nuevaHora"
-        type="datetime-local"
         obligatorio
         value={nuevaHora}
-        onChange={(evento) => onCambiarHora(evento.target.value)}
+        onChange={onCambiarHora}
         error={errores?.nuevaHora}
       />
       <SelectorResponsables

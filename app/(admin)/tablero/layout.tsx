@@ -1,27 +1,13 @@
 import type { ReactNode } from "react";
 
-import { ContenedorAvisos } from "@/components/ui-i2h/Avisos";
-import { MarcoApp } from "@/components/layout/MarcoApp";
-import { cerrarSesion } from "@/lib/auth/acciones";
-import { requiereAdmin } from "@/lib/auth/sesion";
+import { MarcoConPerfil } from "@/components/layout/MarcoSesion";
 
 export const instant = false;
 
-export default async function LayoutTablero({
-  children,
-}: {
-  children: ReactNode;
-}) {
-  const perfil = await requiereAdmin();
+export default function LayoutTablero({ children }: { children: ReactNode }) {
   return (
-    <MarcoApp
-      rol="admin"
-      destinoActivo="tablero"
-      nombreUsuario={perfil.nombre}
-      accionCerrarSesion={cerrarSesion}
-    >
-      <ContenedorAvisos />
+    <MarcoConPerfil destinoActivo="tablero" exigeAdmin>
       {children}
-    </MarcoApp>
+    </MarcoConPerfil>
   );
 }

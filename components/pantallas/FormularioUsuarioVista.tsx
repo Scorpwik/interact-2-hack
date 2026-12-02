@@ -1,11 +1,12 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type FormEvent } from "react";
 import Link from "next/link";
 
 import { Boton } from "@/components/ui-i2h/Boton";
 import { CampoTexto } from "@/components/ui-i2h/Campo";
 import { EditorDisponibilidad } from "@/components/ui-i2h/EditorDisponibilidad";
+import { claveDia, DIAS_SEMANA } from "@/lib/usuarios/dias";
 import type { AccionFormulario, BloqueDisponibilidad } from "@/lib/tipos";
 
 export function FormularioUsuarioVista({
@@ -28,17 +29,22 @@ export function FormularioUsuarioVista({
   accion: AccionFormulario;
   cargando?: boolean;
 }) {
-  const [bloques, setBloques] = useState(valores.bloques);
+  const [bloques, setBloques] = useState(() =>
+    valores.bloques.map((bloque) => ({
+      ...bloque,
+      dia: claveDia(bloque.dia) ?? "lunes",
+    })),
+  );
+
+  function enviar(evento: FormEvent<HTMLFormElement>) {
+    evento.preventDefault();
+    const datos = new FormData(evento.currentTarget);
+    datos.set("disponibilidad", JSON.stringify(bloques));
+    void accion(datos);
+  }
 
   return (
-    <form
-      action={async (formData) => {
-        formData.set("disponibilidad", JSON.stringify(bloques));
-        await accion(formData);
-      }}
-      className="flex flex-col gap-esp-5"
-      noValidate
-    >
+    <form onSubmit={enviar} className="flex flex-col gap-esp-5" noValidate>
       <h1 className="font-display text-h1 font-black uppercase">
         {modo === "crear" ? "Nuevo usuario" : "Editar usuario"}
       </h1>
@@ -85,7 +91,7 @@ export function FormularioUsuarioVista({
           error={errores.contrasena}
         />
       ) : null}
-      <EditorDisponibilidad bloques={bloques} onChange={setBloques} />
+      <EditorDisponibilidad bloques={bloques} dias={DIAS_SEMANA} onChange={setBloques} />
       <div className="flex flex-wrap gap-esp-3">
         <Boton variante="primario" type="submit" cargando={cargando}>
           Guardar usuario

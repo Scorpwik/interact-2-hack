@@ -4,6 +4,7 @@ export { Boton } from "./Boton";
 export { ContenedorAvisos, avisar } from "./Avisos";
 export type { AccionAviso, VarianteAviso } from "./Avisos";
 export { Campo, CampoTexto, AreaTexto } from "./Campo";
+export { SelectorFechaHora } from "./SelectorFechaHora";
 export { Casilla } from "./Casilla";
 export { EditorPasos } from "./EditorPasos";
 export { SelectorResponsables } from "./SelectorResponsables";

@@ -1,5 +1,6 @@
 "use client";
 
+import { type FormEvent } from "react";
 import { CircleAlert } from "lucide-react";
 
 import { Boton } from "@/components/ui-i2h/Boton";
@@ -23,8 +24,9 @@ export function PerfilVista({
       <p className="font-texto text-meta text-texto-suave">{perfil.correo}</p>
       <p className="font-texto text-meta text-texto-suave">{perfil.telefono}</p>
       <form
-        action={async (formData) => {
-          await accionCambiarContrasena(formData);
+        onSubmit={(evento: FormEvent<HTMLFormElement>) => {
+          evento.preventDefault();
+          void accionCambiarContrasena(new FormData(evento.currentTarget));
         }}
         className="flex flex-col gap-esp-4"
         noValidate

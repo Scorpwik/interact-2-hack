@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
+import { Suspense } from "react";
 import { ThemeProvider } from "next-themes";
 import "./globals.css";
+
+import { IndicadorCarga } from "@/components/layout/IndicadorCarga";
 
 const fuenteDisplay = localFont({
   src: [
@@ -45,6 +48,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="flex min-h-full flex-col bg-fondo font-texto text-texto">
         <ThemeProvider attribute="class" forcedTheme="dark" enableSystem={false}>
+          <Suspense fallback={null}>
+            <IndicadorCarga />
+          </Suspense>
           {children}
         </ThemeProvider>
       </body>

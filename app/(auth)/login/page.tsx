@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import { FormularioLogin } from "@/app/(auth)/login/formulario";
+import { ProcesarEnlace } from "@/app/(auth)/login/procesar-enlace";
 import { iniciarSesion } from "@/lib/auth/acciones";
 
 export default function LoginPage() {
@@ -11,6 +12,7 @@ export default function LoginPage() {
         <p className="font-texto text-cuerpo text-texto-suave">
           Entras con la cuenta que te dio un administrador.
         </p>
+        <ProcesarEnlace />
         <FormularioLogin accion={iniciarSesion} />
         <Link
           href="/recuperar"

@@ -1,10 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type FormEvent } from "react";
 import Link from "next/link";
 
 import { Boton } from "@/components/ui-i2h/Boton";
 import { CampoTexto, AreaTexto } from "@/components/ui-i2h/Campo";
+import { SelectorFechaHora } from "@/components/ui-i2h/SelectorFechaHora";
 import { CasillaUrgente } from "@/components/ui-i2h/CasillaUrgente";
 import { EditorPasos } from "@/components/ui-i2h/EditorPasos";
 import { SelectorResponsables } from "@/components/ui-i2h/SelectorResponsables";
@@ -51,18 +52,20 @@ export function FormularioTareaVista({
     );
   }
 
-  async function enviar(formData: FormData) {
+  function enviar(evento: FormEvent<HTMLFormElement>) {
+    evento.preventDefault();
+    const datos = new FormData(evento.currentTarget);
     for (const opcion of lista) {
       if (opcion.seleccionado) {
-        formData.append("responsables", opcion.id);
+        datos.append("responsables", opcion.id);
       }
     }
-    formData.set("urgente", urgente ? "on" : "");
-    await accion(formData);
+    datos.set("urgente", urgente ? "on" : "");
+    void accion(datos);
   }
 
   return (
-    <form action={enviar} className="flex max-w-full flex-col gap-esp-5" noValidate>
+    <form onSubmit={enviar} className="flex max-w-full flex-col gap-esp-5" noValidate>
       <h1 className="font-display text-h1 font-black uppercase">
         {modo === "crear" ? "Nueva tarea" : "Editar tarea"}
       </h1>
@@ -79,11 +82,11 @@ export function FormularioTareaVista({
         defaultValue={valores.descripcion}
         error={errores.descripcion}
       />
-      <CampoTexto
+      <SelectorFechaHora
         etiqueta="Fecha y hora de vencimiento"
         name="vence"
-        type="datetime-local"
         obligatorio
+        ayuda="Hora de Ecuador"
         defaultValue={valores.vence}
         error={errores.vence}
       />

@@ -21,9 +21,11 @@ Plantillas HTML a medida. Un proveedor de correo propio (Resend, etc.).
 
 Proveedor: **Supabase Auth** (SMTP del proyecto). [SUPUESTO R4] No hay otro servicio.
 
-`lib/usuarios/correo.ts`: `pedirRecuperacion(correo)` y `enviarAccesoAlCrear(correo)`. Ambos llaman `resetPasswordForEmail` con `redirectTo` = origen + `/login`. El mensaje lo arma la plantilla de Supabase. [SUPUESTO R4] El correo de alta no incluye la contraseña en claro; el administrador la entrega y el correo sirve para recuperar o confirmar el acceso.
+`lib/usuarios/correo.ts`: `pedirRecuperacion(correo)` llama `resetPasswordForEmail` con `redirectTo` = origen + `/login`. Al abrir el enlace, `/login` cambia el código por una sesión y sigue a `/recuperar/nueva`, donde la persona elige la contraseña. El mensaje de recuperación lo arma la plantilla de Supabase. `/login` ya está permitido como redirección.
 
-`/recuperar` usa `RecuperarVista`. La ruta es pública en `proxy.ts`.
+`enviarAccesoAlCrear` manda un correo distinto, de bienvenida, con el nombre, el correo y la contraseña en claro (SH1). Sale por Resend (`RESEND_API_KEY` y `RESEND_FROM`) o por SMTP (`SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `SMTP_FROM`). [SUPUESTO R4] Auth de Supabase no puede meter la contraseña en su plantilla, por eso el alta no reutiliza el correo de recuperación. Si el envío falla, el usuario igual queda creado.
+
+`/recuperar` y `/auth/confirmar` son públicas en `proxy.ts`.
 
 ## 5. Casos y bordes
 
@@ -34,9 +36,8 @@ Proveedor: **Supabase Auth** (SMTP del proyecto). [SUPUESTO R4] No hay otro serv
 
 ## 6. Supuestos
 
-- [SUPUESTO R4] Proveedor = Auth de Supabase.
-- [SUPUESTO R4] El texto del mensaje es el de la plantilla de recuperación de Supabase.
-- [SUPUESTO] `NEXT_PUBLIC_SITE_URL` o `VERCEL_URL` para el redirect.
+- [SUPUESTO R4] La recuperación usa Auth de Supabase. La bienvenida usa Resend o SMTP porque la plantilla de Auth no incluye la contraseña.
+- [SUPUESTO] `NEXT_PUBLIC_SITE_URL` o `VERCEL_URL` para el redirect. Esa URL, con `/auth/confirmar`, debe estar en la lista de redirecciones del proyecto.
 
 ## 7. Cómo se verifica
 

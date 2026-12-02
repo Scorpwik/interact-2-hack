@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
+import Link from "next/link";
 import { MarcoApp } from "@/components/layout/MarcoApp";
 import { LoginVista } from "@/components/pantallas/LoginVista";
 import { RecuperarVista } from "@/components/pantallas/RecuperarVista";
@@ -11,6 +12,7 @@ import {
   Boton,
   CampoTexto,
   Casilla,
+  SelectorFechaHora,
   ContenedorAvisos,
   Insignia,
   avisar,
@@ -96,6 +98,15 @@ const OPCIONES_CATALOGO: OpcionResponsable[] = [
   },
 ];
 
+function idDeSeccion(titulo: string): string {
+  return titulo
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/(^-|-$)/g, "");
+}
+
 function Seccion({
   titulo,
   children,
@@ -104,7 +115,7 @@ function Seccion({
   children: ReactNode;
 }) {
   return (
-    <section className="flex flex-col gap-esp-4 border-b border-borde py-esp-6">
+    <section id={idDeSeccion(titulo)} className="flex flex-col gap-esp-4 border-b border-borde py-esp-6">
       <h2 className="font-display text-h2 font-black uppercase tracking-wide">
         {titulo}
       </h2>
@@ -125,6 +136,12 @@ export default function PaginaCatalogo() {
         Personas, horas, teléfonos y pasos son inventados para ilustrar; no son
         datos del cliente. Ahora: sáb 20, 09:18.
       </p>
+      <Link
+        href="/revision"
+        className="font-texto text-cuerpo text-accion focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foco"
+      >
+        Ver capturas de los apartados
+      </Link>
 
       <Seccion titulo="Insignias de estado">
         <div className="flex flex-wrap gap-esp-3">
@@ -244,13 +261,12 @@ export default function PaginaCatalogo() {
             obligatorio
             error="Pon el lugar o aula"
           />
-          <CampoTexto
+          <SelectorFechaHora
             etiqueta="Fecha y hora de vencimiento"
             name="vence"
             obligatorio
-            ayuda="Hora de Ecuador (America/Guayaquil)"
+            ayuda="Hora de Ecuador"
             defaultValue="2026-12-02T10:00"
-            type="datetime-local"
           />
           <AreaTexto
             etiqueta="Descripción"

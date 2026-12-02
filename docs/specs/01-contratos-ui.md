@@ -107,7 +107,7 @@ Un administrador también puede ser responsable y ejecutar tareas (R8, D-S-07): 
 - Un componente no recibe datos crudos de la base: recibe `TareaTarjeta`, `TareaDetalle` u otro tipo de esta spec.
 - Si falta una prop, se agrega primero aquí y en `lib/tipos.ts`, no en el componente.
 - `ResultadoAccion` nunca lanza al cliente: o `ok: true` con datos, o `ok: false` con `error` en español. Si el error es de un campo, `campos` indica bajo cuál mostrarlo.
-- `EstadoCargando` admite `forma` según la pantalla (`tablero`, `mis-tareas`, `tareas`, `completadas`, `usuarios`, `estudiantes`, `formulario-tarea`, `formulario-usuario`, `detalle`, `detalle-admin`, `perfil`, `reasignar`, `contrasena`). El chrome fijo (títulos, chips, insignias, botones) es el de esa vista; lo que viene de datos va en bloques grises.
+- `EstadoCargando` admite `forma` según la pantalla (`tablero`, `mis-tareas`, `tareas`, `completadas`, `usuarios`, `estudiantes`, `formulario-tarea`, `formulario-usuario`, `detalle`, `detalle-admin`, `perfil`, `reasignar`, `contrasena`). Solo bloques grises de esa forma, sin texto visible.
 
 ## 6. Supuestos y preguntas
 

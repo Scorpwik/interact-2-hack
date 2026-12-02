@@ -39,22 +39,18 @@ export function EsqueletoMarco({ forma }: { forma?: FormaCarga }) {
             <ul className="flex flex-wrap gap-esp-2">
               {destinos.map((destino) => (
                 <li key={destino.clave}>
-                  <span className="inline-flex min-h-esp-7 items-center gap-esp-2 px-esp-3 text-texto-suave">
+                  <span className="inline-flex min-h-esp-7 items-center gap-esp-2 px-esp-3">
                     <Icono icono={destino.icono} tamanio={24} />
-                    <span className="font-texto text-kicker font-semibold">
-                      {destino.texto}
-                    </span>
+                    <span className="inline-block h-esp-2 w-esp-9 bg-borde" aria-hidden />
                   </span>
                 </li>
               ))}
             </ul>
           </nav>
           <span
-            className="inline-flex min-h-esp-7 shrink-0 items-center border-2 border-accion px-esp-4 font-texto text-boton font-semibold text-accion"
+            className="inline-flex min-h-esp-7 w-1/5 min-w-esp-9 shrink-0 border-2 border-accion"
             aria-hidden
-          >
-            Cerrar sesión
-          </span>
+          />
         </div>
       </header>
       <div className="min-w-0 flex-1 px-esp-4 pb-[calc(var(--esp-7)+var(--esp-4))] pt-esp-4 md:pb-esp-6">
@@ -71,11 +67,9 @@ export function EsqueletoMarco({ forma }: { forma?: FormaCarga }) {
         >
           {destinos.map((destino) => (
             <li key={destino.clave} className="min-w-0">
-              <span className="flex min-h-esp-7 w-full flex-col items-center justify-center gap-esp-1 px-esp-1 text-texto-suave">
+              <span className="flex min-h-esp-7 w-full flex-col items-center justify-center gap-esp-1 px-esp-1">
                 <Icono icono={destino.icono} tamanio={24} />
-                <span className="block w-full text-center font-texto text-kicker font-semibold leading-tight">
-                  {destino.texto}
-                </span>
+                <span className="h-esp-2 w-3/4 bg-borde" aria-hidden />
               </span>
             </li>
           ))}

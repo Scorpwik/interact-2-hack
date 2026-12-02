@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { usePathname, useSearchParams } from "next/navigation";
 
 import { TiempoRealTablero } from "@/app/(admin)/tablero/tiempo-real";
 import { TableroVista } from "@/components/pantallas/TableroVista";
@@ -44,7 +44,20 @@ function leerOrden(valor: string | null): OrdenTablero {
   ) {
     return valor;
   }
-  return "estado";
+  return "vencimiento";
+}
+
+function escribirFiltros(
+  pathname: string,
+  porVencer: boolean,
+  orden: OrdenTablero,
+) {
+  const query = new URLSearchParams();
+  if (porVencer) query.set("porVencer", "1");
+  if (orden !== "vencimiento") query.set("orden", orden);
+  const texto = query.toString();
+  const url = texto ? `${pathname}?${texto}` : pathname;
+  window.history.replaceState(window.history.state, "", url);
 }
 
 export function TableroCliente({
@@ -54,18 +67,18 @@ export function TableroCliente({
   inicial: TareaTablero[];
   perfilId: string;
 }) {
-  const router = useRouter();
   const pathname = usePathname();
   const params = useSearchParams();
   const [ahora, setAhora] = useState(() => new Date());
+  const [porVencer, setPorVencer] = useState(
+    () => params.get("porVencer") === "1",
+  );
+  const [orden, setOrden] = useState(() => leerOrden(params.get("orden")));
 
   useEffect(() => {
     const id = window.setInterval(() => setAhora(new Date()), 60 * 1000);
     return () => window.clearInterval(id);
   }, []);
-
-  const porVencer = params.get("porVencer") === "1";
-  const orden = leerOrden(params.get("orden"));
 
   const tareas = useMemo(() => recalcular(inicial, ahora), [inicial, ahora]);
   const totales = useMemo(() => contarTotales(tareas), [tareas]);
@@ -77,11 +90,9 @@ export function TableroCliente({
   function onCambiar(cambio: { porVencer?: boolean; orden?: string }) {
     const siguientePorVencer = cambio.porVencer ?? porVencer;
     const siguienteOrden = leerOrden(cambio.orden ?? orden);
-    const query = new URLSearchParams();
-    if (siguientePorVencer) query.set("porVencer", "1");
-    if (siguienteOrden !== "estado") query.set("orden", siguienteOrden);
-    const texto = query.toString();
-    router.replace(texto ? `${pathname}?${texto}` : pathname);
+    setPorVencer(siguientePorVencer);
+    setOrden(siguienteOrden);
+    escribirFiltros(pathname, siguientePorVencer, siguienteOrden);
   }
 
   return (

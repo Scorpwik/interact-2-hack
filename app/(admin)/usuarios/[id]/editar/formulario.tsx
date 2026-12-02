@@ -37,10 +37,11 @@ export function FormularioEditarUsuario({
         const resultado = await editarUsuario(usuario.id, formData);
         setCargando(false);
         if (!resultado.ok) {
-          setErrores({ nombre: resultado.error });
+          setErrores(resultado.campos ?? {});
           avisar({ variante: "error", mensaje: resultado.error });
           return resultado;
         }
+        setErrores({});
         avisar({ variante: "confirmacion", mensaje: "Usuario guardado." });
         router.push("/usuarios");
         router.refresh();

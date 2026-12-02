@@ -1,43 +1,13 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { z } from "zod";
 
 import { obtenerPerfilActual, requiereAdmin } from "@/lib/auth/sesion";
 import { crearClienteAdmin } from "@/lib/supabase/admin";
 import { crearClienteServidor } from "@/lib/supabase/servidor";
-import { fechaDesdeDia } from "@/lib/usuarios/dias";
 import { enviarAccesoAlCrear } from "@/lib/usuarios/correo";
+import { validarFormularioUsuario } from "@/lib/usuarios/validacion";
 import type { BloqueDisponibilidad, ResultadoAccion, Rol } from "@/lib/tipos";
-
-const esquemaRol = z.enum(["admin", "estudiante"]);
-
-const esquemaBloque = z.object({
-  dia: z.string().min(1),
-  desde: z.string().min(1),
-  hasta: z.string().min(1),
-});
-
-function leerBloques(
-  formData: FormData,
-): { ok: true; bloques: BloqueDisponibilidad[] } | { ok: false; error: string } {
-  const crudo = String(formData.get("disponibilidad") ?? "[]");
-  let lista: unknown;
-  try {
-    lista = JSON.parse(crudo);
-  } catch {
-    return { ok: false, error: "Elige un día de la semana." };
-  }
-  const parsed = z.array(esquemaBloque).safeParse(lista);
-  if (!parsed.success) return { ok: false, error: "Elige un día de la semana." };
-  const bloques: BloqueDisponibilidad[] = [];
-  for (const bloque of parsed.data) {
-    const dia = fechaDesdeDia(bloque.dia);
-    if (!dia) return { ok: false, error: "Elige un día de la semana." };
-    bloques.push({ ...bloque, dia });
-  }
-  return { ok: true, bloques };
-}
 
 async function guardarDisponibilidad(
   perfilId: string,
@@ -60,20 +30,9 @@ export async function crearUsuario(
   formData: FormData,
 ): Promise<ResultadoAccion<{ id: string; correoEnviado: boolean }>> {
   await requiereAdmin();
-  const nombre = String(formData.get("nombre") ?? "").trim();
-  const correo = String(formData.get("correo") ?? "").trim();
-  const telefono = String(formData.get("telefono") ?? "").trim();
-  const rolParsed = esquemaRol.safeParse(String(formData.get("rol") ?? ""));
-  const contrasena = String(formData.get("contrasena") ?? "");
-  const leidos = leerBloques(formData);
-  if (!leidos.ok) return leidos;
-
-  if (!nombre) return { ok: false, error: "Escribe el nombre." };
-  if (!correo) return { ok: false, error: "Escribe el correo." };
-  if (!rolParsed.success) return { ok: false, error: "Elige un perfil." };
-  if (contrasena.length < 8) {
-    return { ok: false, error: "La contraseña debe tener al menos 8 caracteres." };
-  }
+  const validado = validarFormularioUsuario(formData, "crear");
+  if (!validado.ok) return validado;
+  const { nombre, correo, telefono, rol, contrasena, bloques } = validado.datos;
 
   const admin = crearClienteAdmin();
   const { data, error } = await admin.auth.admin.createUser({
@@ -91,14 +50,14 @@ export async function crearUsuario(
     nombre,
     correo,
     telefono,
-    rol: rolParsed.data,
+    rol,
   });
   if (errorPerfil) {
     await admin.auth.admin.deleteUser(data.user.id);
     return { ok: false, error: "No se pudo guardar el perfil." };
   }
 
-  await guardarDisponibilidad(data.user.id, leidos.bloques);
+  await guardarDisponibilidad(data.user.id, bloques);
   const correoEnviado = await enviarAccesoAlCrear({ nombre, correo, contrasena });
   revalidatePath("/usuarios");
   revalidatePath("/estudiantes");
@@ -118,18 +77,12 @@ export async function editarUsuario(
     .maybeSingle();
   if (!fila) return { ok: false, error: "Ese usuario no existe." };
 
-  const nombre = String(formData.get("nombre") ?? "").trim();
-  const correo = String(formData.get("correo") ?? "").trim();
-  const telefono = String(formData.get("telefono") ?? "").trim();
-  const rolParsed = esquemaRol.safeParse(String(formData.get("rol") ?? ""));
-  if (!nombre) return { ok: false, error: "Escribe el nombre." };
-  if (!correo) return { ok: false, error: "Escribe el correo." };
-  if (!rolParsed.success) return { ok: false, error: "Elige un perfil." };
-  if (fila.es_super_admin && rolParsed.data !== "admin") {
+  const validado = validarFormularioUsuario(formData, "editar");
+  if (!validado.ok) return validado;
+  const { nombre, correo, telefono, rol, bloques } = validado.datos;
+  if (fila.es_super_admin && rol !== "admin") {
     return { ok: false, error: "No se puede cambiar el perfil del super administrador." };
   }
-  const leidos = leerBloques(formData);
-  if (!leidos.ok) return leidos;
 
   const { error } = await supabase
     .from("perfiles")
@@ -137,14 +90,14 @@ export async function editarUsuario(
       nombre,
       correo,
       telefono,
-      rol: fila.es_super_admin ? "admin" : rolParsed.data,
+      rol: fila.es_super_admin ? "admin" : rol,
     })
     .eq("id", usuarioId);
   if (error) return { ok: false, error: "No se pudo guardar el usuario." };
 
   const admin = crearClienteAdmin();
   await admin.auth.admin.updateUserById(usuarioId, { email: correo });
-  await guardarDisponibilidad(usuarioId, leidos.bloques);
+  await guardarDisponibilidad(usuarioId, bloques);
   revalidatePath("/usuarios");
   revalidatePath("/estudiantes");
   revalidatePath("/perfil");

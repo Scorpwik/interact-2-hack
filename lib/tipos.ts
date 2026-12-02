@@ -41,5 +41,7 @@ export interface EstudianteFila { id: string; nombre: string; numTareas: number;
 export interface BloqueDisponibilidad { dia: string; desde: string; hasta: string }   // "2026-12-02", "08:00", "14:00"
 export interface EventoEjecucion { tipo: 'inicio' | 'paso' | 'completada'; persona: PersonaResumen; horaTexto: string; detalle?: string }   // detalle: texto del paso
 
-export type ResultadoAccion<T = void> = { ok: true; datos: T } | { ok: false; error: string };
+export type ResultadoAccion<T = void> =
+  | { ok: true; datos: T }
+  | { ok: false; error: string; campos?: Record<string, string> };
 export type AccionFormulario = (formData: FormData) => Promise<ResultadoAccion<unknown>>;

@@ -71,6 +71,7 @@ export function aTareaTarjeta(
     paraTodos: Boolean(fila.urgente),
     iniciadaPor: fila.iniciada_por_nombre ?? undefined,
     completadaPor: fila.completada_por_nombre ?? undefined,
+    completadaEn: completadaEn ? formatearHora(completadaEn) : undefined,
   };
 }
 

@@ -1,6 +1,8 @@
 import net from "node:net";
 import tls from "node:tls";
 
+import { cabeceraRemitente } from "@/lib/usuarios/remitente";
+
 type SocketLectura = net.Socket;
 
 function leerRespuesta(socket: SocketLectura): Promise<void> {
@@ -43,22 +45,47 @@ function mejorar(socket: net.Socket, host: string): Promise<tls.TLSSocket> {
   });
 }
 
-function cuerpo(desde: string, para: string, asunto: string, texto: string): string {
-  const asuntoCodificado = `=?UTF-8?B?${Buffer.from(asunto, "utf8").toString("base64")}?=`;
-  const plano = texto
+function citar(contenido: string): string {
+  return contenido
     .replace(/\r?\n/g, "\r\n")
     .split("\r\n")
     .map((linea) => (linea.startsWith(".") ? `.${linea}` : linea))
     .join("\r\n");
-  return [
+}
+
+function cuerpo(desde: string, para: string, asunto: string, texto: string, html?: string): string {
+  const asuntoCodificado = `=?UTF-8?B?${Buffer.from(asunto, "utf8").toString("base64")}?=`;
+  const frontera = "senal-de-turno";
+  const cabecera = [
     `From: ${desde}`,
     `To: ${para}`,
     `Subject: ${asuntoCodificado}`,
     "MIME-Version: 1.0",
+  ];
+  if (!html) {
+    return [
+      ...cabecera,
+      "Content-Type: text/plain; charset=utf-8",
+      "Content-Transfer-Encoding: 8bit",
+      "",
+      citar(texto),
+    ].join("\r\n");
+  }
+  return [
+    ...cabecera,
+    `Content-Type: multipart/alternative; boundary="${frontera}"`,
+    "",
+    `--${frontera}`,
     "Content-Type: text/plain; charset=utf-8",
     "Content-Transfer-Encoding: 8bit",
     "",
-    plano,
+    citar(texto),
+    `--${frontera}`,
+    "Content-Type: text/html; charset=utf-8",
+    "Content-Transfer-Encoding: 8bit",
+    "",
+    citar(html),
+    `--${frontera}--`,
   ].join("\r\n");
 }
 
@@ -66,12 +93,13 @@ async function porSmtp(datos: {
   para: string;
   asunto: string;
   texto: string;
+  html?: string;
 }): Promise<boolean> {
   const host = process.env.SMTP_HOST;
   const usuario = process.env.SMTP_USER;
   const clave = process.env.SMTP_PASS;
-  const desde = process.env.SMTP_FROM;
-  if (!host || !usuario || !clave || !desde) return false;
+  const desde = process.env.SMTP_FROM || cabeceraRemitente();
+  if (!host || !usuario || !clave) return false;
   const puerto = Number(process.env.SMTP_PORT || "587");
   const implicito = puerto === 465;
   const crudo = implicito
@@ -85,10 +113,12 @@ async function porSmtp(datos: {
   try {
     await leerRespuesta(crudo);
     await orden(crudo, "EHLO senal-de-turno");
-    const canal = implicito ? (crudo as tls.TLSSocket) : await (async () => {
-      await orden(crudo, "STARTTLS");
-      return mejorar(crudo, host);
-    })();
+    const canal = implicito
+      ? (crudo as tls.TLSSocket)
+      : await (async () => {
+          await orden(crudo, "STARTTLS");
+          return mejorar(crudo, host);
+        })();
     if (!implicito) {
       await orden(canal, "EHLO senal-de-turno");
     }
@@ -99,7 +129,7 @@ async function porSmtp(datos: {
     await orden(canal, `RCPT TO:<${datos.para}>`);
     await orden(canal, "DATA");
     const espera = leerRespuesta(canal);
-    canal.write(`${cuerpo(desde, datos.para, datos.asunto, datos.texto)}\r\n.\r\n`);
+    canal.write(`${cuerpo(desde, datos.para, datos.asunto, datos.texto, datos.html)}\r\n.\r\n`);
     await espera;
     await orden(canal, "QUIT");
     canal.end();
@@ -114,10 +144,10 @@ async function porResend(datos: {
   para: string;
   asunto: string;
   texto: string;
+  html?: string;
 }): Promise<boolean> {
   const clave = process.env.RESEND_API_KEY;
-  const desde = process.env.RESEND_FROM || process.env.SMTP_FROM;
-  if (!clave || !desde) return false;
+  if (!clave) return false;
   const respuesta = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: {
@@ -125,10 +155,11 @@ async function porResend(datos: {
       "Content-Type": "application/json",
     },
     body: JSON.stringify({
-      from: desde,
+      from: cabeceraRemitente(),
       to: [datos.para],
       subject: datos.asunto,
       text: datos.texto,
+      html: datos.html,
     }),
   });
   if (!respuesta.ok) throw new Error("No se pudo enviar el correo.");
@@ -139,12 +170,13 @@ export async function enviarCorreo(datos: {
   para: string;
   asunto: string;
   texto: string;
+  html?: string;
 }): Promise<{ ok: true } | { ok: false; error: string }> {
   try {
     if (await porResend(datos)) return { ok: true };
     if (await porSmtp(datos)) return { ok: true };
-    return { ok: false, error: "No se pudo enviar el correo de bienvenida." };
+    return { ok: false, error: "No se pudo enviar el correo." };
   } catch {
-    return { ok: false, error: "No se pudo enviar el correo de bienvenida." };
+    return { ok: false, error: "No se pudo enviar el correo." };
   }
 }

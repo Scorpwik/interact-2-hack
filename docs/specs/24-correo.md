@@ -1,31 +1,36 @@
 # 24 · Recuperación de contraseña y credenciales por correo
 
-**Paso:** P25 · **Rama:** `feat/correo` · **Dueño:** Joshua Lozada · **Estado:** lista
+**Paso:** P25 · **Rama:** `feat/correo-resend` · **Dueño:** Joshua Lozada · **Estado:** lista
 
 ## 1. Objetivo
 
-El usuario pide un enlace para recuperar la contraseña. Al crear un usuario, la herramienta le envía un correo con cómo entrar.
+El usuario pide un enlace para recuperar la contraseña. Al crear un usuario, la herramienta le envía un correo con cómo entrar. Los dos mensajes salen por Resend, con HTML de Señal Neón.
 
 ## 2. Requisitos que cubre
 
 | Requisito | Fuente | Cómo se cumple |
 | --- | --- | --- |
-| Recuperar | PRD R5, SH2 | `/recuperar` + `resetPasswordForEmail` |
-| Credenciales al crear | PRD R4, SH1 | Tras `createUser`, se envía el mismo tipo de correo de acceso |
+| Recuperar | PRD R5, SH2 | `/recuperar` genera el enlace con Auth y lo envía Resend |
+| Credenciales al crear | PRD R4, SH1 | Tras `createUser`, Resend manda correo y contraseña |
+| Textos en tú, sin exclamación | DESIGN.md §8 | Plantillas en `lib/usuarios/plantillas-correo.ts` |
 
 ## 3. Fuera de alcance
 
-Plantillas HTML a medida. Un proveedor de correo propio (Resend, etc.).
+Dominio propio de correo (hace falta verificarlo en Resend). WhatsApp (W2). Avisos «por vencer» por correo (P26).
 
 ## 4. Diseño técnico
 
-Proveedor: **Supabase Auth** (SMTP del proyecto). [SUPUESTO R4] No hay otro servicio.
+Proveedor: **Resend** (`POST https://api.resend.com/emails` en `lib/usuarios/smtp.ts`). [SUPUESTO R4] No se agrega el paquete `resend`. SMTP queda como respaldo si no hay `RESEND_API_KEY`.
 
-`lib/usuarios/correo.ts`: `pedirRecuperacion(correo)` llama `resetPasswordForEmail` con `redirectTo` = origen + `/login`. Al abrir el enlace, `/login` cambia el código por una sesión y sigue a `/recuperar/nueva`, donde la persona elige la contraseña. El mensaje de recuperación lo arma la plantilla de Supabase. `/login` ya está permitido como redirección.
+Remitente: `lib/usuarios/remitente.ts` (`NOMBRE_REMITENTE` y `CORREO_REMITENTE`). Opcional: `RESEND_FROM` en el entorno pisa la cabecera `Nombre <correo>`. La clave solo vive en `RESEND_API_KEY` (Vercel y `.env.local`).
 
-`enviarAccesoAlCrear` manda un correo distinto, de bienvenida, con el nombre, el correo y la contraseña en claro (SH1). Sale por Resend (`RESEND_API_KEY` y `RESEND_FROM`) o por SMTP (`SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `SMTP_FROM`). [SUPUESTO R4] Auth de Supabase no puede meter la contraseña en su plantilla, por eso el alta no reutiliza el correo de recuperación. Si el envío falla, el usuario igual queda creado.
+`pedirRecuperacion` llama `auth.admin.generateLink({ type: "recovery" })` y manda `plantillaRecuperacion` (botón «Elegir contraseña nueva»). No usa `resetPasswordForEmail`, para no disparar la plantilla de Supabase. Si el correo no existe o el envío falla, la pantalla sigue diciendo lo mismo (no se filtra si la cuenta existe).
 
-`/recuperar` y `/auth/confirmar` son públicas en `proxy.ts`.
+`enviarAccesoAlCrear` manda `plantillaBienvenida` (botón «Entrar a Señal de Turno») con nombre, correo y contraseña en claro (SH1). Si el envío falla, el usuario igual queda creado.
+
+Las plantillas van embebidas en HTML (tablas, estilos en línea, radio 0, negro / tinta / morado / blanco). [SUPUESTO D-09] El correo no puede usar `var(--…)`; los hex salen de los tokens de DESIGN.md §4. El logo es `${origen}/marca/logo-interact2hack.png`.
+
+`/recuperar` y `/auth/confirmar` son públicas en `proxy.ts`. El `redirectTo` del enlace es origen + `/login`.
 
 ## 5. Casos y bordes
 
@@ -33,12 +38,14 @@ Proveedor: **Supabase Auth** (SMTP del proyecto). [SUPUESTO R4] No hay otro serv
 | --- | --- |
 | Correo válido o no | Misma respuesta visible (no filtrar si existe) |
 | Crear usuario | Perfil creado y correo de acceso enviado; si el correo falla, el usuario igual queda creado |
+| Nombre o contraseña con `<` | Sale escapado en el HTML |
 
 ## 6. Supuestos
 
-- [SUPUESTO R4] La recuperación usa Auth de Supabase. La bienvenida usa Resend o SMTP porque la plantilla de Auth no incluye la contraseña.
-- [SUPUESTO] `NEXT_PUBLIC_SITE_URL` o `VERCEL_URL` para el redirect. Esa URL, con `/auth/confirmar`, debe estar en la lista de redirecciones del proyecto.
+- [SUPUESTO R4] La recuperación y la bienvenida salen por Resend. Auth solo genera el enlace de recuperación.
+- [SUPUESTO] `NEXT_PUBLIC_SITE_URL` o `VERCEL_URL` para el redirect y para el logo. Esa URL, con `/login`, debe estar en la lista de redirecciones del proyecto.
+- [SUPUESTO] Sin dominio verificado, Resend acepta `onboarding@resend.dev`.
 
 ## 7. Cómo se verifica
 
-Desde login, «Recuperar contraseña», enviar. Crear un usuario y ver el correo en la bandeja de prueba de Supabase. lint, typecheck, test, build.
+Desde login, «Recuperar contraseña», enviar, y abrir el HTML en la bandeja. Crear un usuario y ver el correo de bienvenida con el botón de entrar. lint, typecheck, test, build.

@@ -18,6 +18,7 @@ export function DeslizarParaCompletar({
   onCompletar: () => void;
 }) {
   const pistaRef = useRef<HTMLDivElement>(null);
+  const arrastre = useRef(false);
   const [progreso, setProgreso] = useState(completada ? 1 : 0);
   const [confirmar, setConfirmar] = useState(false);
   const etiquetaId = useId();
@@ -28,34 +29,60 @@ export function DeslizarParaCompletar({
     onCompletar();
   }
 
+  function pedirConfirmacion() {
+    if (inerte || arrastre.current) return;
+    setConfirmar(true);
+  }
+
   function enPointer(evento: PointerReact<HTMLButtonElement>) {
     if (inerte) return;
     const pistaEl = pistaRef.current;
     if (!pistaEl) return;
-    evento.currentTarget.setPointerCapture(evento.pointerId);
+    arrastre.current = false;
+    const inicioX = evento.clientX;
+    const boton = evento.currentTarget;
+    boton.setPointerCapture(evento.pointerId);
     const ancho = pistaEl.clientWidth;
-    const pulgar = evento.currentTarget.offsetWidth;
+    const pulgar = boton.offsetWidth;
+    const umbral = Math.max(pulgar * 0.25, 1);
+    let completo = false;
 
     const mover = (ev: globalThis.PointerEvent) => {
+      if (!arrastre.current && Math.abs(ev.clientX - inicioX) < umbral) return;
+      arrastre.current = true;
       const rec = pistaEl.getBoundingClientRect();
       const x = ev.clientX - rec.left - pulgar / 2;
       const max = Math.max(1, ancho - pulgar);
       const ratio = Math.min(1, Math.max(0, x / max));
       setProgreso(ratio);
       if (ratio >= 0.85) {
+        completo = true;
         window.removeEventListener("pointermove", mover);
+        window.removeEventListener("pointerup", soltar);
+        window.removeEventListener("pointercancel", soltar);
         completar();
       }
     };
 
-    const soltar = () => {
+    const soltar = (ev: globalThis.PointerEvent) => {
       window.removeEventListener("pointermove", mover);
       window.removeEventListener("pointerup", soltar);
-      setProgreso((actual) => (actual >= 0.85 ? 1 : 0));
+      window.removeEventListener("pointercancel", soltar);
+      if (completo || ev.type === "pointercancel") {
+        if (!completo) setProgreso(0);
+        return;
+      }
+      if (!arrastre.current) {
+        setProgreso(0);
+        window.setTimeout(pedirConfirmacion, 0);
+        return;
+      }
+      setProgreso(0);
     };
 
     window.addEventListener("pointermove", mover);
     window.addEventListener("pointerup", soltar);
+    window.addEventListener("pointercancel", soltar);
   }
 
   const texto = completada
@@ -74,10 +101,9 @@ export function DeslizarParaCompletar({
       <div
         ref={pistaRef}
         className="relative h-[length:var(--alto-paso)] overflow-hidden border-2 border-borde-control"
-        onPointerDown={(evento) => {
-          if (inerte) return;
+        onClick={(evento) => {
           if ((evento.target as HTMLElement).closest("button")) return;
-          setConfirmar(true);
+          window.setTimeout(pedirConfirmacion, 0);
         }}
       >
         <div
@@ -92,11 +118,15 @@ export function DeslizarParaCompletar({
           aria-labelledby={etiquetaId}
           disabled={Boolean(inerte)}
           onPointerDown={enPointer}
+          onClick={(evento) => {
+            evento.stopPropagation();
+            arrastre.current = false;
+          }}
           onKeyDown={(evento) => {
             if (inerte) return;
             if (evento.key === "Enter" || evento.key === " ") {
               evento.preventDefault();
-              setConfirmar(true);
+              window.setTimeout(() => setConfirmar(true), 0);
             }
           }}
           className={`absolute top-1/2 size-esp-7 -translate-y-1/2 ${inerte ? "bg-borde" : "bg-accion"} focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foco`}

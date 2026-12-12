@@ -1,18 +1,47 @@
 # Interact2Hack
 
-Herramienta de organización de staff del Interact2Hack. El estudiante ve qué le toca ahora y el administrador ve el tablero de cumplimiento. Proyecto final de Desarrollo Web 2 (USFQ).
+Herramienta de organización de staff del hackathon Interact2Hack. Resuelve quién hace qué y cuándo: el estudiante ve qué le toca ahora y el administrador ve el tablero de cumplimiento. Proyecto final de Desarrollo Web 2 (USFQ).
 
-**Equipo de la entrega:** Joshua Lozada (datos, reglas y servidor) y **Raymond Portilla** (interfaz, diseño y QA). Detalle: [CONTRIBUTORS.md](CONTRIBUTORS.md) y [docs/entrega-avance3.md](docs/entrega-avance3.md).
+[![Demo en vivo](https://img.shields.io/badge/Demo-en%20vivo-2ea44f?style=for-the-badge)](https://interact-2-hack.vercel.app) &nbsp; [interact-2-hack.vercel.app](https://interact-2-hack.vercel.app) (redirige a `/login`: **solo entra quien tiene una cuenta creada por un administrador**)
 
-Los nombres, lugares y tareas de `datos-demo/` y del catálogo son **datos de ejemplo**. No son datos del cliente.
+<table>
+  <tr>
+    <td><img src="docs/capturas/login-escritorio.png" alt="Pantalla de inicio de sesión en escritorio" width="420"></td>
+    <td><img src="docs/capturas/tablero-escritorio.png" alt="Tablero de cumplimiento del administrador, con datos de ejemplo" width="420"></td>
+    <td><img src="docs/capturas/mis-tareas-movil.png" alt="Vista Mis tareas del estudiante en el celular, con datos de ejemplo" width="170"></td>
+  </tr>
+  <tr>
+    <td align="center">Inicio de sesión</td>
+    <td align="center">Tablero del administrador</td>
+    <td align="center">Mis tareas (celular)</td>
+  </tr>
+</table>
 
-## Requisitos
+<sub>La pantalla de inicio de sesión es la real. El tablero y "Mis tareas" salen del catálogo de pantallas de la app (`/catalogo`, público) con **datos de ejemplo**, no de personas reales. También hay [el login en el celular](docs/capturas/login-movil.png).</sub>
 
-- Node.js 22.20 o más
-- npm
-- Un proyecto de Supabase (lo crea quien administra el repo) y un equipo de Vercel `scorpwik`
+## Equipo y mi rol
 
-## Instalación
+**Equipo de la entrega:** Joshua Lozada y **Raymond Portilla**. Detalle: [CONTRIBUTORS.md](CONTRIBUTORS.md) y [docs/entrega-avance3.md](docs/entrega-avance3.md).
+
+- **Joshua Lozada:** datos, reglas de negocio y servidor (Supabase, Vercel, autenticación y acciones).
+- **Raymond Portilla:** interfaz y diseño (DESIGN.md, componentes, pantallas, PWA), datos de demo, README de uso y prueba de aceptación.
+
+## Stack
+
+Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, Supabase (Auth, Postgres y `@supabase/ssr`), Zod, Vitest y Vercel. Correos de bienvenida y recuperación con Resend o SMTP.
+
+## Qué incluye
+
+- **Estudiante:** "Mis tareas" con lo que vence primero, checklist de pasos, tareas completadas y perfil con disponibilidad.
+- **Administrador:** tablero de cumplimiento por estado, tareas, estudiantes, lugares y usuarios.
+- Estados de tarea: sin asignar, pendiente, en ejecución, por vencer, vencida y completada.
+- Reasignación con historial de ejecución.
+- Inicio de sesión con cuenta dada por un administrador y recuperación de contraseña.
+- Se puede instalar como PWA.
+
+## Cómo correrlo
+
+Necesitas Node.js 22.20 o más, npm y un proyecto de Supabase (lo crea quien administra el repo).
 
 ```bash
 git clone https://github.com/Scorpwik/interact-2-hack.git
@@ -22,15 +51,13 @@ npm install
 
 Copia `.env.example` a `.env.local` y pega ahí las variables que te pasen por un canal privado. No las pegues en el chat ni en un commit.
 
-## Cómo correr
-
 ```bash
 npm run dev
 ```
 
-Abre [http://localhost:3000](http://localhost:3000). El catálogo de componentes (cuando exista en tu rama) está en `/catalogo`.
+Abre [http://localhost:3000](http://localhost:3000). El catálogo de componentes está en `/catalogo`.
 
-## Comandos
+### Comandos
 
 | Comando | Qué hace |
 | --- | --- |
@@ -43,9 +70,7 @@ Abre [http://localhost:3000](http://localhost:3000). El catálogo de componentes
 
 ## Datos de demo
 
-El archivo [datos-demo/demo.json](datos-demo/demo.json) sigue el formato de [docs/specs/09-datos-demo.md](docs/specs/09-datos-demo.md): un administrador (Mateo Cruz), cuatro estudiantes con disponibilidad, y tareas en los cinco estados, más por vencer, urgente, vencida con pasos y completada fuera de hora.
-
-La carga en la base la hace el script de P29 (`scripts/cargar-demo.ts`, `npm run demo` cuando exista). Hasta entonces el JSON ya se puede revisar a mano.
+El archivo [datos-demo/demo.json](datos-demo/demo.json) sigue el formato de [docs/specs/09-datos-demo.md](docs/specs/09-datos-demo.md): un administrador, cuatro estudiantes con disponibilidad y tareas en todos los estados. Los nombres, lugares y tareas son **datos de ejemplo**. No son datos del cliente.
 
 ## Cómo se trabaja
 
@@ -56,3 +81,8 @@ Una rama por paso, carpetas propias, PR a `main`. El harness está en [AGENTS.md
 **Autores:** Joshua Lozada y Raymond Portilla.
 
 Fuentes Big Shoulders Display y Sora, SIL Open Font License 1.1. Identidad Interact2Hack Señal Neón v1.0.
+
+## Notas de desarrollo
+
+- La carga de los datos de demo a la base la hace el script de P29 (`scripts/cargar-demo.ts`, `npm run demo`). Hasta que esté lista, el JSON ya se puede revisar a mano.
+- Se requiere un proyecto de Supabase propio: no hay un modo demo sin base de datos.

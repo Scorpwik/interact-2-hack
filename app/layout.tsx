@@ -34,9 +34,45 @@ const fuenteTexto = localFont({
   fallback: ["Segoe UI", "sans-serif"],
 });
 
+const DESCRIPCION_VISTA =
+  "Herramienta para el staff del hackathon Interact2Hack: tareas por turno y tablero de cumplimiento.";
+
+const IMAGEN_VISTA = {
+  url: "/opengraph-image.png",
+  width: 1200,
+  height: 630,
+  alt: "Interact2Hack, herramienta para el staff del hackathon",
+  type: "image/png",
+};
+
+const SITIO = "https://interact-2-hack.vercel.app";
+
+function baseDeMetadata(): URL {
+  if (process.env.VERCEL_ENV === "preview") {
+    const host = process.env.VERCEL_BRANCH_URL || process.env.VERCEL_URL;
+    if (host) return new URL(`https://${host}`);
+  }
+  return new URL(SITIO);
+}
+
 export const metadata: Metadata = {
+  metadataBase: baseDeMetadata(),
   title: "Interact2Hack",
   description: "Organización de staff del Interact2Hack",
+  openGraph: {
+    title: "Interact2Hack",
+    description: DESCRIPCION_VISTA,
+    url: "/",
+    type: "website",
+    locale: "es_EC",
+    images: [IMAGEN_VISTA],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Interact2Hack",
+    description: DESCRIPCION_VISTA,
+    images: [IMAGEN_VISTA],
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

@@ -3,9 +3,15 @@ import { NextResponse, type NextRequest } from "next/server";
 
 const RUTAS_PUBLICAS = ["/login", "/catalogo", "/recuperar", "/auth", "/revision"];
 const RUTAS_ADMIN = ["/tablero", "/tareas", "/estudiantes", "/usuarios", "/lugares"];
+const AGENTES_VISTA_PREVIA =
+  /LinkedInBot|facebookexternalhit|Facebot|Twitterbot|WhatsApp/i;
 
 function empiezaCon(pathname: string, base: string) {
   return pathname === base || pathname.startsWith(`${base}/`);
+}
+
+function esCrawlerDeVistaPrevia(request: NextRequest) {
+  return AGENTES_VISTA_PREVIA.test(request.headers.get("user-agent") ?? "");
 }
 
 function copiarCookies(origen: NextResponse, destino: NextResponse) {
@@ -18,6 +24,11 @@ function copiarCookies(origen: NextResponse, destino: NextResponse) {
 export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
   let respuesta = NextResponse.next({ request });
+
+  if (pathname === "/" && esCrawlerDeVistaPrevia(request)) {
+    return NextResponse.rewrite(new URL("/login", request.url));
+  }
+
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const anon = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
   if (!url || !anon) return respuesta;

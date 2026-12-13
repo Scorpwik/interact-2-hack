@@ -4,6 +4,15 @@ Todos los cambios importantes de Interact2Hack se documentan en este archivo.
 
 El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/). Los mensajes de commit siguen [Conventional Commits](https://www.conventionalcommits.org/es/v1.0.0/) en español (`feat`, `fix`, `docs`, `chore`, `test`, `ci`).
 
+## [1.2.0] - 2026-12-13
+
+Entrega final. El producto no cambia: el cliente lo aprobó el 2 de diciembre.
+
+### Añadido
+
+- Guion de la presentación en `docs/entrega-final.md`.
+- El README describe el harness de Cursor y enlaza el backlog, la deuda técnica y la nota del cliente. Esas piezas entran con los pull requests #48 a #53.
+
 ## [1.1.0] - 2026-12-02
 
 Estado actual en producción: correcciones de QA tras la prueba de aceptación y mejoras del panel de administración.

@@ -45,3 +45,18 @@ Wireframe: `docs/specs/14-ui-pantallas/wireframes/index.html`.
 Capturas de «Usuarios, estudiantes, perfil y completadas» en `/catalogo`: `docs/specs/14-ui-pantallas/capturas/390.png` y `1280.png`. Las rutas reales (`/usuarios`, `/estudiantes`, `/perfil`, `/completadas`) usan estas vistas y piden sesión.
 
 Comparación: el wireframe parte la pantalla en usuarios, ficha, perfil y completadas. En 390 px van en columna. En el marco de 1280 px el esquema las pone en dos columnas. La captura de 1280 px no: el catálogo sigue en una columna, con «Usuarios», la fila del super administrador («Fijo · no se puede eliminar») y el alta debajo. Las otras piezas de la sección quedan más abajo. «Sin tareas» del wireframe es el texto de R36 cuando `numTareas` es 0.
+
+## Tabla de archivos
+
+| Archivo | Papel |
+| --- | --- |
+| — | Esta spec no nombra una ruta de código. El detalle está en la sección 4. |
+
+## Resultados
+
+El paso está en `main` (`docs/plan/estado.md`). Pull request [#10](https://github.com/Scorpwik/interact-2-hack/pull/10). Lo que se comprobó entonces está en la sección 7.
+
+## Pendientes
+
+Ningún pendiente propio de esta spec. Los atajos del repo están en [`docs/deuda-tecnica.md`](../deuda-tecnica.md).
+

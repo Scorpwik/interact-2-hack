@@ -56,3 +56,19 @@ Página `/tareas/[id]/editar`: toma bloqueo, renueva cada 2 min, libera al guard
 
 - Dos sesiones de administrador: D-14.
 - lint, typecheck, test, build.
+
+## Tabla de archivos
+
+| Archivo | Papel |
+| --- | --- |
+| `lib/auth/` | Lo nombra esta spec |
+| `lib/tareas/edicion.ts` | Lo nombra esta spec |
+
+## Resultados
+
+El paso está en `main` (`docs/plan/estado.md`). Pull request [#20](https://github.com/Scorpwik/interact-2-hack/pull/20). Lo que se comprobó entonces está en la sección 7.
+
+## Pendientes
+
+R13 no se probó con dos administradores a la vez. El bloqueo está en el servidor. Ver [`docs/deuda-tecnica.md`](../deuda-tecnica.md).
+

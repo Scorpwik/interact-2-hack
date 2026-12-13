@@ -49,3 +49,20 @@ Las plantillas van embebidas en HTML (tablas, estilos en línea, radio 0, negro 
 ## 7. Cómo se verifica
 
 Desde login, «Recuperar contraseña», enviar, y abrir el HTML en la bandeja. Crear un usuario y ver el correo de bienvenida con el botón de entrar. lint, typecheck, test, build.
+
+## Tabla de archivos
+
+| Archivo | Papel |
+| --- | --- |
+| `lib/usuarios/plantillas-correo.ts` | Lo nombra esta spec |
+| `lib/usuarios/smtp.ts` | Lo nombra esta spec |
+| `lib/usuarios/remitente.ts` | Lo nombra esta spec |
+
+## Resultados
+
+El paso está en `main` (`docs/plan/estado.md`). Pull request [#34](https://github.com/Scorpwik/interact-2-hack/pull/34). Lo que se comprobó entonces está en la sección 7.
+
+## Pendientes
+
+El correo de bienvenida y el de recuperar contraseña salen solo si están las variables `RESEND_*` o `SMTP_*`. Sin eso la cuenta se crea y el aviso dice que el correo no salió. Ver [`docs/deuda-tecnica.md`](../deuda-tecnica.md).
+

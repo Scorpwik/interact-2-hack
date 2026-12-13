@@ -127,3 +127,19 @@ Al cargar, `diaRelativo` se suma a la fecha de hoy en `America/Guayaquil`. `venc
 ## 7. Cómo se verifica
 
 - Este archivo describe el formato. P21 comprueba que `datos-demo/demo.json` lo cumple. P29 comprueba que la carga usa `venceEnMinutos` y `minutosAtras` desde el instante en que corre.
+
+## Tabla de archivos
+
+| Archivo | Papel |
+| --- | --- |
+| `datos-demo/demo.json` | Lo nombra esta spec |
+| `scripts/cargar-demo.ts` | Lo nombra esta spec |
+
+## Resultados
+
+El paso está en `main` (`docs/plan/estado.md`). Pull request [#3](https://github.com/Scorpwik/interact-2-hack/pull/3). Lo que se comprobó entonces está en la sección 7.
+
+## Pendientes
+
+Ningún pendiente propio de esta spec. Los atajos del repo están en [`docs/deuda-tecnica.md`](../deuda-tecnica.md).
+

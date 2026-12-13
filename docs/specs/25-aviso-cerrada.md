@@ -45,3 +45,18 @@ Variables: `NEXT_PUBLIC_VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `VAPID_MAILTO`, 
 ## 7. Cómo se verifica
 
 Activar avisos. Tener una tarea que venza en las próximas 24 h a las 08:00 de Ecuador. lint, typecheck, test, build.
+
+## Tabla de archivos
+
+| Archivo | Papel |
+| --- | --- |
+| `public/sw.js` | Lo nombra esta spec |
+
+## Resultados
+
+El paso está en `main` (`docs/plan/estado.md`). Pull request [#35](https://github.com/Scorpwik/interact-2-hack/pull/35). Lo que se comprobó entonces está en la sección 7.
+
+## Pendientes
+
+El cron del plan Hobby avisa una vez al día, con una ventana de 24 h, no los 60 minutos de R14 dentro de la herramienta. Ver [`docs/deuda-tecnica.md`](../deuda-tecnica.md).
+

@@ -46,3 +46,19 @@ Los tres órdenes mantienen los grupos de R31. Dentro de cada grupo: `vencimient
 ## 7. Cómo se verifica
 
 Tablero en 390 y 1280 px: los tres órdenes y el filtro. Abrir una en ejecución y ver quién inició. Estudiantes sin tareas arriba. lint, typecheck, test, build.
+
+## Tabla de archivos
+
+| Archivo | Papel |
+| --- | --- |
+| `lib/ejecucion` | Lo nombra esta spec |
+| `app/(admin)/tablero/[id]` | Lo nombra esta spec |
+
+## Resultados
+
+El paso está en `main` (`docs/plan/estado.md`). Pull request [#25](https://github.com/Scorpwik/interact-2-hack/pull/25). Lo que se comprobó entonces está en la sección 7.
+
+## Pendientes
+
+Ningún pendiente propio de esta spec. Los atajos del repo están en [`docs/deuda-tecnica.md`](../deuda-tecnica.md).
+

@@ -47,3 +47,19 @@ Se engancha en `tablero-cliente.tsx` y en un cliente nuevo de `mis-tareas`.
 ## 7. Cómo se verifica
 
 Dos navegadores: marcar un paso y ver el tablero. Crear una tarea a 61 min y esperar el aviso. lint, typecheck, test, build.
+
+## Tabla de archivos
+
+| Archivo | Papel |
+| --- | --- |
+| `lib/tiempo-real/use-cambios.ts` | Lo nombra esta spec |
+| `lib/tiempo-real/use-aviso-por-vencer.ts` | Lo nombra esta spec |
+
+## Resultados
+
+El paso está en `main` (`docs/plan/estado.md`). Pull request [#24](https://github.com/Scorpwik/interact-2-hack/pull/24). Lo que se comprobó entonces está en la sección 7.
+
+## Pendientes
+
+Ningún pendiente propio de esta spec. Los atajos del repo están en [`docs/deuda-tecnica.md`](../deuda-tecnica.md).
+

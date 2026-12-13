@@ -71,3 +71,22 @@ Wireframe en gris, a 390 px y 1280 px: `docs/specs/03-ui-base/wireframes/index.h
 Capturas del catálogo, sección «Insignias de estado»: `docs/specs/03-ui-base/capturas/390.png` y `docs/specs/03-ui-base/capturas/1280.png`.
 
 Comparación: el wireframe junta los nombres de estado, tres botones, un aviso y un campo. En `/catalogo` eso está partido en «Insignias de estado», «Insignias de marca», «Botones», «Avisos» y «Campos». La captura usa los tokens de DESIGN.md (fondo oscuro, texto e ícono, radio 0). El wireframe no pinta el color de cada estado: eso lo fija DESIGN.md, no la estructura.
+
+## Tabla de archivos
+
+| Archivo | Papel |
+| --- | --- |
+| `app/globals.css` | Lo nombra esta spec |
+| `app/layout.tsx` | Lo nombra esta spec |
+| `components/ui-i2h/Insignia.tsx` | Lo nombra esta spec |
+| `app/catalogo/page.tsx` | Lo nombra esta spec |
+| `components/ui/sonner.tsx` | Lo nombra esta spec |
+
+## Resultados
+
+El paso está en `main` (`docs/plan/estado.md`). Pull request [#5](https://github.com/Scorpwik/interact-2-hack/pull/5). Lo que se comprobó entonces está en la sección 7.
+
+## Pendientes
+
+Ningún pendiente propio de esta spec. Los atajos del repo están en [`docs/deuda-tecnica.md`](../deuda-tecnica.md).
+

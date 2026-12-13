@@ -33,3 +33,20 @@ Enlazar el manifest en `app/layout.tsx` (Joshua). Lighthouse de instalabilidad q
 ## 7. Cómo se verifica
 
 - El manifest se sirve en `/manifest.webmanifest`. Pedir a Joshua las dos líneas del layout.
+
+## Tabla de archivos
+
+| Archivo | Papel |
+| --- | --- |
+| `app/layout.tsx` | Lo nombra esta spec |
+| `public/manifest.webmanifest` | Lo nombra esta spec |
+| `public/iconos/icono-192.png` | Lo nombra esta spec |
+
+## Resultados
+
+El paso está en `main` (`docs/plan/estado.md`). Pull request [#12](https://github.com/Scorpwik/interact-2-hack/pull/12). Lo que se comprobó entonces está en la sección 7.
+
+## Pendientes
+
+Ningún pendiente propio de esta spec. Los atajos del repo están en [`docs/deuda-tecnica.md`](../deuda-tecnica.md).
+

@@ -44,3 +44,18 @@ Wireframe: `docs/specs/12-ui-tablero/wireframes/index.html`.
 Capturas de «Tablero» en `/catalogo`: `docs/specs/12-ui-tablero/capturas/390.png` y `1280.png`. La ruta real `/tablero` usa esta vista y pide sesión.
 
 Comparación: el wireframe pone totales, un filtro y dos grupos. En el marco de 390 px van en columna. En el de 1280 px los dos grupos van lado a lado. La captura de `/catalogo` en 1280 px muestra el total («18 de 29»), el orden y el grupo «Por vencer» con su tarjeta, el nombre del estado en texto (R30) y el color del token. En esa captura la tarjeta ocupa la columna izquierda: el catálogo no parte el primer grupo en dos columnas dentro del alto de la foto. El wireframe no usa el color de cada estado.
+
+## Tabla de archivos
+
+| Archivo | Papel |
+| --- | --- |
+| — | Esta spec no nombra una ruta de código. El detalle está en la sección 4. |
+
+## Resultados
+
+El paso está en `main` (`docs/plan/estado.md`). Pull request [#21](https://github.com/Scorpwik/interact-2-hack/pull/21). Lo que se comprobó entonces está en la sección 7.
+
+## Pendientes
+
+Ningún pendiente propio de esta spec. Los atajos del repo están en [`docs/deuda-tecnica.md`](../deuda-tecnica.md).
+

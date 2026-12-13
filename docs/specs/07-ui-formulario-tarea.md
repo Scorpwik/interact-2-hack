@@ -66,3 +66,21 @@ Wireframe: `docs/specs/07-ui-formulario-tarea/wireframes/index.html`.
 Capturas de «Formulario de tarea» en `/catalogo`: `docs/specs/07-ui-formulario-tarea/capturas/390.png` y `1280.png`. La ruta real es `/tareas/nueva` y usa esta misma vista; pide sesión.
 
 Comparación: el wireframe apila nombre, descripción, vencimiento, lugar, un paso, responsables y Guardar / Cancelar. El catálogo muestra esos campos en el mismo orden. En 1280 px el formulario sigue en una columna, no en dos: el wireframe de escritorio también lo deja en un solo bloque. El calendario de hora es un control real; el wireframe solo reserva el campo.
+
+## Tabla de archivos
+
+| Archivo | Papel |
+| --- | --- |
+| `components/ui-i2h/EditorPasos.tsx` | Lo nombra esta spec |
+| `components/pantallas/FormularioTareaVista.tsx` | Lo nombra esta spec |
+| `app/catalogo/page.tsx` | Lo nombra esta spec |
+| `lib/tipos.ts` | Lo nombra esta spec |
+
+## Resultados
+
+El paso está en `main` (`docs/plan/estado.md`). Pull request [#14](https://github.com/Scorpwik/interact-2-hack/pull/14). Lo que se comprobó entonces está en la sección 7.
+
+## Pendientes
+
+Ningún pendiente propio de esta spec. Los atajos del repo están en [`docs/deuda-tecnica.md`](../deuda-tecnica.md).
+

@@ -51,3 +51,18 @@ Al eliminar: se rellenan `iniciada_por_nombre`, `completada_por_nombre` y `marca
 - Intentar borrar o cambiar la contraseña del super administrador: rechazado.
 - Eliminar un estudiante con tareas: R6.
 - lint, typecheck, test, build.
+
+## Tabla de archivos
+
+| Archivo | Papel |
+| --- | --- |
+| `lib/usuarios/acciones.ts` | Lo nombra esta spec |
+
+## Resultados
+
+El paso está en `main` (`docs/plan/estado.md`). Pull request [#22](https://github.com/Scorpwik/interact-2-hack/pull/22). Lo que se comprobó entonces está en la sección 7.
+
+## Pendientes
+
+Ningún pendiente propio de esta spec. Los atajos del repo están en [`docs/deuda-tecnica.md`](../deuda-tecnica.md).
+

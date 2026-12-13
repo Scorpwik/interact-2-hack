@@ -58,3 +58,11 @@ Archivos: `components/ui-i2h/EditorPasos.tsx`, `SelectorResponsables.tsx`, `Casi
 
 - `/catalogo`: formulario vacío, con errores y en modo editar, en 390 y 1280 px, con teclado.
 - `npm run lint && npm run typecheck && npm test && npm run build`.
+
+## 8. Pantallas
+
+Wireframe: `docs/specs/07-ui-formulario-tarea/wireframes/index.html`.
+
+Capturas de «Formulario de tarea» en `/catalogo`: `docs/specs/07-ui-formulario-tarea/capturas/390.png` y `1280.png`. La ruta real es `/tareas/nueva` y usa esta misma vista; pide sesión.
+
+Comparación: el wireframe apila nombre, descripción, vencimiento, lugar, un paso, responsables y Guardar / Cancelar. El catálogo muestra esos campos en el mismo orden. En 1280 px el formulario sigue en una columna, no en dos: el wireframe de escritorio también lo deja en un solo bloque. El calendario de hora es un control real; el wireframe solo reserva el campo.

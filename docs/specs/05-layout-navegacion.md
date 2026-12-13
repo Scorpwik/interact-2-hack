@@ -46,3 +46,11 @@ Activo: texto blanco y punto lima. Inactivo: blanco 64 %. Ícono lucide 24 px. �
 
 - `/catalogo` en 360, 390 y 1280 px, con teclado e interruptor de sin conexión.
 - lint, typecheck, test, build.
+
+## 8. Pantallas
+
+Wireframe: `docs/specs/05-layout-navegacion/wireframes/index.html`.
+
+Capturas de la ruta real `/login`: `docs/specs/05-layout-navegacion/capturas/login-390.png` y `login-1280.png`. La banda y las barras, en el catálogo («Navegación y sin conexión»): `nav-390.png` y `nav-1280.png`.
+
+Comparación: el wireframe apila la banda «Sin conexión», el bloque de correo y contraseña, y la barra inferior. `/login` muestra ese bloque de entrar, con la marca y los tokens de DESIGN.md, sin la banda (la banda aparece al perder la red). En 390 px y en 1280 px el formulario sigue en una columna, como el bloque único del wireframe. La barra inferior del catálogo lleva Mis tareas, Completadas y Perfil, que es el pie del wireframe.

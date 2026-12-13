@@ -33,3 +33,11 @@ Props de `01-contratos-ui.md`. Los pasos marcados se listan como conservados [SU
 ## 7. Cómo se verifica
 
 - `/catalogo` en 390 y 1280 px con teclado. lint, typecheck, build.
+
+## 8. Pantallas
+
+Wireframe: `docs/specs/28-ui-reasignacion-historial/wireframes/index.html`.
+
+Capturas de «Reasignación e historial» en `/catalogo`: `docs/specs/28-ui-reasignacion-historial/capturas/390.png` y `1280.png`. La ruta real `/tareas/[id]/reasignar` usa esta vista y pide sesión.
+
+Comparación: el wireframe tiene la hora nueva, los responsables, el aviso de que los pasos se conservan (R25) y una lista de historial. En 390 px van en columna. En el marco de 1280 px el esquema pone el formulario y el historial lado a lado. La captura no: en 1280 px el historial va arriba («Ana Torres · Inició la tarea») y debajo el formulario, con «Se conservan los pasos ya marcados» y la hora nueva. Es una sola columna de contenido.

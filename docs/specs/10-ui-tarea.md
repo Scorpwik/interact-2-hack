@@ -39,3 +39,11 @@ Props según `01-contratos-ui.md`. `BarraProgreso` muestra «N de M pasos». El 
 
 - `/catalogo` en 360, 390 y 1280 px, teclado y reducir movimiento.
 - lint, typecheck, test, build.
+
+## 8. Pantallas
+
+Wireframe: `docs/specs/10-ui-tarea/wireframes/index.html`.
+
+Capturas de «Tarjetas, checklist y deslizar» en `/catalogo`: `docs/specs/10-ui-tarea/capturas/390.png` y `1280.png`. La ruta real `/tarea/[id]` usa esta vista y pide sesión.
+
+Comparación: el wireframe tiene la tarjeta (nombre, estado, lugar), dos pasos y la pista «Deslizar para completar». El catálogo muestra la tarjeta, el checklist y el deslizador. La pista real es el deslizador de DESIGN.md (56 px); el wireframe solo marca el lugar. En 390 px va en una columna. En 1280 px la tarjeta no se parte en dos columnas.

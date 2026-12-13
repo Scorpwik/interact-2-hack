@@ -85,3 +85,11 @@ Tuteo, sin signos de exclamación.
 1. `/catalogo`, 390 y 1280 px, teclado: foco lima en campo, enviar y activar.
 2. Los tres estados de cada pieza visibles sin datos reales.
 3. No existe `/recuperar`.
+
+## 8. Pantallas
+
+Wireframe: `docs/specs/29-ui-recuperar-avisos/wireframes/index.html`.
+
+Capturas de «Recuperar contraseña y permiso de avisos» en `/catalogo`: `docs/specs/29-ui-recuperar-avisos/capturas/390.png` y `1280.png`. La ruta `/recuperar` se agregó después de esta spec y usa la misma vista.
+
+Comparación: el wireframe tiene el correo con «Enviar enlace» y el bloque «Activar avisos». La captura de 1280 px muestra recuperar contraseña centrado, con el texto de la sección 6 y el botón «Enviar enlace». El bloque de avisos queda más abajo, fuera de la foto. En 390 px también van en columna. El esquema ancho los pone lado a lado; la pantalla los apila. El punto 3 de arriba quedó viejo: `/recuperar` sí existe.

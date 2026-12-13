@@ -33,6 +33,14 @@ Cada paso de `docs/plan/PLAN.md` tiene una spec que **se escribe antes de progra
 | `24-correo.md` | P25 | Joshua |
 | `25-aviso-cerrada.md` | P26 | Joshua |
 | `26-could.md` | P27–P28 | Raymond (CO1) y Joshua (CO2) |
+| `30-harness.md` | Entrega final | Raymond |
+| `31-backlog.md` | Entrega final | Raymond |
+| `32-cliente-prd.md` | Entrega final | Raymond |
+| `33-deuda-tecnica.md` | Entrega final | Raymond |
+| `34-wireframes-capturas.md` | Entrega final | Raymond |
+| `35-cierre-specs.md` | Entrega final | Raymond |
+
+Las specs 30 a 33 viven en sus pull requests (#48 a #51) hasta que entren a `main`.
 
 ## Plantilla
 
@@ -65,4 +73,15 @@ Lista de casos concretos (entrada → resultado esperado), incluidos los errores
 
 ## 7. Cómo se verifica
 Pasos concretos, con usuario, pantalla y resultado. Incluye los criterios D-## que aplican.
+
+## 8. Tabla de archivos
+| Archivo | Papel |
+| --- | --- |
+| `ruta` | Qué hace en este paso |
+
+## 9. Resultados
+Qué se comprobó al mergear, con el pull request.
+
+## 10. Pendientes
+Lo que quedó, con enlace a `docs/deuda-tecnica.md` si aplica. Si no queda nada: «ninguno».
 ```

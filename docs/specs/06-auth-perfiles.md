@@ -72,3 +72,22 @@ Comprobado el 28 de noviembre de 2026 contra el proyecto enlazado:
 - Un estudiante de prueba entra, lee solo su perfil y se borró al terminar.
 - `npm run crear-super-admin` la segunda vez responde «El super administrador ya existe.» En `perfiles` queda una fila de administrador y ninguna de estudiante.
 - Sin sesión, `/` va a `/login`. Un estudiante en una ruta de administrador va a `/mis-tareas` (proxy).
+
+## Tabla de archivos
+
+| Archivo | Papel |
+| --- | --- |
+| `lib/auth/sesion.ts` | Lo nombra esta spec |
+| `lib/auth/acciones.ts` | Lo nombra esta spec |
+| `app/(auth)/login/page.tsx` | Lo nombra esta spec |
+| `app/page.tsx` | Lo nombra esta spec |
+| `scripts/crear-super-admin.ts` | Lo nombra esta spec |
+
+## Resultados
+
+El paso está en `main` (`docs/plan/estado.md`). Pull request [#4](https://github.com/Scorpwik/interact-2-hack/pull/4). Lo que se comprobó entonces está en la sección 7.
+
+## Pendientes
+
+Ningún pendiente propio de esta spec. Los atajos del repo están en [`docs/deuda-tecnica.md`](../deuda-tecnica.md).
+

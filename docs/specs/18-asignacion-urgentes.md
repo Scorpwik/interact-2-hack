@@ -61,3 +61,26 @@ Reasignar: solo si el estado es `vencida`; `nuevaHora` obligatoria y posterior a
 - Crear o editar con urgente: todos los estudiantes aparecen como responsables.
 - Reasignar una vencida en `/tareas/[id]/reasignar` con hora nueva: estado recalculado, pasos iguales.
 - lint, typecheck, test, build.
+
+## Tabla de archivos
+
+| Archivo | Papel |
+| --- | --- |
+| `app/(admin)/tareas/nueva/actions.ts` | Lo nombra esta spec |
+| `lib/tareas` | Lo nombra esta spec |
+| `lib/asignacion/disponibilidad.ts` | Lo nombra esta spec |
+| `lib/asignacion/servidor.ts` | Lo nombra esta spec |
+| `lib/asignacion/acciones.ts` | Lo nombra esta spec |
+| `lib/tareas/acciones.ts` | Lo nombra esta spec |
+| `lib/tareas/edicion.ts` | Lo nombra esta spec |
+| `supabase/migrations/20261130180000_asignacion.sql` | Lo nombra esta spec |
+| `app/(admin)/tareas/[id]/reasignar/**` | Lo nombra esta spec |
+
+## Resultados
+
+El paso está en `main` (`docs/plan/estado.md`). Pull request [#23](https://github.com/Scorpwik/interact-2-hack/pull/23). Lo que se comprobó entonces está en la sección 7.
+
+## Pendientes
+
+Ningún pendiente propio de esta spec. Los atajos del repo están en [`docs/deuda-tecnica.md`](../deuda-tecnica.md).
+

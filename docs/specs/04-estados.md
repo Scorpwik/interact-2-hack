@@ -110,3 +110,19 @@ El caso 2 es Sin asignar con pasos marcados (R6). El 6 es el borde de 60 min. El
 | 11 | completada | completada (`completada_en` no nulo, aunque la hora no haya llegado) |
 
 La vista aún no está aplicada en el proyecto de Supabase: esta comparación es de reglas, no una consulta ejecutada. Cuando P1 se enlace, estos cinco casos se vuelven a correr en SQL. `por_vencer` de la vista usa el mismo corte de 60 minutos (casos 6 y 7).
+
+## Tabla de archivos
+
+| Archivo | Papel |
+| --- | --- |
+| `lib/estados.ts` | Lo nombra esta spec |
+| `lib/tiempo.ts` | Lo nombra esta spec |
+
+## Resultados
+
+El paso está en `main` (`docs/plan/estado.md`). Pull request [#2](https://github.com/Scorpwik/interact-2-hack/pull/2). Lo que se comprobó entonces está en la sección 7.
+
+## Pendientes
+
+Ningún pendiente propio de esta spec. Los atajos del repo están en [`docs/deuda-tecnica.md`](../deuda-tecnica.md).
+

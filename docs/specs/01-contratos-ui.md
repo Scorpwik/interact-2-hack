@@ -120,3 +120,22 @@ Un administrador también puede ser responsable y ejecutar tareas (R8, D-S-07): 
 - `lib/tipos.ts` coincide con el bloque de tipos de esta spec.
 - `npm run lint`, `npm run typecheck`, `npm test` y `npm run build` pasan.
 - La página provisional (`app/page.tsx`) no usa estos tipos todavía: no hay funciones de usuario en P0.
+
+## Tabla de archivos
+
+| Archivo | Papel |
+| --- | --- |
+| `lib/tipos.ts` | Lo nombra esta spec |
+| `lib/estados.ts` | Lo nombra esta spec |
+| `lib/tiempo.ts` | Lo nombra esta spec |
+| `components/**` | Lo nombra esta spec |
+| `app/page.tsx` | Lo nombra esta spec |
+
+## Resultados
+
+El paso está en `main` (`docs/plan/estado.md`). Pull request [#1](https://github.com/Scorpwik/interact-2-hack/pull/1). Lo que se comprobó entonces está en la sección 7.
+
+## Pendientes
+
+Ningún pendiente propio de esta spec. Los atajos del repo están en [`docs/deuda-tecnica.md`](../deuda-tecnica.md).
+

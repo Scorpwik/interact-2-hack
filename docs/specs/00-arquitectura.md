@@ -99,3 +99,51 @@ La service role no se importa desde un componente de cliente. El acceso de una p
 - El repo no contiene claves: `.env.example` tiene nombres y el correo provisional, sin secretos.
 - `lib/supabase/admin.ts` importa `server-only`.
 - Joshua confirma que el proyecto de Supabase es nuevo y que las tres claves están en `.env.local` y en Vercel, sin pegarlas aquí.
+
+## Tabla de archivos
+
+| Archivo | Papel |
+| --- | --- |
+| `lib/**` | Lo nombra esta spec |
+| `app/layout.tsx` | Lo nombra esta spec |
+| `app/globals.css` | Lo nombra esta spec |
+| `app/fuentes/` | Lo nombra esta spec |
+| `lib/tipos.ts` | Lo nombra esta spec |
+| `components/ui/` | Lo nombra esta spec |
+| `supabase/**` | Lo nombra esta spec |
+| `lib/supabase/**` | Lo nombra esta spec |
+| `lib/estados.ts` | Lo nombra esta spec |
+| `lib/tiempo.ts` | Lo nombra esta spec |
+| `lib/auth/` | Lo nombra esta spec |
+| `lib/tareas/` | Lo nombra esta spec |
+| `lib/ejecucion/` | Lo nombra esta spec |
+| `lib/tablero/` | Lo nombra esta spec |
+| `lib/usuarios/` | Lo nombra esta spec |
+| `lib/asignacion/` | Lo nombra esta spec |
+| `lib/tiempo-real/` | Lo nombra esta spec |
+| `lib/notificaciones/` | Lo nombra esta spec |
+| `lib/__tests__/` | Lo nombra esta spec |
+| `app/page.tsx` | Lo nombra esta spec |
+| `app/(auth)/` | Lo nombra esta spec |
+| `app/(admin)/` | Lo nombra esta spec |
+| `app/(estudiante)/` | Lo nombra esta spec |
+| `app/perfil/` | Lo nombra esta spec |
+| `app/api/` | Lo nombra esta spec |
+| `components/ui-i2h/` | Lo nombra esta spec |
+| `components/layout/` | Lo nombra esta spec |
+| `components/pantallas/` | Lo nombra esta spec |
+| `app/catalogo/` | Lo nombra esta spec |
+| `public/manifest.webmanifest` | Lo nombra esta spec |
+| `public/iconos/` | Lo nombra esta spec |
+| `lib/supabase/cliente.ts` | Lo nombra esta spec |
+| `lib/supabase/servidor.ts` | Lo nombra esta spec |
+| `lib/supabase/admin.ts` | Lo nombra esta spec |
+
+## Resultados
+
+El paso está en `main` (`docs/plan/estado.md`). Pull request [#3](https://github.com/Scorpwik/interact-2-hack/pull/3). Lo que se comprobó entonces está en la sección 7.
+
+## Pendientes
+
+Ningún pendiente propio de esta spec. Los atajos del repo están en [`docs/deuda-tecnica.md`](../deuda-tecnica.md).
+

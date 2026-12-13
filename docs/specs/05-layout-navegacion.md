@@ -54,3 +54,19 @@ Wireframe: `docs/specs/05-layout-navegacion/wireframes/index.html`.
 Capturas de la ruta real `/login`: `docs/specs/05-layout-navegacion/capturas/login-390.png` y `login-1280.png`. La banda y las barras, en el catálogo («Navegación y sin conexión»): `nav-390.png` y `nav-1280.png`.
 
 Comparación: el wireframe apila la banda «Sin conexión», el bloque de correo y contraseña, y la barra inferior. `/login` muestra ese bloque de entrar, con la marca y los tokens de DESIGN.md, sin la banda (la banda aparece al perder la red). En 390 px y en 1280 px el formulario sigue en una columna, como el bloque único del wireframe. La barra inferior del catálogo lleva Mis tareas, Completadas y Perfil, que es el pie del wireframe.
+
+## Tabla de archivos
+
+| Archivo | Papel |
+| --- | --- |
+| `app/(auth)/login` | Lo nombra esta spec |
+| `app/(auth)/login/page.tsx` | Lo nombra esta spec |
+
+## Resultados
+
+El paso está en `main` (`docs/plan/estado.md`). Pull request [#7](https://github.com/Scorpwik/interact-2-hack/pull/7). Lo que se comprobó entonces está en la sección 7.
+
+## Pendientes
+
+Ningún pendiente propio de esta spec. Los atajos del repo están en [`docs/deuda-tecnica.md`](../deuda-tecnica.md).
+

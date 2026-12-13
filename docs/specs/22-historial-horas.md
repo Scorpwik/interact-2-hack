@@ -38,3 +38,18 @@ Horas restantes: suma, en Ecuador, de los minutos de cada bloque de hoy que aún
 ## 7. Cómo se verifica
 
 Abrir un estudiante del panel y ver completadas. En el panel, el texto «Le quedan …». lint, typecheck, test, build.
+
+## Tabla de archivos
+
+| Archivo | Papel |
+| --- | --- |
+| — | Esta spec no nombra una ruta de código. El detalle está en la sección 4. |
+
+## Resultados
+
+El paso está en `main` (`docs/plan/estado.md`). Pull request [#26](https://github.com/Scorpwik/interact-2-hack/pull/26). Lo que se comprobó entonces está en la sección 7.
+
+## Pendientes
+
+Ningún pendiente propio de esta spec. Los atajos del repo están en [`docs/deuda-tecnica.md`](../deuda-tecnica.md).
+

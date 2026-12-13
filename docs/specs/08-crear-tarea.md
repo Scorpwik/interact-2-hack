@@ -94,3 +94,27 @@ Opciones del selector: perfiles con `rol = estudiante`, ordenados por nombre. `d
 - Administrador: sin responsables → insignia «Sin asignar».
 - Estudiante: `/tareas` redirige; la acción responde «No puedes crear tareas.»
 - `npm run lint`, `npm run typecheck`, `npm test`, `npm run build`.
+
+## Tabla de archivos
+
+| Archivo | Papel |
+| --- | --- |
+| `lib/estados.ts` | Lo nombra esta spec |
+| `lib/tareas/**` | Lo nombra esta spec |
+| `app/(admin)/tareas/**` | Lo nombra esta spec |
+| `lib/tareas/validacion.ts` | Lo nombra esta spec |
+| `lib/tareas/consultas.ts` | Lo nombra esta spec |
+| `app/(admin)/tareas/nueva/actions.ts` | Lo nombra esta spec |
+| `app/(admin)/tareas/nueva/page.tsx` | Lo nombra esta spec |
+| `app/(admin)/tareas/page.tsx` | Lo nombra esta spec |
+| `app/(admin)/tareas/layout.tsx` | Lo nombra esta spec |
+| `app/layout.tsx` | Lo nombra esta spec |
+
+## Resultados
+
+El paso está en `main` (`docs/plan/estado.md`). Pull request [#16](https://github.com/Scorpwik/interact-2-hack/pull/16). Lo que se comprobó entonces está en la sección 7.
+
+## Pendientes
+
+Ningún pendiente propio de esta spec. Los atajos del repo están en [`docs/deuda-tecnica.md`](../deuda-tecnica.md).
+

@@ -92,3 +92,23 @@ Tarjeta señal: la primera con marca `por_vencer` o estado `en_ejecucion`, una s
 - Completar con todo listo: Completada y aparece en `/completadas`.
 - Sin conexión en las herramientas del navegador: no se marca.
 - `npm run lint`, `npm run typecheck`, `npm test`, `npm run build`.
+
+## Tabla de archivos
+
+| Archivo | Papel |
+| --- | --- |
+| `supabase/migrations/<fecha>_ejecucion.sql` | Lo nombra esta spec |
+| `lib/ejecucion/consultas.ts` | Lo nombra esta spec |
+| `lib/ejecucion/acciones.ts` | Lo nombra esta spec |
+| `app/(estudiante)/mis-tareas/` | Lo nombra esta spec |
+| `app/(estudiante)/tarea/[id]/` | Lo nombra esta spec |
+| `app/(estudiante)/completadas/` | Lo nombra esta spec |
+
+## Resultados
+
+El paso está en `main` (`docs/plan/estado.md`). Pull request [#17](https://github.com/Scorpwik/interact-2-hack/pull/17). Lo que se comprobó entonces está en la sección 7.
+
+## Pendientes
+
+Ningún pendiente propio de esta spec. Los atajos del repo están en [`docs/deuda-tecnica.md`](../deuda-tecnica.md).
+

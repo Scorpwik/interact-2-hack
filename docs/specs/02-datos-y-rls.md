@@ -206,3 +206,18 @@ Probado el 27 de noviembre de 2026 en el proyecto `jsrhnqsmxlxtgyrqxhke`, con `s
 - El administrador lee la tarea ajena (1 fila) y crea una tarea.
 - Borrar al super administrador y cambiarle el rol fallan con «No se puede borrar ni cambiar el perfil del super administrador.» Un segundo `es_super_admin` falla con `23505` en `perfiles_un_super_admin`.
 - `tareas_vista` con seis filas: sin_asignar, pendiente, en_ejecucion, vencida y completada, todas con `por_vencer = false`; a 60 min exactos, pendiente y `por_vencer = true`.
+
+## Tabla de archivos
+
+| Archivo | Papel |
+| --- | --- |
+| `supabase/migrations/20261128045500_revocar_privilegios.sql` | Quita privilegios de más en `pasos` y `observaciones`. El resto del esquema está en la sección 4. |
+
+## Resultados
+
+El paso está en `main` (`docs/plan/estado.md`). Pull request [#3](https://github.com/Scorpwik/interact-2-hack/pull/3). Lo que se comprobó entonces está en la sección 7.
+
+## Pendientes
+
+El estudiante puede leer el correo del compañero si consulta la fila, porque RLS no esconde columnas. Las pruebas de RLS contra Postgres no corren en `npm test`. Ver [`docs/deuda-tecnica.md`](../deuda-tecnica.md).
+

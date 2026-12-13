@@ -33,3 +33,18 @@ Dos tareas en «Sala 3» y una en «Teatro» → dos grupos, Teatro y Sala 3 en 
 ### 7. Cómo se verifica
 
 Tablero → Por lugar. lint, typecheck, test, build.
+
+## Tabla de archivos
+
+| Archivo | Papel |
+| --- | --- |
+| — | Esta spec no nombra una ruta de código. El detalle está en la sección 4. |
+
+## Resultados
+
+El paso está en `main` (`docs/plan/estado.md`). Pull request [#33](https://github.com/Scorpwik/interact-2-hack/pull/33). Lo que se comprobó entonces está en la sección 7.
+
+## Pendientes
+
+CO1 (porcentaje además de «3 de 5») no se construyó. CO2 sí. Ver [`docs/deuda-tecnica.md`](../deuda-tecnica.md).
+

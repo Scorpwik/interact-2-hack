@@ -63,3 +63,24 @@ Totales por **estado** (R11), no por grupo: una pendiente por vencer suma en `pe
 - Totales: completadas / total y cuentas por estado.
 - `?porVencer=1` oculta el resto.
 - Vitest de agrupación. `npm run lint`, `typecheck`, `test`, `build`.
+
+## Tabla de archivos
+
+| Archivo | Papel |
+| --- | --- |
+| `lib/estados.ts` | Lo nombra esta spec |
+| `lib/tablero/agrupar.ts` | Lo nombra esta spec |
+| `lib/__tests__/tablero.test.ts` | Lo nombra esta spec |
+| `lib/tablero/consultas.ts` | Lo nombra esta spec |
+| `app/(admin)/tablero/page.tsx` | Lo nombra esta spec |
+| `app/(admin)/tablero/tablero-cliente.tsx` | Lo nombra esta spec |
+| `lib/tipos.ts` | Lo nombra esta spec |
+
+## Resultados
+
+El paso está en `main` (`docs/plan/estado.md`). Pull request [#18](https://github.com/Scorpwik/interact-2-hack/pull/18). Lo que se comprobó entonces está en la sección 7.
+
+## Pendientes
+
+Ningún pendiente propio de esta spec. Los atajos del repo están en [`docs/deuda-tecnica.md`](../deuda-tecnica.md).
+

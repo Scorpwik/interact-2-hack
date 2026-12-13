@@ -1,0 +1,33 @@
+# M07 · Lista de tareas del estudiante
+
+## Historia
+
+Como estudiante, quiero ver en el celular lo que me toca y lo urgente, con lo que ya terminé en otro apartado, para no buscar entre tareas de otras personas.
+
+## Reglas
+
+R34, R35, D-S-10. El orden por cercanía al vencimiento es [SUPUESTO S-47].
+
+## Criterios
+
+### Solo las suyas y las urgentes
+
+**DADO** un estudiante con tareas asignadas y otras que no son suyas  
+**CUANDO** abre «Mis tareas»  
+**ENTONCES** ve las suyas y las urgentes, y ninguna más (R35, D-S-10).
+
+### Lo que vence primero
+
+**DADO** esa lista  
+**CUANDO** se ordena  
+**ENTONCES** va por cercanía al vencimiento (R35, S-47).
+
+### Completadas aparte
+
+**DADO** tareas que esa persona ya completó  
+**CUANDO** abre el apartado de completadas  
+**ENTONCES** las ve ahí, no mezcladas con las abiertas (R34, D-S-34).
+
+## Dónde está
+
+Specs `11-ejecucion.md` y `14-ui-pantallas.md`. Pull requests [#10](https://github.com/Scorpwik/interact-2-hack/pull/10) y [#17](https://github.com/Scorpwik/interact-2-hack/pull/17).

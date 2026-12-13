@@ -13,31 +13,24 @@ export function IndicadorCumplimiento({
   const [cifra, setCifra] = useState(0);
 
   useEffect(() => {
+    let marco = 0;
     const reducir = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reducir) {
-      setCifra(pct);
-      return;
-    }
-
     const raw = getComputedStyle(document.documentElement)
       .getPropertyValue("--mov-barrido")
       .trim();
     const duracion = Number.parseFloat(raw) || 0;
-    if (duracion <= 0) {
-      setCifra(pct);
-      return;
+
+    if (reducir || duracion <= 0) {
+      marco = requestAnimationFrame(() => setCifra(pct));
+      return () => cancelAnimationFrame(marco);
     }
 
-    setCifra(0);
-    let marco = 0;
     const inicio = performance.now();
     const tick = (ahora: number) => {
       const t = Math.min(1, (ahora - inicio) / duracion);
       const eased = 1 - (1 - t) ** 3;
       setCifra(Math.round(pct * eased));
-      if (t < 1) {
-        marco = requestAnimationFrame(tick);
-      }
+      if (t < 1) marco = requestAnimationFrame(tick);
     };
     marco = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(marco);

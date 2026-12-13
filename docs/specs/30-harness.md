@@ -22,7 +22,7 @@ Dejar por escrito el flujo que el equipo ya usa en Cursor: la siguiente spec, la
 - No hay `CLAUDE.md` ni `.claude/`: el equipo no usó Claude Code. El harness es `AGENTS.md` más `.cursor/` y `.agents/`.
 - No hay `.mcp.json`: no se conectó el tablero de Trello. El avance está en `docs/plan/estado.md`.
 - No se editan las skills de `.agents/` (se actualizan con `npx skills update`).
-- No se toca código de la aplicación.
+- No se toca código de la aplicación, salvo un arreglo mínimo para que `npm run lint` pase: en `main` ya fallaba `components/ui-i2h/IndicadorCumplimiento.tsx` (`react-hooks/set-state-in-effect`). El archivo es de esta carpeta (`components/ui-i2h/`). Queda un aviso en `lib/ejecucion/motivo.ts` (`_observacion` sin usar): es de Joshua y este paso no lo edita.
 
 ## 4. Diseño técnico
 

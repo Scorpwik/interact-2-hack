@@ -26,6 +26,24 @@ Herramienta de organización de staff del hackathon Interact2Hack. Resuelve qui�
 - **Joshua Lozada:** datos, reglas de negocio y servidor (Supabase, Vercel, autenticación y acciones).
 - **Raymond Portilla:** interfaz y diseño (DESIGN.md, componentes, pantallas, PWA), datos de demo, README de uso y prueba de aceptación.
 
+El guion de la presentación del 14 de diciembre está en [docs/entrega-final.md](docs/entrega-final.md).
+
+## Cómo está armado el repo
+
+El cliente aprobó la herramienta el 2 de diciembre y no pidió cambios nuevos. Lo que se suma para la entrega final es documentación y el harness, en estos pull requests: #48 a #53.
+
+| Pieza | Dónde |
+| --- | --- |
+| Harness | `AGENTS.md`, skills en `.cursor/skills/` y `.agents/skills/`, hooks en `.cursor/hooks.json` |
+| Diseño | `DESIGN.md` |
+| Reglas | `docs/prd/PRD.md` |
+| Specs | `docs/specs/` |
+| Historias | `docs/backlog/` |
+| Lo que dijo el cliente | `docs/cliente/demo-2-dic.md` |
+| Atajos | `docs/deuda-tecnica.md` |
+
+Las cuentas de revisión no van en el repo. Se crean en la app y las credenciales se entregan por D2L.
+
 ## Stack
 
 Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, Supabase (Auth, Postgres y `@supabase/ssr`), Zod, Vitest y Vercel. Correos de bienvenida y recuperación con Resend o SMTP.

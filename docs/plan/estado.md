@@ -92,3 +92,19 @@ Cada paso tiene un responsable fijo y una ronda (PLAN.md, sección 4), así que 
 - Ronda 17 · **P29** · Carga de demo, producción y congelación · Joshua · `chore/cierre` — hecho
 
 - Ronda 18 · **P30** · Prueba de aceptación en celular y computadora · Raymond · `docs/prueba-demo` — hecho
+
+### Fase 5 · Entrega final
+
+- **E30** · Harness en Cursor · Raymond · `spec/30-harness` · PR #48 — en revisión
+
+- **E31** · Backlog M01 a M15 · Raymond · `spec/31-backlog` · PR #49 — en revisión
+
+- **E32** · Cliente y PRD 8.5 · Raymond · `spec/32-cliente-prd` · PR #50 — en revisión
+
+- **E33** · Deuda técnica · Raymond · `spec/33-deuda-tecnica` · PR #51 — en revisión
+
+- **E34** · Wireframes y capturas · Raymond · `spec/34-wireframes-capturas` · PR #52 — en revisión
+
+- **E35** · Cierre de specs · Raymond · `spec/35-cierre-specs` · PR #53 — en revisión
+
+- **E36** · Guion, README y changelog · Raymond · `spec/36-entrega-final` — hecho

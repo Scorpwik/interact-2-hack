@@ -63,3 +63,11 @@ Textos exactos de estado: Sin asignar, Pendiente, En ejecución, Vencida, Comple
 - Recorrer con Tab: foco lima en botones, campos y casillas (D-05); alto mínimo 48 px (D-06).
 - Sin scroll horizontal en 360 px (D-15). Radio 0 salvo el punto lima (D-07).
 - `npm run lint`, `npm run typecheck`, `npm test` y `npm run build`.
+
+## 8. Pantallas
+
+Wireframe en gris, a 390 px y 1280 px: `docs/specs/03-ui-base/wireframes/index.html`.
+
+Capturas del catálogo, sección «Insignias de estado»: `docs/specs/03-ui-base/capturas/390.png` y `docs/specs/03-ui-base/capturas/1280.png`.
+
+Comparación: el wireframe junta los nombres de estado, tres botones, un aviso y un campo. En `/catalogo` eso está partido en «Insignias de estado», «Insignias de marca», «Botones», «Avisos» y «Campos». La captura usa los tokens de DESIGN.md (fondo oscuro, texto e ícono, radio 0). El wireframe no pinta el color de cada estado: eso lo fija DESIGN.md, no la estructura.

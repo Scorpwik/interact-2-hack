@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "hooks": {
+    "afterFileEdit": [
+      {
+        "command": ".cursor/hooks/formato.sh"
+      }
+    ],
+    "stop": [
+      {
+        "command": ".cursor/hooks/cierre.sh",
+        "loop_limit": 1
+      }
+    ]
+  }
+}

@@ -1,13 +1,13 @@
 # AGENTS.md — harness de desarrollo · Interact2Hack
 
-Este archivo es el harness para los agentes de Cursor (y para cualquier persona) que programen la herramienta de organización de staff del Interact2Hack. **Léelo entero antes de cada tarea.** Equipo: Joshua Lozada y Raymond Portilla. Entrega: Avance 3, miércoles 2 de diciembre de 2026.
+Este archivo es el harness para los agentes de Cursor (y para cualquier persona) que programen la herramienta de organización de staff del Interact2Hack. **Léelo entero antes de cada tarea.** Equipo: Joshua Lozada y Raymond Portilla. Entrega final: lunes 14 de diciembre de 2026.
 
 ## 1. Qué leer siempre, en este orden
 
 1. **`docs/plan/PLAN.md`**: el paso que te toca, con su rama, sus carpetas, sus dependencias y sus criterios de aceptación.
 2. **`docs/specs/`**: la spec del paso (se escribe **antes** de programar) y las specs de las que depende. Siempre: `00-arquitectura.md` y `01-contratos-ui.md`.
 3. **`docs/prd/PRD.md`**: las reglas de negocio (R1–R37), el alcance (M1–M15, SH1–SH6, CO1–CO2, W1–W4) y los supuestos (S-xx).
-4. **`DESIGN.md`**: tokens, componentes, accesibilidad, reglas para el agente (sección 8) y criterios D-01 a D-20 (sección 9).
+4. **`DESIGN.md`**: léelo antes de cualquier tarea visual (componente, pantalla o estilo). Tokens, componentes, accesibilidad, reglas para el agente (sección 8) y criterios D-01 a D-20 (sección 9). Sin leerlo no se toca la interfaz.
 5. Como referencia visual: `docs/diseno/bocetos.html` y `docs/diseno/brand-board.html`. **Si algo no coincide, manda DESIGN.md.**
 6. **`docs/plan/skills.md`**: qué skills de Cursor usa cada paso. El prompt de cada paso ya las nombra; ábrelas solo cuando hagan falta.
 
@@ -16,7 +16,7 @@ Orden de autoridad ante una contradicción: **PRD** (qué hace) › **DESIGN.md*
 ## 2. Reglas que no se rompen
 
 1. **No inventes requisitos.** Todo comportamiento sale de una regla del PRD (R#) o de un Must/Should (M#/SH#). Lo que el PRD no define se marca **[SUPUESTO]** en la spec, citando la R# o la S-xx más cercana, y se deja lo más simple posible. Las decisiones técnicas (tablas, rutas, librerías) van en las specs, no en el PRD.
-2. **Sigue DESIGN.md al pie de la letra.** Solo tokens (`var(--…)` o las clases de Tailwind mapeadas a tokens), radio 0, nombres exactos de estados y marcas, estado siempre con texto + ícono, áreas táctiles de 48 px (56 px en filas de checklist y en el deslizador), foco lima visible, sin modo claro, español en «tú» y sin signos de exclamación. Repasa la sección 8 de DESIGN.md antes de entregar.
+2. **Sigue DESIGN.md al pie de la letra.** Antes de cualquier tarea visual, léelo (sección 8 incluida). Solo tokens (`var(--…)` o las clases de Tailwind mapeadas a tokens), radio 0, nombres exactos de estados y marcas, estado siempre con texto + ícono, áreas táctiles de 48 px (56 px en filas de checklist y en el deslizador), foco lima visible, sin modo claro, español en «tú» y sin signos de exclamación.
 3. **Una rama por paso del plan.** Nunca se trabaja en `main`. El nombre de la rama es el que dice el plan.
 4. **Toca solo las carpetas de tu paso.** Cada paso del plan lista sus archivos. Si necesitas cambiar un archivo de otro paso o de otra persona, **no lo edites**: escribe en el PR qué necesitas y avísale a su dueño.
 5. **Commits convencionales, en español** y en el orden que dice el plan: `tipo(ámbito): descripción en minúscula, sin punto final`. Tipos: `feat`, `fix`, `docs`, `test`, `refactor`, `style`, `chore`, `ci`. Un commit = un cambio que compila.
@@ -102,12 +102,19 @@ Además:
 
 ## 8. Skills de Cursor
 
-Las skills del proyecto están en el repo y Cursor las carga solo: `.agents/skills/` (`web-design-guidelines`, `accessibility`, `frontend-design`, `ux-writing`, `supabase-postgres-best-practices`, con versión fijada en `skills-lock.json`) y `.cursor/skills/` (`mobile-first-responsive`, `ui-design-critique`, adaptadas a este proyecto). Impeccable se instala en cada máquina. Lista, fuentes, licencias e instalación: **`docs/plan/skills.md`**.
+Las skills del proyecto están en el repo y Cursor las carga solo: `.agents/skills/` (`web-design-guidelines`, `accessibility`, `frontend-design`, `ux-writing`, `supabase-postgres-best-practices`, con versión fijada en `skills-lock.json`) y `.cursor/skills/` (`mobile-first-responsive` y `ui-design-critique`, adaptadas a este proyecto; `siguiente-spec` y `revision-adversarial`, del flujo de la entrega). Impeccable se instala en cada máquina. Lista, fuentes, licencias e instalación: **`docs/plan/skills.md`**.
 
 - Una skill **recomienda**; el PRD y DESIGN.md **deciden**. Si una skill propone otra paleta, otra fuente, esquinas redondeadas o un requisito nuevo, no se aplica.
 - Impeccable: solo `/impeccable critique`, `/impeccable audit` y `npx impeccable detect`. **Nunca** `/impeccable init` ni `/impeccable document`.
-- No se agregan skills, packs de agentes ni servidores MCP sin acordarlo (presupuesto de contexto del Kit Inicial Web). Las skills del repo no se editan a mano: se actualizan con `npx skills update` en una rama `chore/skills-…`.
+- No se agregan skills, packs de agentes ni servidores MCP sin acordarlo (presupuesto de contexto del Kit Inicial Web). Las skills de `.agents/` no se editan a mano: se actualizan con `npx skills update` en una rama `chore/skills-…`.
 - Hábitos del Kit: un objetivo por prompt, diffs mínimos, no leer ni imprimir `.env*`, `getUser()`/`getClaims()` en vez de solo `getSession()`, nunca `select('*')`.
+
+El flujo de la entrega final vive en Cursor, no en Claude Code. No hay `CLAUDE.md` ni `.claude/`.
+
+- **`/siguiente-spec`** (`.cursor/skills/siguiente-spec/`): toma el siguiente paso pendiente, crea la rama y escribe la spec con la plantilla de `docs/specs/README.md` antes de programar.
+- **`revision-adversarial`** (`.cursor/skills/revision-adversarial/`): revisa el diff contra el PRD, DESIGN.md y la spec. Es el revisor: solo informa, no edita. El informe se pega en el PR.
+- **Hooks** (`.cursor/hooks.json`): al editar un archivo de código, `formato.sh` corre `eslint --fix`. Al parar, `cierre.sh` recuerda la revisión adversarial y `npm run lint && npm run typecheck && npm test && npm run build`, una sola vez.
+- No hay `.mcp.json`. El tablero del curso es `docs/plan/estado.md`, no Trello.
 
 <!-- BEGIN:nextjs-agent-rules -->
 

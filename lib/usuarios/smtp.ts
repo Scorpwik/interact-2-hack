@@ -1,7 +1,29 @@
+import fs from "node:fs/promises";
 import net from "node:net";
+import path from "node:path";
 import tls from "node:tls";
 
 import { cabeceraRemitente } from "@/lib/usuarios/remitente";
+
+const CID_LOGO = "logo-interact2hack";
+let logoBase64Cache: string | null | undefined;
+
+async function leerLogoBase64(): Promise<string | null> {
+  if (logoBase64Cache !== undefined) return logoBase64Cache;
+  try {
+    const archivo = await fs.readFile(
+      path.join(process.cwd(), "public", "marca", "logo-interact2hack.png"),
+    );
+    logoBase64Cache = archivo.toString("base64");
+  } catch {
+    logoBase64Cache = null;
+  }
+  return logoBase64Cache;
+}
+
+function dividirBase64(valor: string): string {
+  return valor.match(/.{1,76}/g)?.join("\r\n") ?? valor;
+}
 
 type SocketLectura = net.Socket;
 
@@ -53,9 +75,17 @@ function citar(contenido: string): string {
     .join("\r\n");
 }
 
-function cuerpo(desde: string, para: string, asunto: string, texto: string, html?: string): string {
+function cuerpo(
+  desde: string,
+  para: string,
+  asunto: string,
+  texto: string,
+  html?: string,
+  logoBase64?: string | null,
+): string {
   const asuntoCodificado = `=?UTF-8?B?${Buffer.from(asunto, "utf8").toString("base64")}?=`;
-  const frontera = "senal-de-turno";
+  const fronteraAlt = "alt-interact2hack";
+  const fronteraRel = "rel-interact2hack";
   const cabecera = [
     `From: ${desde}`,
     `To: ${para}`,
@@ -71,21 +101,46 @@ function cuerpo(desde: string, para: string, asunto: string, texto: string, html
       citar(texto),
     ].join("\r\n");
   }
-  return [
-    ...cabecera,
-    `Content-Type: multipart/alternative; boundary="${frontera}"`,
-    "",
-    `--${frontera}`,
+
+  const partesAlternativas = [
+    `--${fronteraAlt}`,
     "Content-Type: text/plain; charset=utf-8",
     "Content-Transfer-Encoding: 8bit",
     "",
     citar(texto),
-    `--${frontera}`,
+    `--${fronteraAlt}`,
     "Content-Type: text/html; charset=utf-8",
     "Content-Transfer-Encoding: 8bit",
     "",
     citar(html),
-    `--${frontera}--`,
+    `--${fronteraAlt}--`,
+  ];
+
+  if (!logoBase64 || !html.includes(`cid:${CID_LOGO}`)) {
+    return [
+      ...cabecera,
+      `Content-Type: multipart/alternative; boundary="${fronteraAlt}"`,
+      "",
+      ...partesAlternativas,
+    ].join("\r\n");
+  }
+
+  return [
+    ...cabecera,
+    `Content-Type: multipart/related; boundary="${fronteraRel}"`,
+    "",
+    `--${fronteraRel}`,
+    `Content-Type: multipart/alternative; boundary="${fronteraAlt}"`,
+    "",
+    ...partesAlternativas,
+    `--${fronteraRel}`,
+    'Content-Type: image/png; name="logo-interact2hack.png"',
+    "Content-Transfer-Encoding: base64",
+    `Content-ID: <${CID_LOGO}>`,
+    'Content-Disposition: inline; filename="logo-interact2hack.png"',
+    "",
+    dividirBase64(logoBase64),
+    `--${fronteraRel}--`,
   ].join("\r\n");
 }
 
@@ -127,9 +182,14 @@ async function porSmtp(datos: {
     await orden(canal, Buffer.from(clave, "utf8").toString("base64"));
     await orden(canal, `MAIL FROM:<${desde.match(/<([^>]+)>/)?.[1] ?? desde}>`);
     await orden(canal, `RCPT TO:<${datos.para}>`);
+    const logoBase64 = datos.html?.includes(`cid:${CID_LOGO}`)
+      ? await leerLogoBase64()
+      : null;
     await orden(canal, "DATA");
     const espera = leerRespuesta(canal);
-    canal.write(`${cuerpo(desde, datos.para, datos.asunto, datos.texto, datos.html)}\r\n.\r\n`);
+    canal.write(
+      `${cuerpo(desde, datos.para, datos.asunto, datos.texto, datos.html, logoBase64)}\r\n.\r\n`,
+    );
     await espera;
     await orden(canal, "QUIT");
     canal.end();
@@ -148,6 +208,9 @@ async function porResend(datos: {
 }): Promise<boolean> {
   const clave = process.env.RESEND_API_KEY;
   if (!clave) return false;
+  const logoBase64 = datos.html?.includes(`cid:${CID_LOGO}`)
+    ? await leerLogoBase64()
+    : null;
   const respuesta = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: {
@@ -160,6 +223,17 @@ async function porResend(datos: {
       subject: datos.asunto,
       text: datos.texto,
       html: datos.html,
+      ...(logoBase64
+        ? {
+            attachments: [
+              {
+                filename: "logo-interact2hack.png",
+                content: logoBase64,
+                content_id: CID_LOGO,
+              },
+            ],
+          }
+        : {}),
     }),
   });
   if (!respuesta.ok) throw new Error("No se pudo enviar el correo.");

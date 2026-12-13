@@ -18,10 +18,16 @@ export function escaparHtml(valor: string): string {
 function boton(href: string, etiqueta: string): string {
   const seguro = escaparHtml(href);
   return `
-    <table role="presentation" cellpadding="0" cellspacing="0" border="0">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:0;">
       <tr>
-        <td bgcolor="${MORADO}" style="background:${MORADO};">
-          <a href="${seguro}" style="display:inline-block;min-height:48px;padding:16px 24px;font-family:'Segoe UI',Arial,sans-serif;font-size:15px;font-weight:600;line-height:16px;color:${TINTA};text-decoration:none;">${escaparHtml(etiqueta)}</a>
+        <td align="center">
+          <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:0 auto;">
+            <tr>
+              <td align="center" bgcolor="${MORADO}" style="background:${MORADO};">
+                <a href="${seguro}" style="display:inline-block;padding:14px 24px;font-family:'Segoe UI',Arial,sans-serif;font-size:15px;font-weight:600;line-height:20px;color:${TINTA};text-decoration:none;text-align:center;">${escaparHtml(etiqueta)}</a>
+              </td>
+            </tr>
+          </table>
         </td>
       </tr>
     </table>`;
@@ -29,13 +35,9 @@ function boton(href: string, etiqueta: string): string {
 
 function envoltura(datos: {
   preencabezado: string;
-  kicker: string;
   titulo: string;
-  origen: string;
   cuerpo: string;
 }): string {
-  const origen = datos.origen.replace(/\/$/, "");
-  const logo = `${origen}/marca/logo-interact2hack.png`;
   return `<!DOCTYPE html>
 <html lang="es">
 <head>
@@ -50,10 +52,15 @@ function envoltura(datos: {
       <td align="center" style="padding:32px 16px;">
         <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:560px;background:${SUPERFICIE};border:2px solid ${BORDE};">
           <tr>
-            <td style="padding:24px 24px 8px 24px;border-bottom:2px solid ${MORADO};">
-              <img src="${escaparHtml(logo)}" alt="Interact2Hack" width="180" style="display:block;width:180px;height:auto;border:0;">
-              <p style="margin:16px 0 0 0;font-family:'Segoe UI',Arial,sans-serif;font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:${MORADO};">${escaparHtml(datos.kicker)}</p>
-              <h1 style="margin:8px 0 0 0;font-family:'Arial Narrow',Arial,sans-serif;font-size:28px;line-height:1.1;font-weight:900;text-transform:uppercase;color:${BLANCO};">${escaparHtml(datos.titulo)}</h1>
+            <td style="padding:24px 24px 16px 24px;border-bottom:2px solid ${MORADO};">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                <tr>
+                  <td align="center">
+                    <img src="cid:logo-interact2hack" alt="Interact2Hack" width="180" style="display:block;margin:0 auto;width:180px;height:auto;border:0;">
+                  </td>
+                </tr>
+              </table>
+              <h1 style="margin:16px 0 0 0;font-family:'Arial Narrow',Arial,sans-serif;font-size:28px;line-height:1.1;font-weight:900;text-transform:uppercase;color:${BLANCO};">${escaparHtml(datos.titulo)}</h1>
             </td>
           </tr>
           <tr>
@@ -63,7 +70,7 @@ function envoltura(datos: {
           </tr>
           <tr>
             <td style="padding:0 24px 24px 24px;font-family:'Segoe UI',Arial,sans-serif;font-size:13px;line-height:1.4;color:${TEXTO_SUAVE};">
-              Señal de Turno · staff del Interact2Hack
+              Interact2Hack · Staff del evento
             </td>
           </tr>
         </table>
@@ -97,12 +104,10 @@ export function plantillaBienvenida(datos: {
   ].join("\n");
   const html = envoltura({
     preencabezado: "Ya tienes cuenta. Entra con tu correo y tu contraseña.",
-    kicker: "Señal de Turno",
     titulo: "Ya tienes cuenta",
-    origen,
     cuerpo: `
-      <p style="margin:0 0 16px 0;">Hola ${escaparHtml(nombre)}.</p>
-      <p style="margin:0 0 16px 0;">Un administrador te registró en Señal de Turno. Entra con estos datos:</p>
+      <p style="margin:0 0 16px 0;">Hola, ${escaparHtml(nombre)}!</p>
+      <p style="margin:0 0 16px 0;">Un administrador te registró en Interact2Hack. Entra con estos datos:</p>
       <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 24px 0;border:2px solid ${BORDE};">
         <tr>
           <td style="padding:16px;">
@@ -113,7 +118,7 @@ export function plantillaBienvenida(datos: {
           </td>
         </tr>
       </table>
-      ${boton(entrada, "Entrar a Señal de Turno")}
+      ${boton(entrada, "Entrar a Interact2Hack")}
       <p style="margin:24px 0 0 0;color:${TEXTO_SUAVE};font-size:13px;">Si quieres otra contraseña, cámbiala desde tu perfil.</p>
       <p style="margin:8px 0 0 0;color:${TEXTO_SUAVE};font-size:13px;">Si el botón no abre, copia esto: ${escaparHtml(entrada)}</p>
     `,
@@ -123,12 +128,11 @@ export function plantillaBienvenida(datos: {
 
 export function plantillaRecuperacion(datos: {
   enlace: string;
-  origen: string;
+  origen?: string;
 }): { asunto: string; texto: string; html: string } {
-  const origen = datos.origen.replace(/\/$/, "");
-  const asunto = "Recuperar contraseña · Señal de Turno";
+  const asunto = "Recuperar contraseña · Interact2Hack";
   const texto = [
-    "Pediste recuperar el acceso a Señal de Turno.",
+    "Pediste recuperar el acceso a Interact2Hack.",
     "",
     "Abre este enlace para elegir una contraseña nueva:",
     datos.enlace,
@@ -136,10 +140,8 @@ export function plantillaRecuperacion(datos: {
     "Si no pediste esto, ignora el correo. El enlace vence.",
   ].join("\n");
   const html = envoltura({
-    preencabezado: "Elige una contraseña nueva para Señal de Turno.",
-    kicker: "Señal de Turno",
+    preencabezado: "Elige una contraseña nueva para Interact2Hack.",
     titulo: "Elige una contraseña nueva",
-    origen,
     cuerpo: `
       <p style="margin:0 0 16px 0;">Pediste recuperar el acceso. El botón abre la herramienta para escribir la contraseña nueva.</p>
       ${boton(datos.enlace, "Elegir contraseña nueva")}

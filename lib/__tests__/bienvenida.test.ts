@@ -20,10 +20,11 @@ describe("textoBienvenida", () => {
     expect(mensaje.texto).toContain("Contraseña: clave-demo");
     expect(mensaje.texto).toContain("http://localhost:3000/login");
     expect(mensaje.texto).not.toContain("!");
-    expect(mensaje.html).toContain("Entrar a Señal de Turno");
+    expect(mensaje.html).toContain("Entrar a Interact2Hack");
+    expect(mensaje.html).not.toContain("Señal de Turno");
     expect(mensaje.html).toContain("http://localhost:3000/login");
     expect(mensaje.html).toContain("Ya tienes cuenta");
-    expect(mensaje.html).toContain("/marca/logo-interact2hack.png");
+    expect(mensaje.html).toContain("cid:logo-interact2hack");
     expect(mensaje.html).not.toContain("¡");
   });
 
@@ -46,7 +47,9 @@ describe("plantillaRecuperacion", () => {
       enlace: "https://example.com/recuperar?token=abc",
       origen: "http://localhost:3000",
     });
-    expect(mensaje.asunto).toBe("Recuperar contraseña · Señal de Turno");
+    expect(mensaje.asunto).toBe("Recuperar contraseña · Interact2Hack");
+    expect(mensaje.texto).not.toContain("Señal de Turno");
+    expect(mensaje.html).not.toContain("Señal de Turno");
     expect(mensaje.texto).toContain("https://example.com/recuperar?token=abc");
     expect(mensaje.html).toContain("Elegir contraseña nueva");
     expect(mensaje.html).toContain("https://example.com/recuperar?token=abc");

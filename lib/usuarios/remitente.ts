@@ -1,5 +1,5 @@
 /**
- * Remitente de los correos de Señal de Turno.
+ * Remitente de los correos de Interact2Hack.
  * Cambia estos dos valores para el nombre y el correo que ve quien recibe el mensaje.
  * Resend, sin dominio propio, solo acepta onboarding@resend.dev.
  */

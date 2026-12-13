@@ -18,6 +18,7 @@ export const CargandoTablero = crear("tablero");
 export const CargandoLista = crear("usuarios");
 export const CargandoUsuarios = crear("usuarios");
 export const CargandoEstudiantes = crear("estudiantes");
+export const CargandoLugares = crear("lugares");
 export const CargandoTarjetas = crear("tareas");
 export const CargandoTareas = crear("tareas");
 export const CargandoCompletadas = crear("completadas");

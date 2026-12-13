@@ -5,6 +5,7 @@ export type FormaCarga =
   | "lista"
   | "usuarios"
   | "estudiantes"
+  | "lugares"
   | "formulario"
   | "formulario-tarea"
   | "formulario-usuario"
@@ -32,6 +33,7 @@ export function formaDeRuta(ruta: string): FormaCarga {
   if (ruta.startsWith("/usuarios")) return "usuarios";
   if (ruta.startsWith("/estudiantes/")) return "completadas";
   if (ruta.startsWith("/estudiantes")) return "estudiantes";
+  if (ruta.startsWith("/lugares")) return "lugares";
   if (ruta.startsWith("/mis-tareas")) return "mis-tareas";
   if (ruta.startsWith("/completadas")) return "completadas";
   if (ruta.startsWith("/perfil")) return "perfil";
@@ -93,22 +95,22 @@ function Accion({
 function EsqueletoTarjetaTarea() {
   return (
     <div className="flex min-w-0 flex-col border-2 border-borde bg-superficie p-esp-4">
-      <div className="flex flex-col items-start gap-esp-2">
+      <div className="flex flex-wrap items-start justify-between gap-esp-3">
         <span
           className="inline-flex h-[calc(var(--esp-2)+var(--esp-4))] min-w-esp-9 border-2 border-borde-control"
           aria-hidden
         />
-        <Bloque className="h-esp-5 w-1/3" />
+        <Bloque className="ml-auto h-esp-5 w-esp-9 shrink-0" />
       </div>
-      <Bloque className="mt-esp-3 h-esp-4 w-3/4" />
+      <Bloque className="mt-esp-2 h-esp-4 w-3/4 md:mt-esp-3" />
       <Bloque className="mt-esp-1 h-esp-2 w-1/3" />
-      <Bloque className="mt-esp-3 h-esp-2 w-1/4" />
+      <Bloque className="mt-esp-2 h-esp-2 w-1/4 md:mt-esp-3" />
       <div
         className="mt-esp-1 w-full bg-borde"
         style={{ height: "var(--alto-pista-progreso, 6px)" }}
         aria-hidden
       />
-      <Bloque className="mt-esp-3 h-esp-2 w-1/5" />
+      <Bloque className="mt-esp-2 h-esp-2 w-1/3 md:mt-esp-3" />
     </div>
   );
 }
@@ -127,7 +129,7 @@ function RejillaTarjetas({ cantidad }: { cantidad: number }) {
 
 function ListaTarjetas({ cantidad }: { cantidad: number }) {
   return (
-    <ul className="flex flex-col gap-esp-4">
+    <ul className="flex flex-col gap-esp-5">
       {Array.from({ length: cantidad }, (_, indice) => (
         <li key={indice} className="min-w-0">
           <EsqueletoTarjetaTarea />
@@ -200,16 +202,17 @@ function EsqueletoMisTareas() {
       <div className="bg-accion p-esp-4 md:p-esp-5">
         <Bloque className="h-esp-2 w-1/4 bg-superficie" />
         <Bloque className="mt-esp-2 h-esp-8 w-1/3 bg-superficie" />
-        <Bloque className="mt-esp-3 h-esp-4 w-2/3 bg-superficie" />
+        <Bloque className="mt-esp-2 h-esp-4 w-2/3 bg-superficie md:mt-esp-3" />
         <Bloque className="mt-esp-1 h-esp-2 w-1/4 bg-superficie" />
         <div
-          className="mt-esp-3 w-full bg-superficie"
+          className="mt-esp-2 w-full bg-superficie md:mt-esp-3"
           style={{ height: "var(--alto-pista-progreso, 6px)" }}
           aria-hidden
         />
       </div>
       <ListaTarjetas cantidad={3} />
-      <section className="flex flex-col gap-esp-4">
+      <section className="flex flex-col gap-esp-4 border-t-4 border-t-accion pt-esp-4">
+        <Bloque className="h-esp-2 w-1/5" />
         <Seccion />
         <ListaTarjetas cantidad={1} />
       </section>
@@ -238,51 +241,114 @@ function EsqueletoCompletadas() {
   );
 }
 
+function EsqueletoPestanasPersonas({
+  activa,
+}: {
+  activa: "usuarios" | "estudiantes";
+}) {
+  return (
+    <nav aria-hidden="true" className="flex flex-wrap gap-esp-2">
+      {(["usuarios", "estudiantes"] as const).map((pestana) => {
+        const esActiva = pestana === activa;
+        return (
+          <span
+            key={pestana}
+            className={`inline-flex min-h-esp-7 w-esp-10 items-center justify-between gap-esp-2 border-2 px-esp-3 ${esActiva ? "border-accion" : "border-borde-control"}`}
+          >
+            <Bloque className="h-esp-2 flex-1" />
+            {esActiva ? (
+              <span
+                className="size-esp-2 shrink-0 bg-activo"
+                style={{ borderRadius: "var(--radio-circulo)" }}
+              />
+            ) : null}
+          </span>
+        );
+      })}
+    </nav>
+  );
+}
+
 function EsqueletoUsuarios() {
   return (
-    <div className="flex flex-col gap-esp-4">
-      <div className="flex flex-wrap items-center justify-between gap-esp-3">
+    <div className="mx-auto w-full max-w-3xl">
+      <div className="flex flex-col gap-esp-4">
         <Titulo />
-        <Accion variante="primario" />
-      </div>
-      {Array.from({ length: 4 }, (_, indice) => (
-        <article
-          key={indice}
-          className="flex min-w-0 flex-col gap-esp-2 border-b border-borde py-esp-4 md:flex-row md:items-center md:justify-between"
-        >
-          <div className="flex min-w-0 flex-1 flex-col gap-esp-1">
-            <Bloque className="h-esp-4 w-1/3" />
-            <Bloque className="h-esp-2 w-1/2" />
-            <Bloque className="h-esp-2 w-1/5" />
-          </div>
-          {indice === 0 ? (
-            <Bloque className="h-esp-2 w-1/4" />
-          ) : (
-            <div className="flex flex-wrap gap-esp-2">
-              <Accion variante="secundario" ancho="w-1/5" />
-              <Accion variante="secundario" ancho="w-1/4" />
-              <Accion variante="peligro" ancho="w-1/5" />
+        <EsqueletoPestanasPersonas activa="usuarios" />
+        <div className="flex flex-wrap items-center justify-between gap-esp-3">
+          <Seccion />
+          <Accion variante="primario" />
+        </div>
+        {Array.from({ length: 4 }, (_, indice) => (
+          <article
+            key={indice}
+            className="flex min-w-0 flex-col gap-esp-2 border-b border-borde py-esp-4 md:flex-row md:items-center md:justify-between"
+          >
+            <div className="flex min-w-0 flex-1 flex-col gap-esp-1">
+              <Bloque className="h-esp-4 w-1/3" />
+              <Bloque className="h-esp-2 w-1/2" />
+              <Bloque className="h-esp-2 w-1/5" />
+              {indice === 0 ? <Bloque className="h-esp-2 w-1/4" /> : null}
             </div>
-          )}
-        </article>
-      ))}
+            {indice === 0 ? null : (
+              <div className="flex flex-wrap gap-esp-2">
+                <Accion variante="secundario" ancho="w-esp-9" />
+                <Accion variante="secundario" ancho="w-esp-10" />
+                <Accion variante="peligro" ancho="w-esp-9" />
+              </div>
+            )}
+          </article>
+        ))}
+      </div>
     </div>
   );
 }
 
 function EsqueletoEstudiantes() {
   return (
+    <div className="mx-auto w-full max-w-3xl">
+      <div className="flex flex-col gap-esp-4">
+        <Titulo />
+        <EsqueletoPestanasPersonas activa="estudiantes" />
+        <Seccion />
+        {Array.from({ length: 4 }, (_, indice) => (
+          <article
+            key={indice}
+            className="flex min-h-esp-7 min-w-0 flex-col gap-esp-1 border-b border-borde py-esp-4"
+          >
+            <Bloque className="h-esp-4 w-1/3" />
+            <Bloque className="h-esp-2 w-1/5" />
+            <Bloque className="h-esp-2 w-1/2" />
+            <Bloque className="h-esp-2 w-1/4" />
+          </article>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function EsqueletoLugares() {
+  return (
     <div className="flex flex-col gap-esp-4">
       <Titulo />
+      <Bloque className="h-esp-3 w-2/3 max-w-lg" />
+      <div className="flex max-w-lg flex-col gap-esp-3">
+        <CampoHueco />
+        <div className="flex flex-wrap gap-esp-2">
+          <Accion variante="primario" ancho="w-esp-10" />
+        </div>
+      </div>
+      <Seccion />
       {Array.from({ length: 4 }, (_, indice) => (
         <article
           key={indice}
-          className="flex min-h-esp-7 min-w-0 flex-col gap-esp-1 border-b border-borde py-esp-4"
+          className="flex min-w-0 flex-col gap-esp-2 border-b border-borde py-esp-4 md:flex-row md:items-center md:justify-between"
         >
           <Bloque className="h-esp-4 w-1/3" />
-          <Bloque className="h-esp-2 w-1/5" />
-          <Bloque className="h-esp-2 w-1/2" />
-          <Bloque className="h-esp-2 w-1/4" />
+          <div className="flex flex-wrap gap-esp-2">
+            <Accion variante="secundario" ancho="w-esp-9" />
+            <Accion variante="peligro" ancho="w-esp-9" />
+          </div>
         </article>
       ))}
     </div>
@@ -360,23 +426,36 @@ function EsqueletoFormularioUsuario() {
 
 function EsqueletoDetalle({ admin }: { admin?: boolean }) {
   return (
-    <article className="flex w-full min-w-0 flex-col gap-esp-5">
-      <div className="flex flex-wrap gap-esp-2">
-        <span
-          className="inline-flex h-[calc(var(--esp-2)+var(--esp-4))] w-1/5 border-2 border-borde-control"
-          aria-hidden
-        />
-        <span
-          className="inline-flex h-[calc(var(--esp-2)+var(--esp-4))] w-1/6 border-2 border-borde-control"
-          aria-hidden
-        />
-      </div>
-      <Bloque className="h-esp-5 w-1/3" />
-      <Bloque className="h-esp-6 w-2/3" />
-      <Bloque className="h-esp-2 w-1/4" />
-      <Bloque className="h-esp-3 w-full" />
-      <section>
-        <Bloque className="mb-esp-2 h-esp-5 w-1/5" />
+    <article className="flex w-full min-w-0 flex-col gap-esp-5 pb-esp-4">
+      <header className="flex flex-col gap-esp-3 border-2 border-borde bg-superficie p-esp-4">
+        <div className="flex flex-wrap items-start justify-between gap-esp-3">
+          <div className="flex min-w-0 flex-wrap gap-esp-2">
+            <span
+              className="inline-flex h-[calc(var(--esp-2)+var(--esp-4))] w-esp-10 border-2 border-borde-control"
+              aria-hidden
+            />
+            <span
+              className="inline-flex h-[calc(var(--esp-2)+var(--esp-4))] w-esp-9 border-2 border-borde-control"
+              aria-hidden
+            />
+          </div>
+          <Bloque className="ml-auto h-esp-5 w-esp-9 shrink-0" />
+        </div>
+        <Bloque className="h-esp-6 w-2/3" />
+        <Bloque className="h-esp-2 w-1/4" />
+        <div className="border-t border-borde pt-esp-3">
+          <Bloque className="h-esp-3 w-full" />
+        </div>
+      </header>
+
+      <section className="border-2 border-borde border-t-4 border-t-accion bg-superficie">
+        <div className="flex flex-col gap-esp-2 px-esp-4 pt-esp-4 pb-esp-3">
+          <Bloque className="h-esp-2 w-1/6" />
+          <div className="flex items-end justify-between gap-esp-3">
+            <Seccion />
+            <Bloque className="h-esp-5 w-esp-7" />
+          </div>
+        </div>
         {Array.from({ length: 5 }, (_, indice) => (
           <div
             key={indice}
@@ -387,18 +466,39 @@ function EsqueletoDetalle({ admin }: { admin?: boolean }) {
           </div>
         ))}
       </section>
-      <section>
-        <Bloque className="mb-esp-2 h-esp-5 w-1/4" />
-        <Bloque className="h-esp-3 w-1/2" />
-        <Bloque className="mt-esp-2 h-esp-3 w-2/5" />
+
+      <section className="flex flex-col gap-esp-4 border-t-4 border-t-accion pt-esp-4">
+        <div className="flex flex-col gap-esp-2">
+          <Bloque className="h-esp-2 w-1/6" />
+          <Seccion />
+        </div>
+        <ul className="flex flex-col gap-esp-3">
+          {Array.from({ length: 2 }, (_, indice) => (
+            <li
+              key={indice}
+              className="min-w-0 border border-borde border-l-4 border-l-exito bg-superficie/80 px-esp-4 py-esp-3"
+            >
+              <Bloque className="h-esp-5 w-1/2" />
+              <Bloque className="mt-esp-2 h-esp-3 w-1/3" />
+            </li>
+          ))}
+        </ul>
       </section>
-      <CampoHueco alto="min-h-esp-9" />
-      <div
-        className="relative h-[length:var(--alto-paso)] overflow-hidden border-2 border-borde-control"
-        aria-hidden
-      >
-        <span className="absolute top-1/2 left-0 size-esp-7 -translate-y-1/2 bg-accion" />
+
+      <section className="flex flex-col gap-esp-3 border-2 border-borde border-t-4 border-t-accion bg-superficie p-esp-4">
+        <Bloque className="h-esp-2 w-1/6" />
+        <CampoHueco alto="min-h-esp-9" />
+      </section>
+
+      <div className="pt-esp-3">
+        <div
+          className="relative h-[length:var(--alto-paso)] overflow-hidden border-2 border-borde-control"
+          aria-hidden
+        >
+          <span className="absolute top-1/2 left-0 size-esp-7 -translate-y-1/2 bg-accion" />
+        </div>
       </div>
+
       {admin ? (
         <>
           <div className="flex flex-wrap gap-esp-3">
@@ -422,16 +522,18 @@ function EsqueletoDetalle({ admin }: { admin?: boolean }) {
 
 function EsqueletoPerfil() {
   return (
-    <div className="flex flex-col gap-esp-5">
-      <Titulo />
-      <Bloque className="h-esp-3 w-1/3" />
-      <Bloque className="h-esp-2 w-1/2" />
-      <Bloque className="h-esp-2 w-1/4" />
-      <div className="flex flex-col gap-esp-4">
-        <Seccion />
-        <CampoHueco />
-        <CampoHueco />
-        <Accion variante="primario" />
+    <div className="mx-auto w-full max-w-3xl">
+      <div className="flex flex-col gap-esp-5">
+        <Titulo />
+        <Bloque className="h-esp-3 w-1/3" />
+        <Bloque className="h-esp-2 w-1/2" />
+        <Bloque className="h-esp-2 w-1/4" />
+        <div className="flex flex-col gap-esp-4">
+          <Seccion />
+          <CampoHueco />
+          <CampoHueco />
+          <Accion variante="primario" ancho="w-full" />
+        </div>
       </div>
     </div>
   );
@@ -497,6 +599,7 @@ export function EstadoCargando({
       {resuelta === "completadas" ? <EsqueletoCompletadas /> : null}
       {resuelta === "usuarios" ? <EsqueletoUsuarios /> : null}
       {resuelta === "estudiantes" ? <EsqueletoEstudiantes /> : null}
+      {resuelta === "lugares" ? <EsqueletoLugares /> : null}
       {resuelta === "formulario-tarea" ? <EsqueletoFormularioTarea /> : null}
       {resuelta === "formulario-usuario" ? <EsqueletoFormularioUsuario /> : null}
       {resuelta === "detalle" ? <EsqueletoDetalle /> : null}

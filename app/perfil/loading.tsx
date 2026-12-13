@@ -1,1 +1,5 @@
-export { CargandoPerfil as default } from "@/components/ui-i2h/CargandoRuta";
+import { EsqueletoMarco } from "@/components/layout/EsqueletoMarco";
+
+export default function CargandoPerfilPagina() {
+  return <EsqueletoMarco forma="perfil" />;
+}

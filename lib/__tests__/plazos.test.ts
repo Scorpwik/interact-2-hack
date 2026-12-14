@@ -231,3 +231,15 @@ describe("msHastaSiguienteCambio", () => {
     expect(espera).toBe(1500);
   });
 });
+
+describe("orden dentro de Pendientes", () => {
+  it("pone primero la tarea en ejecución aunque haya urgentes o venza después", () => {
+    const tareas = [
+      tarjeta("urg", "2026-12-02T18:00:00.000Z", { paraTodos: true }),
+      tarjeta("pen", "2026-12-02T18:30:00.000Z"),
+      tarjeta("ej", "2026-12-02T19:00:00.000Z", { estado: "en_ejecucion", pasosMarcados: 1 }),
+    ];
+    const pendientes = seccionarTareasAbiertas(tareas, AHORA).find((s) => s.clave === "pendiente");
+    expect(pendientes?.tareas.map((t) => t.id)).toEqual(["ej", "urg", "pen"]);
+  });
+});

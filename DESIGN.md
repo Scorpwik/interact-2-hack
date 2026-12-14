@@ -255,7 +255,7 @@ Cada componente cubre lo que necesita un perfil del PRD:
 - **Es un botón** y abre el detalle de esa tarea. En la lista de debajo no se repite.
 
 ### 5.3.1 Lista «Mis tareas» (decisión del dueño, 14 de diciembre de 2026)
-- Las abiertas se parten en tres secciones, en este orden: **Vencidas**, **Por vencer** (faltan 60 min o menos; misma regla que la marca Por vencer del tablero) y **Pendientes** (el resto a tiempo, incluidas las En ejecución que no estén por vencer; En ejecución se ve con su insignia).
+- Las abiertas se parten en tres secciones, en este orden: **Vencidas**, **Por vencer** (faltan 60 min o menos; misma regla que la marca Por vencer del tablero) y **Pendientes** (el resto a tiempo, incluidas las En ejecución que no estén por vencer; En ejecución se ve con su insignia). **Decisión del dueño, 14 de diciembre de 2026:** dentro de cada sección, las En ejecución van siempre primero, antes que las urgentes.
 - Cada sección lleva kicker + título H2 con el total (`Vencidas · 2`), igual que Completadas. Las secciones vacías no se muestran.
 - Dentro de cada sección: urgentes primero y luego por cercanía al vencimiento. En Vencidas, la más vencida primero.
 - Las secciones se recalculan en vivo con el reloj de plazos: una tarea pasa de Pendientes a Por vencer y a Vencidas sin recargar.
@@ -340,7 +340,7 @@ Los avisos se anuncian a los lectores de pantalla: los de error y sin conexión 
   - **Fila de totales por estado** (R33): una cifra en Big Shoulders 900 de 40 px más la insignia de su estado. Son los cinco estados, y suman el total del día. «Por vencer» no entra en esa fila: es una marca (R12), y su cantidad va en la nota del cumplimiento («3 por vencer, contadas aparte»).
   - **Cumplimiento:** completadas / total, con un **indicador circular** (la única forma curva) y la cifra en lima («62 %», la única cifra lima de la vista, 13,61:1).
   - **Barra de progreso** morado → lima con el texto «18 de 29 tareas completadas».
-- **Grupos (R31):** Pendientes, Vencidas, Por vencer, En ejecución, Sin asignar y Terminadas, cada uno con su título H2 y su total.
+- **Grupos (R31):** Pendientes, Vencidas, Por vencer, Sin asignar y Terminadas, cada uno con su título H2 y su total. **Decisión del dueño, 14 de diciembre de 2026:** las En ejecución se muestran dentro de Pendientes y siempre primero (en cualquier grupo, la En ejecución va arriba); el indicador «En ejecución» del tablero sigue contándolas.
 - **Panel de filtros y orden (R32):** filtro «Por vencer», orden por cercanía al vencimiento, de más reciente a más antigua, por estado o por lugar. El filtro activo se ve con borde morado, texto morado y un «✓».
 - **Estados:**
   - **cargando:** bloques grises de la forma de las tarjetas, sin animación de brillo.

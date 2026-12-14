@@ -78,6 +78,10 @@ function claveSeccionAbierta(tarea: TareaTarjeta): ClaveSeccionEstudiante {
 }
 
 function compararDentroDeSeccion<T extends TareaConPlazo>(a: T, b: T): number {
+  // La que ya está en ejecución siempre va primero dentro de su sección.
+  const ejecucionA = a.estado === "en_ejecucion" ? 0 : 1;
+  const ejecucionB = b.estado === "en_ejecucion" ? 0 : 1;
+  if (ejecucionA !== ejecucionB) return ejecucionA - ejecucionB;
   const urgenteA = esUrgente(a) ? 0 : 1;
   const urgenteB = esUrgente(b) ? 0 : 1;
   if (urgenteA !== urgenteB) return urgenteA - urgenteB;
@@ -86,7 +90,7 @@ function compararDentroDeSeccion<T extends TareaConPlazo>(a: T, b: T): number {
 
 /**
  * Abiertas (no completadas) en Vencidas, Por vencer (≤ 60 min, misma
- * marca que el administrador) y Pendientes. Urgentes primero; luego
+ * marca que el administrador) y Pendientes. En ejecución primero, luego urgentes; luego
  * por cercanía. En Vencidas, la más vencida primero.
  */
 export function seccionarTareasAbiertas<T extends TareaConPlazo>(

@@ -56,6 +56,9 @@ export function contarTotales(tareas: TareaTarjeta[]): TotalesTablero {
 }
 
 function comparar(a: TareaTablero, b: TareaTablero, orden: OrdenTablero): number {
+  // La que ya está en ejecución siempre va primero dentro de su grupo.
+  if (a.estado === "en_ejecucion" && b.estado !== "en_ejecucion") return -1;
+  if (a.estado !== "en_ejecucion" && b.estado === "en_ejecucion") return 1;
   if (a.paraTodos && !b.paraTodos) return -1;
   if (!a.paraTodos && b.paraTodos) return 1;
   const va = Date.parse(a.venceEnIso);
@@ -93,7 +96,9 @@ export function agrupar(
   const cubetas = new Map<ClaveGrupo, TareaTablero[]>();
   for (const clave of ORDEN_GRUPOS) cubetas.set(clave, []);
   for (const tarea of filtradas) {
-    cubetas.get(grupoDe(tarea))?.push(tarea);
+    // En el Tablero, las que están en ejecución se muestran dentro de Pendientes (primero).
+    const grupo = grupoDe(tarea);
+    cubetas.get(grupo === "en_ejecucion" ? "pendiente" : grupo)?.push(tarea);
   }
 
   return ORDEN_GRUPOS.map((clave) => ({

@@ -114,7 +114,6 @@ describe("agrupar", () => {
       "pendiente",
       "vencida",
       "por_vencer",
-      "en_ejecucion",
       "sin_asignar",
       "completada",
     ]);
@@ -125,10 +124,15 @@ describe("agrupar", () => {
     ]);
   });
 
+  it("muestra En ejecución dentro de Pendientes y primero", () => {
+    const pendientes = agrupar(muestra).find((g) => g.clave === "pendiente")?.tareas ?? [];
+    expect(pendientes[0]?.id).toBe("ej");
+  });
+
   it("pone urgentes primero dentro del grupo", () => {
     const grupos = agrupar(muestra);
     const pendientes = grupos.find((g) => g.clave === "pendiente")?.tareas ?? [];
-    expect(pendientes.map((t) => t.id)).toEqual(["urg", "pend"]);
+    expect(pendientes.map((t) => t.id)).toEqual(["ej", "urg", "pend"]);
   });
 
   it("filtra por vencer", () => {

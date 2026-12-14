@@ -242,40 +242,11 @@ function EsqueletoCompletadas() {
   );
 }
 
-function EsqueletoPestanasPersonas({
-  activa,
-}: {
-  activa: "usuarios" | "estudiantes";
-}) {
-  return (
-    <nav aria-hidden="true" className="flex flex-wrap gap-esp-2">
-      {(["usuarios", "estudiantes"] as const).map((pestana) => {
-        const esActiva = pestana === activa;
-        return (
-          <span
-            key={pestana}
-            className={`inline-flex min-h-esp-7 w-esp-10 items-center justify-between gap-esp-2 border-2 px-esp-3 ${esActiva ? "border-accion" : "border-borde-control"}`}
-          >
-            <Bloque className="h-esp-2 flex-1" />
-            {esActiva ? (
-              <span
-                className="size-esp-2 shrink-0 bg-activo"
-                style={{ borderRadius: "var(--radio-circulo)" }}
-              />
-            ) : null}
-          </span>
-        );
-      })}
-    </nav>
-  );
-}
-
 function EsqueletoUsuarios() {
   return (
     <div className="mx-auto w-full max-w-3xl">
       <div className="flex flex-col gap-esp-4">
         <Titulo />
-        <EsqueletoPestanasPersonas activa="usuarios" />
         <div className="flex flex-wrap items-center justify-between gap-esp-3">
           <Seccion />
           <Accion variante="primario" />
@@ -310,7 +281,6 @@ function EsqueletoEstudiantes() {
     <div className="mx-auto w-full max-w-3xl">
       <div className="flex flex-col gap-esp-4">
         <Titulo />
-        <EsqueletoPestanasPersonas activa="estudiantes" />
         <Seccion />
         {Array.from({ length: 4 }, (_, indice) => (
           <article

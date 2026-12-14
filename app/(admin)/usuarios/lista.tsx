@@ -7,9 +7,15 @@ import { avisar } from "@/components/ui-i2h/Avisos";
 import { DialogoConfirmar } from "@/components/ui-i2h/DialogoConfirmar";
 import { UsuariosVista } from "@/components/pantallas/UsuariosVista";
 import { eliminarUsuario } from "@/lib/usuarios/acciones";
-import type { UsuarioFila } from "@/lib/tipos";
+import type { EstudianteFila, UsuarioFila } from "@/lib/tipos";
 
-export function ListaUsuarios({ usuarios }: { usuarios: UsuarioFila[] }) {
+export function ListaUsuarios({
+  usuarios,
+  cargas,
+}: {
+  usuarios: UsuarioFila[];
+  cargas: Record<string, EstudianteFila>;
+}) {
   const router = useRouter();
   const [borrar, setBorrar] = useState<string | null>(null);
 
@@ -17,6 +23,7 @@ export function ListaUsuarios({ usuarios }: { usuarios: UsuarioFila[] }) {
     <>
       <UsuariosVista
         usuarios={usuarios}
+        cargas={cargas}
         onEditar={(id) => router.push(`/usuarios/${id}/editar`)}
         onCambiarContrasena={(id) => router.push(`/usuarios/${id}/contrasena`)}
         onEliminar={(id) => setBorrar(id)}

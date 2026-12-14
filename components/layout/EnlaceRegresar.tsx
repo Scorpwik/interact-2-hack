@@ -11,8 +11,8 @@ const FOCO =
 
 const DESTINOS: { prefijo: string; href: string; texto: string }[] = [
   { prefijo: "/tareas/", href: "/tablero", texto: "Tablero" },
-  { prefijo: "/usuarios/", href: "/usuarios", texto: "Usuarios" },
-  { prefijo: "/estudiantes/", href: "/estudiantes", texto: "Estudiantes" },
+  { prefijo: "/usuarios/", href: "/usuarios", texto: "Personas" },
+  { prefijo: "/estudiantes/", href: "/usuarios", texto: "Personas" },
   { prefijo: "/tablero/", href: "/tablero", texto: "Tablero" },
   { prefijo: "/tarea/", href: "/mis-tareas", texto: "Mis tareas" },
 ];

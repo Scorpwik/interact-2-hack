@@ -59,14 +59,15 @@ export async function obtenerUsuario(
 
 export async function listarEstudiantesPanel(
   ahora?: Date,
+  opciones: { incluirAdmins?: boolean } = {},
 ): Promise<EstudianteFila[]> {
   const supabase = await crearClienteServidor();
   const dia = fechaISOEnEcuador(ahora ?? new Date());
-  const { data: estudiantes } = await supabase
-    .from("perfiles")
-    .select("id, nombre")
-    .eq("rol", "estudiante")
-    .order("nombre");
+  const consulta = supabase.from("perfiles").select("id, nombre, rol");
+  const { data: estudiantes } = await (opciones.incluirAdmins
+    ? consulta
+    : consulta.eq("rol", "estudiante")
+  ).order("nombre");
   if (!estudiantes) return [];
 
   const ids = estudiantes.map((fila) => fila.id);
@@ -115,6 +116,8 @@ export async function listarEstudiantesPanel(
     conteo.set(fila.perfil, (conteo.get(fila.perfil) ?? 0) + 1);
   }
   for (const estudiante of estudiantes) {
+    // Las urgentes las ve todo el staff; a los administradores no se les suman.
+    if (estudiante.rol === "admin") continue;
     const propias = asignadasPorPerfil.get(estudiante.id) ?? new Set<string>();
     let extra = 0;
     for (const urgenteId of urgentesAbiertas) {

@@ -25,7 +25,11 @@ export function ListaMisTareasCliente({
 }) {
   const ahora = useAhoraPlazos(abiertas);
   const secciones = seccionarTareasAbiertas(abiertas, ahora);
-  const senal = elegirSenal(secciones.flatMap((seccion) => seccion.tareas));
+  // Si hay vencidas, todas se agrupan en su sección y no se separa ninguna en la tarjeta grande.
+  const hayVencidas = secciones.some((seccion) => seccion.clave === "vencida");
+  const senal = hayVencidas
+    ? undefined
+    : elegirSenal(secciones.flatMap((seccion) => seccion.tareas));
   const resto = quitarSenalDeSecciones(secciones, senal?.id);
   const terminadas = completadas.map((tarea) => aplicarPlazo(tarea, ahora));
 

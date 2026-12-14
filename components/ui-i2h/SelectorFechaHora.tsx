@@ -22,6 +22,55 @@ function ciclar(valor: number, delta: number, tope: number): number {
   return (valor + delta + tope) % tope;
 }
 
+/** Número de dos dígitos que se puede escribir a mano además de usar + y −. */
+function NumeroEditable({
+  valor,
+  tope,
+  etiqueta,
+  onFijar,
+}: {
+  valor: number;
+  tope: number;
+  etiqueta: string;
+  onFijar: (valor: number) => void;
+}) {
+  const [borrador, setBorrador] = useState<string | null>(null);
+  const visible = borrador ?? String(valor).padStart(2, "0");
+
+  function fijar() {
+    if (borrador === null) return;
+    const numero = Number.parseInt(borrador, 10);
+    if (!Number.isNaN(numero)) onFijar(Math.min(tope - 1, Math.max(0, numero)));
+    setBorrador(null);
+  }
+
+  return (
+    <input
+      type="text"
+      inputMode="numeric"
+      autoComplete="off"
+      maxLength={2}
+      aria-label={etiqueta}
+      value={visible}
+      onFocus={(evento) => evento.currentTarget.select()}
+      onChange={(evento) => setBorrador(evento.target.value.replace(/\D/g, "").slice(0, 2))}
+      onBlur={fijar}
+      onKeyDown={(evento) => {
+        if (evento.key === "Enter") {
+          evento.preventDefault();
+          fijar();
+          evento.currentTarget.blur();
+        } else if (evento.key === "ArrowUp" || evento.key === "ArrowDown") {
+          evento.preventDefault();
+          setBorrador(null);
+          onFijar((valor + (evento.key === "ArrowUp" ? 1 : -1) + tope) % tope);
+        }
+      }}
+      className={`h-esp-7 w-[4ch] min-w-esp-7 border-2 border-borde-control bg-superficie text-center font-display text-h2 font-black text-texto ${FOCO}`}
+    />
+  );
+}
+
 function ahoraEcuador(): { anio: number; mes: number; dia: number } {
   const partes = new Intl.DateTimeFormat("en-CA", {
     timeZone: "America/Guayaquil",
@@ -100,6 +149,16 @@ export function SelectorFechaHora({
 
   function moverMinuto(delta: number) {
     const siguiente = ciclar(minuto, delta, 60);
+    setMinuto(siguiente);
+    if (partes) cambiar(armarLocal(partes.anio, partes.mes, partes.dia, hora, siguiente));
+  }
+
+  function fijarHora(siguiente: number) {
+    setHora(siguiente);
+    if (partes) cambiar(armarLocal(partes.anio, partes.mes, partes.dia, siguiente, minuto));
+  }
+
+  function fijarMinuto(siguiente: number) {
     setMinuto(siguiente);
     if (partes) cambiar(armarLocal(partes.anio, partes.mes, partes.dia, hora, siguiente));
   }
@@ -227,9 +286,7 @@ export function SelectorFechaHora({
               <button type="button" aria-label="Hora anterior" onClick={() => moverHora(-1)} className={`inline-flex size-esp-7 items-center justify-center border-2 border-borde-control text-texto ${FOCO}`}>
                 <Icono icono={Minus} />
               </button>
-              <span className="min-w-esp-6 text-center font-display text-h2 font-black">
-                {String(hora).padStart(2, "0")}
-              </span>
+              <NumeroEditable valor={hora} tope={24} etiqueta="Hora (0 a 23)" onFijar={fijarHora} />
               <button type="button" aria-label="Hora siguiente" onClick={() => moverHora(1)} className={`inline-flex size-esp-7 items-center justify-center border-2 border-borde-control text-texto ${FOCO}`}>
                 <Icono icono={Plus} />
               </button>
@@ -239,9 +296,7 @@ export function SelectorFechaHora({
               <button type="button" aria-label="Minuto anterior" onClick={() => moverMinuto(-1)} className={`inline-flex size-esp-7 items-center justify-center border-2 border-borde-control text-texto ${FOCO}`}>
                 <Icono icono={Minus} />
               </button>
-              <span className="min-w-esp-6 text-center font-display text-h2 font-black">
-                {String(minuto).padStart(2, "0")}
-              </span>
+              <NumeroEditable valor={minuto} tope={60} etiqueta="Minuto (0 a 59)" onFijar={fijarMinuto} />
               <button type="button" aria-label="Minuto siguiente" onClick={() => moverMinuto(1)} className={`inline-flex size-esp-7 items-center justify-center border-2 border-borde-control text-texto ${FOCO}`}>
                 <Icono icono={Plus} />
               </button>

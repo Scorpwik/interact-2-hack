@@ -1,27 +1,28 @@
 import { connection } from "next/server";
 import { notFound } from "next/navigation";
 
-import { CompletadasVista } from "@/components/pantallas/CompletadasVista";
-import { listarCompletadasDe } from "@/lib/usuarios/completadas";
+import { TareasEstudianteVista } from "@/components/pantallas/TareasEstudianteVista";
+import { requiereAdmin } from "@/lib/auth/sesion";
 import { obtenerUsuario } from "@/lib/usuarios/consultas";
+import { listarTareasDe } from "@/lib/usuarios/tareasDe";
 
 export const instant = false;
 
-export default async function PaginaHistorialEstudiante({
+export default async function PaginaTareasEstudiante({
   params,
 }: {
   params: Promise<{ id: string }>;
 }) {
   await connection();
+  await requiereAdmin();
   const { id } = await params;
   const usuario = await obtenerUsuario(id);
   if (!usuario || usuario.rol !== "estudiante") notFound();
-  const tareas = await listarCompletadasDe(id);
+  const tareas = await listarTareasDe(id);
 
   return (
-    <div className="mx-auto flex w-full max-w-3xl flex-col gap-esp-5">
-      <p className="font-texto text-cuerpo text-texto-suave">{usuario.nombre}</p>
-      <CompletadasVista tareas={tareas} />
+    <div className="mx-auto flex w-full max-w-6xl flex-col">
+      <TareasEstudianteVista nombre={usuario.nombre} tareas={tareas} />
     </div>
   );
 }

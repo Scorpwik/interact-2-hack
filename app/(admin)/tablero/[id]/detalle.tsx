@@ -191,7 +191,6 @@ export function DetalleTableroCliente({
         }}
       />
       <section className="flex flex-col gap-esp-3 border-t-4 border-t-accion pt-esp-4">
-        <p className="kicker">Historial</p>
         <h2 className="font-display text-h2 font-black uppercase">Historial</h2>
         <HistorialEjecucion eventos={eventos} />
       </section>

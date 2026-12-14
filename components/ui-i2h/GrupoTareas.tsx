@@ -29,7 +29,6 @@ export function GrupoTareas({
 
   return (
     <section className="flex flex-col gap-esp-4 border-t-4 border-t-accion pt-esp-4">
-      <p className="kicker">{titulo}</p>
       <h2 className={color}>
         <button
           type="button"

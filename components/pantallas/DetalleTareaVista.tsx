@@ -70,7 +70,6 @@ export function DetalleTareaVista({
 
       <section className="border-2 border-borde border-t-4 border-t-accion bg-superficie">
         <div className="flex flex-col gap-esp-2 px-esp-4 pt-esp-4 pb-esp-3">
-          <p className="kicker">Pasos</p>
           <div className="flex items-end justify-between gap-esp-3">
             <h2 className="font-display text-h2 font-black uppercase">Pasos</h2>
             <p className="font-display text-temporizador font-black tabular-nums">
@@ -94,7 +93,6 @@ export function DetalleTareaVista({
 
       <section className="flex flex-col gap-esp-4 border-t-4 border-t-accion pt-esp-4">
         <div className="flex flex-col gap-esp-2">
-          <p className="kicker">Compañeros</p>
           <h2 className="font-display text-h2 font-black uppercase">Compañeros</h2>
         </div>
         <ul className="flex flex-col gap-esp-3">
@@ -123,7 +121,6 @@ export function DetalleTareaVista({
       </section>
 
       <section className="flex flex-col gap-esp-3 border-2 border-borde border-t-4 border-t-accion bg-superficie p-esp-4">
-        <p className="kicker">Observaciones</p>
         <AreaTexto
           etiqueta="Observaciones"
           name="observacion"

@@ -98,7 +98,6 @@ export function FormularioTareaVista({
         {modo === "crear" ? "Nueva tarea" : "Editar tarea"}
       </h1>
       <section className="flex flex-col gap-esp-4 border-2 border-borde border-t-4 border-t-accion bg-superficie p-esp-4">
-        <p className="kicker">Datos</p>
         <h2 className="font-display text-h2 font-black uppercase">Datos</h2>
         <CampoTexto
           etiqueta="Nombre"
@@ -138,7 +137,6 @@ export function FormularioTareaVista({
         <EditorPasos pasos={pasos} onChange={setPasos} error={errores.pasos} />
       </section>
       <section className="flex flex-col gap-esp-4 border-2 border-borde border-t-4 border-t-accion bg-superficie p-esp-4">
-        <p className="kicker">Asignación</p>
         <h2 className="font-display text-h2 font-black uppercase">Asignación</h2>
         <CasillaUrgente marcada={urgente} onChange={setUrgente} />
         <SelectorResponsables

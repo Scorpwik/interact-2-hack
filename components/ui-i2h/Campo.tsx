@@ -6,6 +6,7 @@ import type {
 } from "react";
 import { CircleAlert } from "lucide-react";
 
+import { EntradaContrasena } from "./EntradaContrasena";
 import { Icono } from "./Icono";
 
 const FOCO =
@@ -91,14 +92,25 @@ export function CampoTexto({
       ayuda={ayuda}
       error={error}
     >
-      <input
-        id={name}
-        name={name}
-        aria-invalid={error ? true : undefined}
-        aria-describedby={describedBy}
-        className={`min-h-esp-7 w-full border-2 bg-superficie px-esp-3 font-texto text-cuerpo text-texto placeholder:text-texto-suave ${error ? "border-error" : "border-borde-control"} ${FOCO} ${className ?? ""}`}
-        {...rest}
-      />
+      {rest.type === "password" ? (
+        <EntradaContrasena
+          id={name}
+          name={name}
+          aria-invalid={error ? true : undefined}
+          aria-describedby={describedBy}
+          className={`min-h-esp-7 w-full border-2 bg-superficie px-esp-3 font-texto text-cuerpo text-texto placeholder:text-texto-suave ${error ? "border-error" : "border-borde-control"} ${FOCO} ${className ?? ""}`}
+          {...rest}
+        />
+      ) : (
+        <input
+          id={name}
+          name={name}
+          aria-invalid={error ? true : undefined}
+          aria-describedby={describedBy}
+          className={`min-h-esp-7 w-full border-2 bg-superficie px-esp-3 font-texto text-cuerpo text-texto placeholder:text-texto-suave ${error ? "border-error" : "border-borde-control"} ${FOCO} ${className ?? ""}`}
+          {...rest}
+        />
+      )}
     </Campo>
   );
 }

@@ -17,6 +17,7 @@ function rolDeRuta(ruta: string): Rol {
   if (
     ruta.startsWith("/mis-tareas") ||
     ruta.startsWith("/completadas") ||
+    ruta.startsWith("/por-lugar") ||
     ruta.startsWith("/tarea/")
   ) {
     return "estudiante";

@@ -19,8 +19,8 @@ export function MarcoEstudiante({
   children: ReactNode;
 }) {
   const ruta = usePathname();
-  const destinoActivo = ruta.startsWith("/completadas")
-    ? "completadas"
+  const destinoActivo = ruta.startsWith("/por-lugar")
+    ? "por-lugar"
     : ruta.startsWith("/perfil")
       ? "perfil"
       : "mis-tareas";

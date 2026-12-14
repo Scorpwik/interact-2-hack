@@ -36,6 +36,7 @@ export function formaDeRuta(ruta: string): FormaCarga {
   if (ruta.startsWith("/lugares")) return "lugares";
   if (ruta.startsWith("/mis-tareas")) return "mis-tareas";
   if (ruta.startsWith("/completadas")) return "completadas";
+  if (ruta.startsWith("/por-lugar")) return "completadas";
   if (ruta.startsWith("/perfil")) return "perfil";
   return "tareas";
 }

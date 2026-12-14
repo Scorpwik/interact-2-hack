@@ -1,6 +1,5 @@
 import type { LucideIcon } from "lucide-react";
 import {
-  CheckCircle2,
   ClipboardList,
   LayoutDashboard,
   MapPin,
@@ -13,6 +12,7 @@ import type { Rol } from "@/lib/tipos";
 export type ClaveDestino =
   | "mis-tareas"
   | "completadas"
+  | "por-lugar"
   | "perfil"
   | "tablero"
   | "tareas"
@@ -30,7 +30,7 @@ export type DestinoNav = {
 
 export const DESTINOS_ESTUDIANTE: DestinoNav[] = [
   { clave: "mis-tareas", href: "/mis-tareas", texto: "Mis tareas", icono: ClipboardList },
-  { clave: "completadas", href: "/completadas", texto: "Completadas", icono: CheckCircle2 },
+  { clave: "por-lugar", href: "/por-lugar", texto: "Por lugar", icono: MapPin },
   { clave: "perfil", href: "/perfil", texto: "Perfil", icono: UserRound },
 ];
 

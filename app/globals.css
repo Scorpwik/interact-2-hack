@@ -421,6 +421,19 @@
   }
 }
 
+@keyframes entrada-texto {
+  from {
+    opacity: 0;
+    transform: translateY(var(--esp-2));
+    filter: blur(2px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
 @keyframes entrada-grafica {
   from {
     opacity: 0;
@@ -439,6 +452,11 @@
 
   .contenido-animado h2 {
     animation: entrada-titulo var(--mov-entrada) var(--curva) 120ms both;
+  }
+
+  /* Todos los textos de la página aparecen, no solo los títulos. */
+  .contenido-animado :is(h3, h4, h5, h6, p, label, dt, dd, small, blockquote, figcaption, th, td, legend) {
+    animation: entrada-texto var(--mov-entrada) var(--curva) 180ms both;
   }
 
   .contenido-animado section,

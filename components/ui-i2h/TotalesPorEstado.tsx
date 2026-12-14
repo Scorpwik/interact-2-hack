@@ -3,9 +3,9 @@ import type { EstadoTarea, MarcaTarea, TotalesTablero } from "@/lib/tipos";
 import { Insignia } from "./Insignia";
 
 const FILAS: { clave: keyof TotalesTablero; tipo: EstadoTarea | MarcaTarea }[] = [
+  { clave: "en_ejecucion", tipo: "en_ejecucion" },
   { clave: "sin_asignar", tipo: "sin_asignar" },
   { clave: "pendiente", tipo: "pendiente" },
-  { clave: "en_ejecucion", tipo: "en_ejecucion" },
   { clave: "vencida", tipo: "vencida" },
   { clave: "completada", tipo: "completada" },
   { clave: "por_vencer", tipo: "por_vencer" },

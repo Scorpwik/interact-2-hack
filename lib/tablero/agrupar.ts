@@ -14,10 +14,10 @@ export type ClaveGrupo =
 export type TareaTablero = TareaConPlazo;
 
 export const ORDEN_GRUPOS: ClaveGrupo[] = [
+  "en_ejecucion",
   "pendiente",
   "vencida",
   "por_vencer",
-  "en_ejecucion",
   "sin_asignar",
   "completada",
 ];
@@ -96,9 +96,7 @@ export function agrupar(
   const cubetas = new Map<ClaveGrupo, TareaTablero[]>();
   for (const clave of ORDEN_GRUPOS) cubetas.set(clave, []);
   for (const tarea of filtradas) {
-    // En el Tablero, las que están en ejecución se muestran dentro de Pendientes (primero).
-    const grupo = grupoDe(tarea);
-    cubetas.get(grupo === "en_ejecucion" ? "pendiente" : grupo)?.push(tarea);
+    cubetas.get(grupoDe(tarea))?.push(tarea);
   }
 
   return ORDEN_GRUPOS.map((clave) => ({

@@ -340,7 +340,7 @@ Los avisos se anuncian a los lectores de pantalla: los de error y sin conexión 
   - **Fila de totales por estado** (R33): una cifra en Big Shoulders 900 de 40 px más la insignia de su estado. Son los cinco estados, y suman el total del día. «Por vencer» no entra en esa fila: es una marca (R12), y su cantidad va en la nota del cumplimiento («3 por vencer, contadas aparte»).
   - **Cumplimiento:** completadas / total, con un **indicador circular** (la única forma curva) y la cifra en lima («62 %», la única cifra lima de la vista, 13,61:1).
   - **Barra de progreso** morado → lima con el texto «18 de 29 tareas completadas».
-- **Grupos (R31):** Pendientes, Vencidas, Por vencer, Sin asignar y Terminadas, cada uno con su título H2 y su total. **Decisión del dueño, 14 de diciembre de 2026:** las En ejecución se muestran dentro de Pendientes y siempre primero (en cualquier grupo, la En ejecución va arriba); el indicador «En ejecución» del tablero sigue contándolas.
+- **Grupos (R31):** En ejecución, Pendientes, Vencidas, Por vencer, Sin asignar y Terminadas, cada uno con su título H2 y su total. **Decisión del dueño, 14 de diciembre de 2026:** la sección En ejecución va primero en todo el tablero, y en los demás grupos (por ejemplo por lugar) la tarea en ejecución también va arriba.
 - **Panel de filtros y orden (R32):** filtro «Por vencer», orden por cercanía al vencimiento, de más reciente a más antigua, por estado o por lugar. El filtro activo se ve con borde morado, texto morado y un «✓».
 - **Estados:**
   - **cargando:** bloques grises de la forma de las tarjetas, sin animación de brillo.

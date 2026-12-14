@@ -111,6 +111,7 @@ describe("agrupar", () => {
   it("respeta el orden de R31 y no duplica por vencer", () => {
     const grupos = agrupar(muestra);
     expect(grupos.map((g) => g.clave)).toEqual([
+      "en_ejecucion",
       "pendiente",
       "vencida",
       "por_vencer",
@@ -124,15 +125,16 @@ describe("agrupar", () => {
     ]);
   });
 
-  it("muestra En ejecución dentro de Pendientes y primero", () => {
-    const pendientes = agrupar(muestra).find((g) => g.clave === "pendiente")?.tareas ?? [];
-    expect(pendientes[0]?.id).toBe("ej");
+  it("muestra En ejecución como la primera sección del tablero", () => {
+    const grupos = agrupar(muestra);
+    expect(grupos[0]?.clave).toBe("en_ejecucion");
+    expect(grupos[0]?.tareas.map((t) => t.id)).toEqual(["ej"]);
   });
 
   it("pone urgentes primero dentro del grupo", () => {
     const grupos = agrupar(muestra);
     const pendientes = grupos.find((g) => g.clave === "pendiente")?.tareas ?? [];
-    expect(pendientes.map((t) => t.id)).toEqual(["ej", "urg", "pend"]);
+    expect(pendientes.map((t) => t.id)).toEqual(["urg", "pend"]);
   });
 
   it("filtra por vencer", () => {

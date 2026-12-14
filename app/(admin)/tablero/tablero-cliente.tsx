@@ -5,6 +5,7 @@ import { usePathname, useSearchParams } from "next/navigation";
 
 import { TiempoRealTablero } from "@/app/(admin)/tablero/tiempo-real";
 import { TableroVista } from "@/components/pantallas/TableroVista";
+import { filtrarPorBusqueda } from "@/lib/busqueda/tareas";
 import { aplicarPlazo } from "@/lib/plazos";
 import { useAhoraPlazos } from "@/lib/tiempo-real/use-ahora-plazos";
 import {
@@ -51,7 +52,15 @@ export function TableroCliente({
     [inicial, ahora],
   );
   const totales = useMemo(() => contarTotales(tareas), [tareas]);
-  const grupos = useMemo(() => agrupar(tareas, { orden }), [tareas, orden]);
+  const [busqueda, setBusqueda] = useState("");
+  const encontradas = useMemo(
+    () => filtrarPorBusqueda(tareas, busqueda),
+    [tareas, busqueda],
+  );
+  const grupos = useMemo(
+    () => agrupar(encontradas, { orden }),
+    [encontradas, orden],
+  );
 
   function onCambiar(cambio: { orden: string }) {
     const siguienteOrden = leerOrden(cambio.orden);
@@ -67,6 +76,8 @@ export function TableroCliente({
         grupos={grupos}
         orden={orden}
         onCambiar={onCambiar}
+        busqueda={busqueda}
+        onBuscar={setBusqueda}
       />
     </div>
   );

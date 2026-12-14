@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 
+import { BarraBusqueda } from "@/components/ui-i2h/BarraBusqueda";
 import { EstadoCargando } from "@/components/ui-i2h/EstadoCargando";
 import { EstadoVacio } from "@/components/ui-i2h/EstadoVacio";
 import { GrupoTareas } from "@/components/ui-i2h/GrupoTareas";
@@ -35,12 +36,16 @@ export function TableroVista({
   grupos,
   orden,
   onCambiar,
+  busqueda = "",
+  onBuscar,
   cargando,
 }: {
   totales: TotalesTablero;
   grupos: { clave: string; titulo: string; tareas: TareaTarjeta[] }[];
   orden: string;
   onCambiar: (cambio: { orden: string }) => void;
+  busqueda?: string;
+  onBuscar?: (valor: string) => void;
   cargando?: boolean;
 }) {
   if (cargando) {
@@ -79,6 +84,10 @@ export function TableroVista({
         <PanelFiltros orden={orden} ordenes={ORDENES} onCambiar={onCambiar} />
         <BotonNuevaTarea />
       </div>
+      {onBuscar ? <BarraBusqueda valor={busqueda} onCambiar={onBuscar} /> : null}
+      {busqueda.trim() && visibles.length === 0 ? (
+        <EstadoVacio mensaje={`No hay tareas que coincidan con «${busqueda.trim()}».`} />
+      ) : null}
       {visibles.map((grupo) => (
         <GrupoTareas
           key={grupo.clave}

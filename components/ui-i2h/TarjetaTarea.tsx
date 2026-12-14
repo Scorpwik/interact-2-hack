@@ -8,6 +8,22 @@ import { Temporizador } from "./Temporizador";
 
 const ORDEN_MARCAS = ["urgente", "por_vencer", "en_edicion", "fuera_de_hora"] as const;
 
+function acentoDePlazo(tarea: TareaTarjeta): string {
+  if (tarea.estado === "vencida") {
+    return "border-error border-l-esp-1 bg-tinte-vencida";
+  }
+  if (tarea.marcas.includes("por_vencer")) {
+    return "border-aviso border-l-esp-1 bg-tinte-por-vencer";
+  }
+  if (tarea.marcas.includes("urgente")) {
+    return "border-marca-urgente-fondo border-l-esp-1 bg-tinte-urgente";
+  }
+  if (tarea.estado === "en_ejecucion") {
+    return "border-borde border-l-esp-1 border-l-exito bg-superficie";
+  }
+  return "border-borde bg-superficie";
+}
+
 export function TarjetaTarea({
   tarea,
   href,
@@ -63,8 +79,14 @@ export function TarjetaTarea({
     </>
   );
 
-  const ahora = tarea.estado === "en_ejecucion" ? "border-l-4 border-l-exito" : "";
-  const clases = `presionable block min-h-esp-7 min-w-0 border-2 border-borde bg-superficie p-esp-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foco ${ahora} ${enEdicion ? "text-texto-suave" : "hover:border-borde-control"}`;
+  const acento = acentoDePlazo(tarea);
+  const hoverNeutro =
+    tarea.estado === "vencida" ||
+    tarea.marcas.includes("por_vencer") ||
+    tarea.marcas.includes("urgente")
+      ? ""
+      : "hover:border-borde-control";
+  const clases = `presionable block min-h-esp-7 min-w-0 border-2 p-esp-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foco ${acento} ${enEdicion ? "text-texto-suave" : hoverNeutro}`;
 
   if (enEdicion || !href) {
     return <article className={clases}>{contenido}</article>;

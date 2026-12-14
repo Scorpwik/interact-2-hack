@@ -653,16 +653,22 @@ function CatalogoTareas() {
     <div className="flex flex-col gap-esp-6">
       <MisTareasVista
         senal={TAREA_SALA3}
-        tareas={[
+        secciones={[
           {
-            ...TAREA_SALA3,
-            id: "check-in",
-            nombre: "Armar mesas de check-in",
-            estado: "pendiente",
-            marcas: [],
-            temporizador: { palabra: "Faltan", valor: "2 h 42 min", tono: "normal" },
-            pasosMarcados: 0,
-            pasosTotal: 4,
+            clave: "pendiente",
+            titulo: "Pendientes",
+            tareas: [
+              {
+                ...TAREA_SALA3,
+                id: "check-in",
+                nombre: "Armar mesas de check-in",
+                estado: "pendiente",
+                marcas: [],
+                temporizador: { palabra: "Faltan", valor: "2 h 42 min", tono: "normal" },
+                pasosMarcados: 0,
+                pasosTotal: 4,
+              },
+            ],
           },
         ]}
         completadas={[
@@ -686,8 +692,16 @@ function CatalogoTareas() {
           tarea={{
             ...TAREA_SALA3,
             estado: "vencida",
-            marcas: [],
+            marcas: ["urgente"],
             temporizador: { palabra: "Venció hace", valor: "12 min", tono: "error" },
+          }}
+        />
+        <TarjetaTarea
+          tarea={{
+            ...TAREA_SALA3,
+            estado: "pendiente",
+            marcas: ["urgente"],
+            temporizador: { palabra: "Faltan", valor: "2 h 12 min", tono: "normal" },
           }}
         />
         <TarjetaTarea

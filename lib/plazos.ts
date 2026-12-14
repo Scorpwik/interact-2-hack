@@ -50,24 +50,92 @@ export function aplicarPlazo<T extends TareaConPlazo>(tarea: T, ahora: Date): T 
   };
 }
 
+export type ClaveSeccionEstudiante = "vencida" | "por_vencer" | "pendiente";
+
+export type SeccionEstudiante<T extends TareaConPlazo = TareaConPlazo> = {
+  clave: ClaveSeccionEstudiante;
+  titulo: string;
+  tareas: T[];
+};
+
+const ORDEN_SECCIONES: {
+  clave: ClaveSeccionEstudiante;
+  titulo: string;
+}[] = [
+  { clave: "vencida", titulo: "Vencidas" },
+  { clave: "por_vencer", titulo: "Por vencer" },
+  { clave: "pendiente", titulo: "Pendientes" },
+];
+
+function esUrgente(tarea: TareaTarjeta): boolean {
+  return tarea.marcas.includes("urgente") || Boolean(tarea.paraTodos);
+}
+
+function claveSeccionAbierta(tarea: TareaTarjeta): ClaveSeccionEstudiante {
+  if (tarea.estado === "vencida") return "vencida";
+  if (tarea.marcas.includes("por_vencer")) return "por_vencer";
+  return "pendiente";
+}
+
+function compararDentroDeSeccion<T extends TareaConPlazo>(a: T, b: T): number {
+  const urgenteA = esUrgente(a) ? 0 : 1;
+  const urgenteB = esUrgente(b) ? 0 : 1;
+  if (urgenteA !== urgenteB) return urgenteA - urgenteB;
+  return Date.parse(a.venceEnIso) - Date.parse(b.venceEnIso);
+}
+
 /**
- * Abiertas (no completadas): primero las vencidas, la más vencida
- * (hora límite más antigua) primero; luego las que siguen a tiempo,
- * por hora límite más cercana.
+ * Abiertas (no completadas) en Vencidas, Por vencer (≤ 60 min, misma
+ * marca que el administrador) y Pendientes. Urgentes primero; luego
+ * por cercanía. En Vencidas, la más vencida primero.
+ */
+export function seccionarTareasAbiertas<T extends TareaConPlazo>(
+  tareas: T[],
+  ahora: Date,
+): SeccionEstudiante<T>[] {
+  const cubetas: Record<ClaveSeccionEstudiante, T[]> = {
+    vencida: [],
+    por_vencer: [],
+    pendiente: [],
+  };
+
+  for (const tarea of tareas) {
+    const viva = aplicarPlazo(tarea, ahora);
+    if (viva.estado === "completada") continue;
+    cubetas[claveSeccionAbierta(viva)].push(viva);
+  }
+
+  return ORDEN_SECCIONES.map(({ clave, titulo }) => ({
+    clave,
+    titulo,
+    tareas: cubetas[clave].slice().sort(compararDentroDeSeccion),
+  })).filter((seccion) => seccion.tareas.length > 0);
+}
+
+export function quitarSenalDeSecciones<T extends TareaConPlazo>(
+  secciones: SeccionEstudiante<T>[],
+  senalId?: string,
+): SeccionEstudiante<T>[] {
+  if (!senalId) return secciones;
+  return secciones
+    .map((seccion) => ({
+      ...seccion,
+      tareas: seccion.tareas.filter((tarea) => tarea.id !== senalId),
+    }))
+    .filter((seccion) => seccion.tareas.length > 0);
+}
+
+/**
+ * Abiertas (no completadas): las secciones de «Mis tareas» aplanadas
+ * (Vencidas, Por vencer, Pendientes).
  */
 export function ordenarTareasAbiertas<T extends TareaConPlazo>(
   tareas: T[],
   ahora: Date,
 ): T[] {
-  return tareas
-    .map((tarea) => aplicarPlazo(tarea, ahora))
-    .filter((tarea) => tarea.estado !== "completada")
-    .sort((a, b) => {
-      const rangoA = a.estado === "vencida" ? 0 : 1;
-      const rangoB = b.estado === "vencida" ? 0 : 1;
-      if (rangoA !== rangoB) return rangoA - rangoB;
-      return Date.parse(a.venceEnIso) - Date.parse(b.venceEnIso);
-    });
+  return seccionarTareasAbiertas(tareas, ahora).flatMap(
+    (seccion) => seccion.tareas,
+  );
 }
 
 export function elegirSenal<T extends TareaConPlazo>(abiertas: T[]): T | undefined {

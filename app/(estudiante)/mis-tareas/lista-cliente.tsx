@@ -5,7 +5,8 @@ import { MisTareasVista } from "@/components/pantallas/MisTareasVista";
 import {
   aplicarPlazo,
   elegirSenal,
-  ordenarTareasAbiertas,
+  quitarSenalDeSecciones,
+  seccionarTareasAbiertas,
   type TareaConPlazo,
 } from "@/lib/plazos";
 import { useAhoraPlazos } from "@/lib/tiempo-real/use-ahora-plazos";
@@ -23,15 +24,15 @@ export function ListaMisTareasCliente({
   perfilId: string;
 }) {
   const ahora = useAhoraPlazos(abiertas);
-  const vivas = ordenarTareasAbiertas(abiertas, ahora);
-  const senal = elegirSenal(vivas);
-  const resto = vivas.filter((tarea) => tarea.id !== senal?.id);
+  const secciones = seccionarTareasAbiertas(abiertas, ahora);
+  const senal = elegirSenal(secciones.flatMap((seccion) => seccion.tareas));
+  const resto = quitarSenalDeSecciones(secciones, senal?.id);
   const terminadas = completadas.map((tarea) => aplicarPlazo(tarea, ahora));
 
   return (
     <>
       <TiempoRealMisTareas rol={rol} perfilId={perfilId} />
-      <MisTareasVista senal={senal} tareas={resto} completadas={terminadas} />
+      <MisTareasVista senal={senal} secciones={resto} completadas={terminadas} />
     </>
   );
 }

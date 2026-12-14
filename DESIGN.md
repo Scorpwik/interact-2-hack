@@ -75,6 +75,11 @@ Todos los valores de color, tipografía, espacio, forma y movimiento salen de Se
   --color-error: var(--sdt-rojo);
   --color-aviso: var(--sdt-ambar);
 
+  /* Tinte de tarjeta por plazo (≤ 8 %; decisión del dueño, 14 dic 2026) */
+  --tinte-vencida: color-mix(in srgb, var(--sdt-rojo) 8%, var(--color-superficie));
+  --tinte-por-vencer: color-mix(in srgb, var(--sdt-ambar) 8%, var(--color-superficie));
+  --tinte-urgente: color-mix(in srgb, var(--i2h-morado-profundo) 8%, var(--color-superficie));
+
   /* Estados de una tarea (PRD R11): texto e ícono */
   --estado-sin-asignar: rgba(255,255,255,0.64);
   --estado-pendiente: var(--i2h-blanco);
@@ -229,22 +234,29 @@ Cada componente cubre lo que necesita un perfil del PRD:
   4. Lugar (meta).
   5. Barra de progreso de 6 px con el texto «3 de 5 pasos · 60 %».
   6. Iniciales de los responsables (máximo 3 + «+2»).
-- **Fondo y borde:** superficie #0B0612, borde 2 px blanco 14 %.
+- **Fondo y borde:** superficie #0B0612, borde 2 px blanco 14 %. **Decisión del dueño, 14 de diciembre de 2026:** color de tarjeta por plazo, para distinguir de un vistazo vencida, por vencer y urgente. Franja izquierda de 4 px (`--esp-1`) + borde del mismo color: rojo (`--sdt-rojo`) si está vencida; ámbar (`--sdt-ambar`) si está por vencer (≤ 60 min); morado profundo (`--i2h-morado-profundo`) si es urgente y aún no está vencida ni por vencer. Tinte de fondo al 8 % del mismo color (`--tinte-vencida`, `--tinte-por-vencer`, `--tinte-urgente`); el texto blanco sobre ese fondo sigue ≥ 4,5:1. Si es urgente **y** vencida o por vencer, la franja y el borde llevan el color del plazo (rojo o ámbar) y la marca Urgente sigue con su etiqueta de fondo morado profundo. Pendiente a tiempo (sin esas marcas) conserva el borde neutro. En ejecución a tiempo conserva la franja lima de «ahora». Siempre texto + ícono (insignia); nunca solo color (D-02). La misma tarjeta se usa en el tablero del administrador, sin cambiar su agrupación (R31).
 - **Estados de interacción:**
   - **reposo**
-  - **hover** (escritorio): el borde pasa a blanco 45 %.
+  - **hover** (escritorio): el borde pasa a blanco 45 % en la tarjeta neutra. En vencida, por vencer y urgente el borde de plazo se mantiene.
   - **foco**: anillo lima de 2 px, separado 2 px.
   - **presionada**: el fondo se aclara a blanco 4 % sobre la superficie.
   - **bloqueada «En edición»**: contenido en blanco 64 %, candado y «En edición · Mateo Cruz»; no se abre para nadie más que quien edita (R13).
-- **Variantes por estado:** las 5 de 4.2. **Completada:** el título pasa a blanco 64 % y se muestran quién completó y la hora. **Vencida:** el temporizador va en rojo.
+- **Variantes por estado:** las 5 de 4.2. **Completada:** el título pasa a blanco 64 % y se muestran quién completó y la hora. **Vencida:** el temporizador va en rojo, y la tarjeta usa franja y borde rojos.
 - **Tamaño:** ancho completo en el celular; mínimo 320 px en la cuadrícula de escritorio. Toda la tarjeta es el área táctil (mínimo 48 px de alto).
 
 ### 5.3 Tarjeta señal («Vence primero»)
-- **Una por vista.** Fondo morado, texto tinta (5,83:1).
-- **Contenido:** kicker «VENCE PRIMERO», cifra en Big Shoulders («42 MIN»), nombre de la tarea en Sora 600 a 17 px (`--fs-titulo-tarea`), lugar, avance.
+- **Una por vista.** Fondo morado, texto tinta (5,83:1). Como máximo un bloque morado sólido (DD-03, D-08).
+- **Contenido:** kicker «VENCE PRIMERO», cifra en Big Shoulders («42 MIN»), nombre de la tarea en Sora 600 a 17 px (`--fs-titulo-tarea`), lugar, avance. Si está vencida, insignia Vencida (texto + ícono) y, si aplica, la marca Urgente.
 - Entra con un barrido de 900 ms una sola vez (sin animación si se pidió reducir movimiento).
-- Muestra la tarea Por vencer o En ejecución más cercana del usuario. **Si no hay ninguna, no aparece.**
-- **Es un botón** y abre el detalle de esa tarea. En la lista de debajo no se repite. El resto de la lista va por cercanía al vencimiento (R35): una urgente a 1 h 12 min queda antes que una pendiente a 2 h 42 min.
+- Destaca la tarea abierta más crítica (vencidas primero, la más vencida; si no hay, la más cercana al límite). **Si no hay tareas abiertas, no aparece.**
+- **Decisión del dueño, 14 de diciembre de 2026:** si la destacada está **vencida**, no se usa el bloque morado (engañaría el plazo). Va con tratamiento rojo: superficie con tinte `--tinte-vencida`, franja y borde `--sdt-rojo`, insignia Vencida y cifra en rojo. Sigue habiendo como máximo un bloque morado sólido (cero, en ese caso). Si no está vencida, la señal sigue morada.
+- **Es un botón** y abre el detalle de esa tarea. En la lista de debajo no se repite.
+
+### 5.3.1 Lista «Mis tareas» (decisión del dueño, 14 de diciembre de 2026)
+- Las abiertas se parten en tres secciones, en este orden: **Vencidas**, **Por vencer** (faltan 60 min o menos; misma regla que la marca Por vencer del tablero) y **Pendientes** (el resto a tiempo, incluidas las En ejecución que no estén por vencer; En ejecución se ve con su insignia).
+- Cada sección lleva kicker + título H2 con el total (`Vencidas · 2`), igual que Completadas. Las secciones vacías no se muestran.
+- Dentro de cada sección: urgentes primero y luego por cercanía al vencimiento. En Vencidas, la más vencida primero.
+- Las secciones se recalculan en vivo con el reloj de plazos: una tarea pasa de Pendientes a Por vencer y a Vencidas sin recargar.
 
 ### 5.4 Ítem de checklist
 - **Anatomía:** casilla de 24 px (borde 2 px blanco 45 %) + texto del paso (16 px) + debajo, si está marcado, «Ana Torres · 09:31» (meta). Toda la fila es el área táctil, de **56 px de alto**.
@@ -438,7 +450,7 @@ print(round(contraste(mezcla('#FFFFFF', 0.45, '#0B0612'), hx('#0B0612')), 2))  #
 2. Usar exactamente los nombres de estado del PRD: **Sin asignar, Pendiente, En ejecución, Vencida, Completada**. Y las marcas **Por vencer, Urgente, En edición, Fuera de hora**, siempre con texto + ícono.
 3. Calcular el estado con las reglas del PRD (R11–R13) y mostrar una insignia de estado en cada tarjeta.
 4. Mostrar el temporizador con su palabra («Faltan», «Venció hace», «Completada»).
-5. Poner una sola tarjeta señal morada por vista, y solo si hay una tarea Por vencer o En ejecución del usuario.
+5. Poner como máximo una tarjeta señal morada sólida por vista. Si la destacada está vencida, usar el tratamiento rojo de 5.3, no un bloque morado.
 6. Usar el lima solo para: el punto de «En ejecución», el paso marcado, el foco, la pestaña activa y una cifra clave por vista.
 7. Dar a cada control un área táctil de 48 × 48 px o más, y un foco visible lima.
 8. Mostrar la banda «Sin conexión» y bloquear los pasos cuando no haya internet.

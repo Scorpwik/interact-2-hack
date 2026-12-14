@@ -35,6 +35,11 @@
   --color-error: var(--sdt-rojo);
   --color-aviso: var(--sdt-ambar);
 
+  /* Tinte de tarjeta por plazo (≤ 8 %; decisión del dueño, 14 dic 2026) */
+  --tinte-vencida: color-mix(in srgb, var(--sdt-rojo) 8%, var(--color-superficie));
+  --tinte-por-vencer: color-mix(in srgb, var(--sdt-ambar) 8%, var(--color-superficie));
+  --tinte-urgente: color-mix(in srgb, var(--i2h-morado-profundo) 8%, var(--color-superficie));
+
   /* Estados de una tarea (PRD R11): texto e ícono */
   --estado-sin-asignar: rgba(255,255,255,0.64);
   --estado-pendiente: var(--i2h-blanco);
@@ -194,6 +199,9 @@
   --color-exito: var(--color-exito);
   --color-error: var(--color-error);
   --color-aviso: var(--color-aviso);
+  --color-tinte-vencida: var(--tinte-vencida);
+  --color-tinte-por-vencer: var(--tinte-por-vencer);
+  --color-tinte-urgente: var(--tinte-urgente);
 
   --color-estado-sin-asignar: var(--estado-sin-asignar);
   --color-estado-pendiente: var(--estado-pendiente);

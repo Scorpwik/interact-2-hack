@@ -45,7 +45,7 @@ export function MarcoApp({
       >
         <div className="mx-auto w-full min-w-0 max-w-[length:var(--ancho-contenido,1200px)]">
           <ActivarAvisosCliente />
-          <div key={ruta} className="entrada-ui min-w-0">
+          <div key={ruta} className="entrada-ui contenido-animado min-w-0">
             <Suspense fallback={null}>
               <EnlaceRegresar />
             </Suspense>

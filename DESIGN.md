@@ -206,10 +206,12 @@ Big Shoulders **nunca** baja de 24 px ni va en párrafos. Sora respeta el tamañ
 | --- | --- | --- |
 | `--mov-ui` | 200 ms, `--curva` | Hover, foco, marcar un paso, abrir un menú, mostrar un aviso |
 | `--mov-barrido` | 900 ms, `--curva-barrido` | Solo la entrada de la tarjeta señal, una vez por carga |
+| `--mov-entrada` | 550 ms, `--curva` | Entrada de títulos (desde la izquierda), secciones, tarjetas y gráficas al abrir cada página |
+| `--mov-cascada` | 60 ms | Retraso entre tarjetas seguidas para que entren en cascada (máximo 12) |
 | Lineal | — | Barra de progreso y temporizador (brandboard: «Lineal: solo progreso y cuentas regresivas») |
 | Reducir movimiento | — | Con «reducir movimiento» activado, todo aparece sin animación |
 
-No hay animaciones de entrada en listas ni en el tablero (audit A-16), ni rebotes (brandboard sec. 10).
+Desde el 14 de diciembre de 2026, a pedido del cliente, títulos, tarjetas, filas y gráficas tienen animación de entrada en los paneles de admin y estudiante (clase `contenido-animado` en `MarcoApp`). Se animan solo al montar, no al actualizarse en tiempo real, sin rebotes (brandboard sec. 10) y nunca con «reducir movimiento».
 
 ## 5. Componentes
 

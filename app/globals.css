@@ -90,6 +90,8 @@
   /* Movimiento */
   --mov-ui: 200ms;
   --mov-barrido: 900ms;   /* solo entrada de la tarjeta señal, una vez */
+  --mov-entrada: 550ms;   /* entrada de títulos, tarjetas y gráficas al abrir una página */
+  --mov-cascada: 60ms;    /* retraso entre tarjetas seguidas */
   --mov-aviso-confirmacion: 2000ms;
   --mov-aviso-estado: 4000ms;
   --curva: cubic-bezier(0.16, 1, 0.3, 1);
@@ -392,5 +394,127 @@
   .aparece-marca,
   .progreso-circular {
     animation: none;
+  }
+}
+
+/* Animaciones de entrada de cada página: títulos, secciones, tarjetas y gráficas. */
+@keyframes entrada-titulo {
+  from {
+    opacity: 0;
+    transform: translateX(calc(var(--esp-5) * -1));
+    letter-spacing: 0.08em;
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes entrada-tarjeta {
+  from {
+    opacity: 0;
+    transform: translateY(var(--esp-5)) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes entrada-grafica {
+  from {
+    opacity: 0;
+    transform: scale(0.85) rotate(-8deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .contenido-animado h1 {
+    animation: entrada-titulo var(--mov-entrada) var(--curva) both;
+  }
+
+  .contenido-animado h2 {
+    animation: entrada-titulo var(--mov-entrada) var(--curva) 120ms both;
+  }
+
+  .contenido-animado section,
+  .contenido-animado [role="search"] {
+    animation: entrada-tarjeta var(--mov-entrada) var(--curva) 80ms both;
+  }
+
+  .contenido-animado .grid > *,
+  .contenido-animado ul > li {
+    animation: entrada-tarjeta var(--mov-entrada) var(--curva) both;
+    animation-delay: calc(var(--mov-cascada) * 12);
+  }
+
+  .contenido-animado .grid > :nth-child(1),
+  .contenido-animado ul > li:nth-child(1) {
+    animation-delay: calc(var(--mov-cascada) * 1);
+  }
+
+  .contenido-animado .grid > :nth-child(2),
+  .contenido-animado ul > li:nth-child(2) {
+    animation-delay: calc(var(--mov-cascada) * 2);
+  }
+
+  .contenido-animado .grid > :nth-child(3),
+  .contenido-animado ul > li:nth-child(3) {
+    animation-delay: calc(var(--mov-cascada) * 3);
+  }
+
+  .contenido-animado .grid > :nth-child(4),
+  .contenido-animado ul > li:nth-child(4) {
+    animation-delay: calc(var(--mov-cascada) * 4);
+  }
+
+  .contenido-animado .grid > :nth-child(5),
+  .contenido-animado ul > li:nth-child(5) {
+    animation-delay: calc(var(--mov-cascada) * 5);
+  }
+
+  .contenido-animado .grid > :nth-child(6),
+  .contenido-animado ul > li:nth-child(6) {
+    animation-delay: calc(var(--mov-cascada) * 6);
+  }
+
+  .contenido-animado .grid > :nth-child(7),
+  .contenido-animado ul > li:nth-child(7) {
+    animation-delay: calc(var(--mov-cascada) * 7);
+  }
+
+  .contenido-animado .grid > :nth-child(8),
+  .contenido-animado ul > li:nth-child(8) {
+    animation-delay: calc(var(--mov-cascada) * 8);
+  }
+
+  .contenido-animado .grid > :nth-child(9),
+  .contenido-animado ul > li:nth-child(9) {
+    animation-delay: calc(var(--mov-cascada) * 9);
+  }
+
+  .contenido-animado .grid > :nth-child(10),
+  .contenido-animado ul > li:nth-child(10) {
+    animation-delay: calc(var(--mov-cascada) * 10);
+  }
+
+  .contenido-animado .grid > :nth-child(11),
+  .contenido-animado ul > li:nth-child(11) {
+    animation-delay: calc(var(--mov-cascada) * 11);
+  }
+
+  .contenido-animado .progreso-circular {
+    animation:
+      entrada-grafica var(--mov-entrada) var(--curva) both,
+      llenar-cumplimiento var(--mov-barrido) var(--curva-barrido) both;
+  }
+
+  .contenido-animado .progreso-lineal {
+    transform-origin: left center;
+    animation: carga-barra var(--mov-barrido) var(--curva) 250ms both;
   }
 }

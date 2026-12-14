@@ -15,11 +15,11 @@ function acentoDePlazo(tarea: TareaTarjeta): string {
   if (tarea.marcas.includes("por_vencer")) {
     return "border-aviso border-l-esp-1 bg-tinte-por-vencer";
   }
+  if (tarea.estado === "en_ejecucion") {
+    return "border-exito border-l-esp-1 bg-tinte-ejecucion";
+  }
   if (tarea.marcas.includes("urgente")) {
     return "border-marca-urgente-fondo border-l-esp-1 bg-tinte-urgente";
-  }
-  if (tarea.estado === "en_ejecucion") {
-    return "border-borde border-l-esp-1 border-l-exito bg-superficie";
   }
   return "border-borde bg-superficie";
 }

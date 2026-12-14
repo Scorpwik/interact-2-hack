@@ -98,7 +98,9 @@ export function TableroVista({
               ? "aviso"
               : grupo.clave === "vencida"
                 ? "error"
-                : "normal"
+                : grupo.clave === "en_ejecucion"
+                  ? "exito"
+                  : "normal"
           }
         >
           {grupo.tareas.map((tarea) => (

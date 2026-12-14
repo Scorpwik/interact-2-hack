@@ -39,6 +39,7 @@
   --tinte-vencida: color-mix(in srgb, var(--sdt-rojo) 8%, var(--color-superficie));
   --tinte-por-vencer: color-mix(in srgb, var(--sdt-ambar) 8%, var(--color-superficie));
   --tinte-urgente: color-mix(in srgb, var(--i2h-morado-profundo) 8%, var(--color-superficie));
+  --tinte-ejecucion: color-mix(in srgb, var(--i2h-lima) 8%, var(--color-superficie));
 
   /* Estados de una tarea (PRD R11): texto e ícono */
   --estado-sin-asignar: rgba(255,255,255,0.64);
@@ -204,6 +205,7 @@
   --color-tinte-vencida: var(--tinte-vencida);
   --color-tinte-por-vencer: var(--tinte-por-vencer);
   --color-tinte-urgente: var(--tinte-urgente);
+  --color-tinte-ejecucion: var(--tinte-ejecucion);
 
   --color-estado-sin-asignar: var(--estado-sin-asignar);
   --color-estado-pendiente: var(--estado-pendiente);

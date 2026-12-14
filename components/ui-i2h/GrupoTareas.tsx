@@ -16,7 +16,7 @@ export function GrupoTareas({
 }: {
   titulo: string;
   cantidad: number;
-  tono?: "aviso" | "error" | "normal";
+  tono?: "aviso" | "error" | "exito" | "normal";
   children: ReactNode;
 }) {
   const [abierto, setAbierto] = useState(true);
@@ -25,7 +25,9 @@ export function GrupoTareas({
       ? "text-aviso"
       : tono === "error"
         ? "text-error"
-        : "text-texto";
+        : tono === "exito"
+          ? "text-exito"
+          : "text-texto";
 
   return (
     <section className="flex flex-col gap-esp-4 border-t-4 border-t-accion pt-esp-4">

@@ -46,6 +46,8 @@ export function DeslizarParaCompletar({
     if (inerte) return;
     const pistaEl = pistaRef.current;
     if (!pistaEl) return;
+    // En celular, evita que el navegador tome el gesto como scroll y cancele el arrastre.
+    evento.preventDefault();
     arrastre.current = false;
     const inicioX = evento.clientX;
     const boton = evento.currentTarget;
@@ -108,7 +110,7 @@ export function DeslizarParaCompletar({
       </p>
       <div
         ref={pistaRef}
-        className="relative h-[length:var(--alto-paso)] overflow-hidden border-2 border-borde-control"
+        className="relative h-[length:var(--alto-paso)] touch-none select-none overflow-hidden border-2 border-borde-control"
         onClick={(evento) => {
           if ((evento.target as HTMLElement).closest("button")) return;
           window.setTimeout(pedirConfirmacion, 0);
@@ -137,7 +139,7 @@ export function DeslizarParaCompletar({
               window.setTimeout(() => setConfirmar(true), 0);
             }
           }}
-          className={`absolute top-1/2 size-esp-7 -translate-y-1/2 ${inerte ? "bg-borde" : "bg-accion"} focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foco`}
+          className={`absolute top-1/2 size-esp-7 -translate-y-1/2 touch-none select-none ${inerte ? "bg-borde" : "bg-accion"} focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foco`}
           style={{
             left: `calc((100% - var(--tactil-min)) * ${progreso})`,
           }}

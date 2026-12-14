@@ -1,4 +1,5 @@
 import { BarraBusqueda } from "@/components/ui-i2h/BarraBusqueda";
+import { GrupoTareas } from "@/components/ui-i2h/GrupoTareas";
 import { EstadoVacio } from "@/components/ui-i2h/EstadoVacio";
 import { TarjetaSenal } from "@/components/ui-i2h/TarjetaSenal";
 import { TarjetaTarea } from "@/components/ui-i2h/TarjetaTarea";
@@ -42,35 +43,29 @@ export function MisTareasVista({
         <TarjetaSenal tarea={senal} href={`/tarea/${senal.id}`} />
       ) : null}
       {visibles.map((seccion) => (
-        <section
+        <GrupoTareas
           key={seccion.clave}
-          className="flex flex-col gap-esp-4 border-t-4 border-t-accion pt-esp-4"
+          titulo={seccion.titulo}
+          cantidad={seccion.tareas.length}
+          tono={
+            seccion.clave === "vencida"
+              ? "error"
+              : seccion.clave === "por_vencer"
+                ? "aviso"
+                : "normal"
+          }
         >
-          <h2 className="font-display text-h2 font-black uppercase">
-            {seccion.titulo} · {seccion.tareas.length}
-          </h2>
-          <ul className="flex flex-col gap-esp-5">
-            {seccion.tareas.map((tarea) => (
-              <li key={tarea.id} className="min-w-0">
-                <TarjetaTarea tarea={tarea} href={`/tarea/${tarea.id}`} />
-              </li>
-            ))}
-          </ul>
-        </section>
+          {seccion.tareas.map((tarea) => (
+            <TarjetaTarea key={tarea.id} tarea={tarea} href={`/tarea/${tarea.id}`} />
+          ))}
+        </GrupoTareas>
       ))}
       {completadas.length > 0 ? (
-        <section className="flex flex-col gap-esp-4 border-t-4 border-t-accion pt-esp-4">
-          <h2 className="font-display text-h2 font-black uppercase">
-            Completadas · {completadas.length}
-          </h2>
-          <ul className="flex flex-col gap-esp-5">
-            {completadas.map((tarea) => (
-              <li key={tarea.id} className="min-w-0">
-                <TarjetaTarea tarea={tarea} href={`/tarea/${tarea.id}`} />
-              </li>
-            ))}
-          </ul>
-        </section>
+        <GrupoTareas titulo="Completadas" cantidad={completadas.length}>
+          {completadas.map((tarea) => (
+            <TarjetaTarea key={tarea.id} tarea={tarea} href={`/tarea/${tarea.id}`} />
+          ))}
+        </GrupoTareas>
       ) : null}
     </div>
   );

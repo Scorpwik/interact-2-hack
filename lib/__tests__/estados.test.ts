@@ -217,3 +217,14 @@ describe("formatearHora", () => {
     expect(formatearHora(new Date("2026-12-02T14:12:00.000Z"))).toBe("09:12");
   });
 });
+
+describe("borde del vencimiento", () => {
+  it("un ms después del límite es vencida y no dice Faltan", () => {
+    const datos = caso({ responsables: 1, pasosMarcados: 0, venceMin: 0 });
+    const despues = new Date(datos.ahora.getTime() + 1);
+    const conAhora = { ...datos, ahora: despues };
+    expect(calcularEstado(conAhora)).toBe("vencida");
+    expect(temporizador(conAhora, despues).palabra).toBe("Venció hace");
+    expect(temporizador(conAhora, despues).tono).toBe("error");
+  });
+});

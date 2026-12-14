@@ -5,6 +5,7 @@ import "./barrido-senal.css";
 import type { TareaTarjeta } from "@/lib/tipos";
 
 import { BarraProgreso } from "./BarraProgreso";
+import { Insignia } from "./Insignia";
 
 export function TarjetaSenal({
   tarea,
@@ -13,10 +14,16 @@ export function TarjetaSenal({
   tarea: TareaTarjeta;
   href?: string;
 }) {
+  const vencida = tarea.estado === "vencida";
   const inner = (
     <>
-      <p className="font-texto text-kicker font-semibold uppercase text-texto-sobre-accion">
-        Vence primero · Faltan
+      <div className="flex flex-wrap items-center gap-esp-2">
+        <Insignia tipo={tarea.estado} />
+      </div>
+      <p className="mt-esp-2 font-texto text-kicker font-semibold uppercase text-texto-sobre-accion">
+        {vencida
+          ? tarea.temporizador.palabra
+          : `Vence primero · ${tarea.temporizador.palabra}`}
       </p>
       <p className="mt-esp-2 font-display text-cifra font-black uppercase leading-none text-texto-sobre-accion">
         {tarea.temporizador.valor}

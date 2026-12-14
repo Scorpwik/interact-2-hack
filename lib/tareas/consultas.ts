@@ -1,12 +1,12 @@
 import { calcularEstado, calcularMarcas } from "@/lib/estados";
 import { crearClienteServidor } from "@/lib/supabase/servidor";
 import { formatearHora, temporizador } from "@/lib/tiempo";
+import type { TareaConPlazo } from "@/lib/plazos";
 import { fechaISOEnEcuador } from "@/lib/usuarios/dias";
 import type {
   BloqueDisponibilidad,
   OpcionResponsable,
   PersonaResumen,
-  TareaTarjeta,
 } from "@/lib/tipos";
 
 const COLUMNAS_VISTA =
@@ -41,7 +41,7 @@ export function aTareaTarjeta(
   fila: FilaVista,
   responsables: PersonaResumen[],
   ahora: Date,
-): TareaTarjeta | null {
+): TareaConPlazo | null {
   if (!fila.id || !fila.nombre || !fila.lugar || !fila.vence_en) return null;
   const venceEn = new Date(fila.vence_en);
   const completadaEn = fila.completada_en ? new Date(fila.completada_en) : null;
@@ -72,12 +72,15 @@ export function aTareaTarjeta(
     iniciadaPor: fila.iniciada_por_nombre ?? undefined,
     completadaPor: fila.completada_por_nombre ?? undefined,
     completadaEn: completadaEn ? formatearHora(completadaEn) : undefined,
+    venceEnIso: fila.vence_en,
+    completadaEnIso: fila.completada_en,
+    editandoDesdeIso: fila.editando_desde,
   };
 }
 
 export async function listarTareasTarjeta(
   ahora?: Date,
-): Promise<TareaTarjeta[]> {
+): Promise<TareaConPlazo[]> {
   const supabase = await crearClienteServidor();
   const instante = ahora ?? new Date();
   const { data: filas, error } = await supabase
@@ -135,13 +138,13 @@ export async function listarTareasTarjeta(
         instante,
       ),
     )
-    .filter((tarea): tarea is TareaTarjeta => tarea !== null);
+    .filter((tarea): tarea is TareaConPlazo => tarea !== null);
 }
 
 export async function obtenerTareaTarjeta(
   id: string,
   ahora?: Date,
-): Promise<TareaTarjeta | null> {
+): Promise<TareaConPlazo | null> {
   const supabase = await crearClienteServidor();
   const instante = ahora ?? new Date();
   const { data: fila } = await supabase

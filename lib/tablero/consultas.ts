@@ -69,12 +69,7 @@ export async function listarTareasTablero(
       instante,
     );
     if (!tarjeta || !fila.vence_en) continue;
-    resultado.push({
-      ...tarjeta,
-      venceEnIso: fila.vence_en,
-      completadaEnIso: fila.completada_en,
-      editandoDesdeIso: fila.editando_desde,
-    });
+    resultado.push(tarjeta);
   }
   return resultado;
 }

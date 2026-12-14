@@ -13,33 +13,37 @@ import {
   registrarPresencia,
 } from "@/lib/ejecucion/acciones";
 import { motivoCompletar } from "@/lib/ejecucion/motivo";
-import type { PasoVista, TareaDetalle } from "@/lib/tipos";
+import { aplicarPlazo, type TareaDetalleConPlazo } from "@/lib/plazos";
+import { useAhoraPlazos } from "@/lib/tiempo-real/use-ahora-plazos";
+import type { PasoVista } from "@/lib/tipos";
 
 export function DetalleTareaCliente({
   inicial,
   esResponsable,
 }: {
-  inicial: TareaDetalle;
+  inicial: TareaDetalleConPlazo;
   esResponsable: boolean;
 }) {
   const router = useRouter();
   const enLinea = useEnLinea();
+  const ahora = useAhoraPlazos([inicial]);
+  const plazo = aplicarPlazo(inicial, ahora);
   const [pasos, setPasos] = useState<PasoVista[]>(inicial.pasos);
   const [observacion, setObservacion] = useState("");
   const [guardando, setGuardando] = useState(false);
   const guardandoCuenta = useRef(0);
 
   useEffect(() => {
-    if (!esResponsable || inicial.estado === "completada") return;
+    if (!esResponsable || plazo.estado === "completada") return;
     void registrarPresencia(inicial.id);
     const id = window.setInterval(() => {
       void registrarPresencia(inicial.id);
     }, 60 * 1000);
     return () => window.clearInterval(id);
-  }, [esResponsable, inicial.id, inicial.estado]);
+  }, [esResponsable, inicial.id, plazo.estado]);
 
-  const completada = inicial.estado === "completada";
-  const vencida = inicial.estado === "vencida";
+  const completada = plazo.estado === "completada";
+  const vencida = plazo.estado === "vencida";
   const soloLectura = completada || !esResponsable;
   const sinConexion = !enLinea;
   const motivo = useMemo(
@@ -47,7 +51,7 @@ export function DetalleTareaCliente({
     [pasos, observacion],
   );
 
-  const tarea: TareaDetalle = { ...inicial, pasos };
+  const tarea = { ...plazo, pasos };
 
   function marcarGuardando() {
     guardandoCuenta.current += 1;

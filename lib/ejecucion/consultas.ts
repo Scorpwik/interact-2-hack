@@ -1,12 +1,11 @@
 import { aTareaTarjeta } from "@/lib/tareas/consultas";
+import { elegirSenal, ordenarTareasAbiertas, type TareaConPlazo, type TareaDetalleConPlazo } from "@/lib/plazos";
 import { crearClienteServidor } from "@/lib/supabase/servidor";
 import { formatearHora } from "@/lib/tiempo";
 import type {
   ObservacionVista,
   PasoVista,
   PersonaResumen,
-  TareaDetalle,
-  TareaTarjeta,
 } from "@/lib/tipos";
 
 function inicialesDe(nombre: string): string {
@@ -25,9 +24,9 @@ function aPersona(id: string, nombre: string, telefono?: string): PersonaResumen
 }
 
 export async function listarMisTareas(perfilId: string): Promise<{
-  senal?: TareaTarjeta;
-  tareas: TareaTarjeta[];
-  completadas: TareaTarjeta[];
+  senal?: TareaConPlazo;
+  tareas: TareaConPlazo[];
+  completadas: TareaConPlazo[];
 }> {
   const supabase = await crearClienteServidor();
   const ahora = new Date();
@@ -73,7 +72,7 @@ export async function listarMisTareas(perfilId: string): Promise<{
     }
   }
 
-  const tarjetas: { tarea: TareaTarjeta; completadaIso: string }[] = [];
+  const tarjetas: { tarea: TareaConPlazo; completadaIso: string }[] = [];
   for (const fila of filas ?? []) {
     const tarjeta = aTareaTarjeta(
       fila,
@@ -89,23 +88,24 @@ export async function listarMisTareas(perfilId: string): Promise<{
       item.tarea.paraTodos ||
       item.tarea.responsables.some((persona) => persona.id === perfilId),
   );
-  const abiertas = propias
-    .filter((item) => item.tarea.estado !== "completada")
-    .map((item) => item.tarea);
+  const abiertas = ordenarTareasAbiertas(
+    propias.map((item) => item.tarea),
+    ahora,
+  );
   const completadas = propias
     .filter((item) => item.tarea.estado === "completada")
     .sort((a, b) => a.completadaIso.localeCompare(b.completadaIso))
     .reverse()
     .map((item) => item.tarea);
 
-  const senal = abiertas[0];
+  const senal = elegirSenal(abiertas);
 
   return { senal, tareas: abiertas, completadas };
 }
 
 export async function obtenerDetalleTarea(
   id: string,
-): Promise<TareaDetalle | null> {
+): Promise<TareaDetalleConPlazo | null> {
   const supabase = await crearClienteServidor();
   const ahora = new Date();
   const { data: fila } = await supabase

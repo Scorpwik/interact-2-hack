@@ -1,43 +1,18 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
 
 import { TiempoRealTablero } from "@/app/(admin)/tablero/tiempo-real";
 import { TableroVista } from "@/components/pantallas/TableroVista";
-import { calcularEstado, calcularMarcas } from "@/lib/estados";
-import { temporizador } from "@/lib/tiempo";
+import { aplicarPlazo } from "@/lib/plazos";
+import { useAhoraPlazos } from "@/lib/tiempo-real/use-ahora-plazos";
 import {
   agrupar,
   contarTotales,
   type OrdenTablero,
   type TareaTablero,
 } from "@/lib/tablero/agrupar";
-
-function recalcular(tareas: TareaTablero[], ahora: Date): TareaTablero[] {
-  return tareas.map((tarea) => {
-    const venceEn = new Date(tarea.venceEnIso);
-    const datos = {
-      responsables: tarea.responsables.length,
-      pasosMarcados: tarea.pasosMarcados,
-      venceEn,
-      ahora,
-      urgente: Boolean(tarea.paraTodos),
-      editandoDesde: tarea.editandoDesdeIso
-        ? new Date(tarea.editandoDesdeIso)
-        : null,
-      completadaEn: tarea.completadaEnIso
-        ? new Date(tarea.completadaEnIso)
-        : null,
-    };
-    return {
-      ...tarea,
-      estado: calcularEstado(datos),
-      marcas: calcularMarcas(datos),
-      temporizador: temporizador(datos, ahora),
-    };
-  });
-}
 
 function leerOrden(valor: string | null): OrdenTablero {
   if (
@@ -68,15 +43,13 @@ export function TableroCliente({
 }) {
   const pathname = usePathname();
   const params = useSearchParams();
-  const [ahora, setAhora] = useState(() => new Date());
+  const ahora = useAhoraPlazos(inicial);
   const [orden, setOrden] = useState(() => leerOrden(params.get("orden")));
 
-  useEffect(() => {
-    const id = window.setInterval(() => setAhora(new Date()), 60 * 1000);
-    return () => window.clearInterval(id);
-  }, []);
-
-  const tareas = useMemo(() => recalcular(inicial, ahora), [inicial, ahora]);
+  const tareas = useMemo(
+    () => inicial.map((tarea) => aplicarPlazo(tarea, ahora)),
+    [inicial, ahora],
+  );
   const totales = useMemo(() => contarTotales(tareas), [tareas]);
   const grupos = useMemo(() => agrupar(tareas, { orden }), [tareas, orden]);
 

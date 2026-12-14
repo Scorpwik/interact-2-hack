@@ -16,9 +16,11 @@ import {
   marcarPaso,
 } from "@/lib/ejecucion/acciones";
 import { motivoCompletar } from "@/lib/ejecucion/motivo";
+import { aplicarPlazo, type TareaDetalleConPlazo } from "@/lib/plazos";
 import { EliminarTareaBoton } from "@/app/(admin)/tareas/[id]/editar/eliminar-boton";
 import { reabrirTarea } from "@/lib/tareas/reabrir";
-import type { EventoEjecucion, PasoVista, TareaDetalle } from "@/lib/tipos";
+import { useAhoraPlazos } from "@/lib/tiempo-real/use-ahora-plazos";
+import type { EventoEjecucion, PasoVista } from "@/lib/tipos";
 
 const FOCO =
   "inline-flex min-h-esp-7 items-center justify-center border-2 border-accion px-esp-4 font-texto text-boton font-semibold text-accion focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foco";
@@ -28,12 +30,14 @@ export function DetalleTableroCliente({
   eventos,
   esResponsable,
 }: {
-  inicial: TareaDetalle;
+  inicial: TareaDetalleConPlazo;
   eventos: EventoEjecucion[];
   esResponsable: boolean;
 }) {
   const router = useRouter();
   const enLinea = useEnLinea();
+  const ahora = useAhoraPlazos([inicial]);
+  const plazo = aplicarPlazo(inicial, ahora);
   const [pasos, setPasos] = useState<PasoVista[]>(inicial.pasos);
   const [observacion, setObservacion] = useState("");
   const [guardando, setGuardando] = useState(false);
@@ -41,14 +45,15 @@ export function DetalleTableroCliente({
   const [, startTransition] = useTransition();
   const [confirmarReabrir, setConfirmarReabrir] = useState(false);
 
-  const completada = inicial.estado === "completada";
+  const completada = plazo.estado === "completada";
+  const vencida = plazo.estado === "vencida";
   const puedeEditar =
-    inicial.estado === "pendiente" || inicial.estado === "sin_asignar";
+    plazo.estado === "pendiente" || plazo.estado === "sin_asignar";
   const puedeEliminar =
-    inicial.estado === "pendiente" ||
-    inicial.estado === "vencida" ||
-    (inicial.estado === "sin_asignar" && inicial.pasosMarcados === 0);
-  const puedeReasignar = inicial.estado === "vencida";
+    plazo.estado === "pendiente" ||
+    plazo.estado === "vencida" ||
+    (plazo.estado === "sin_asignar" && plazo.pasosMarcados === 0);
+  const puedeReasignar = plazo.estado === "vencida";
   const soloLectura = completada || !esResponsable;
   const sinConexion = !enLinea;
   const motivo = useMemo(
@@ -56,10 +61,10 @@ export function DetalleTableroCliente({
     [pasos, observacion],
   );
 
-  const tarea: TareaDetalle = {
-    ...inicial,
+  const tarea = {
+    ...plazo,
     pasos,
-    iniciadaPor: inicial.iniciadaPor,
+    iniciadaPor: plazo.iniciadaPor,
   };
 
   function marcarGuardando() {
@@ -114,7 +119,12 @@ export function DetalleTableroCliente({
 
   return (
     <div className="mx-auto flex w-full max-w-3xl flex-col gap-esp-5">
-      {inicial.estado === "en_ejecucion" && inicial.iniciadaPor ? (
+      {vencida && esResponsable ? (
+        <p className="font-texto text-cuerpo text-aviso">
+          Se venció. Si la completas ahora, quedará Fuera de hora.
+        </p>
+      ) : null}
+      {plazo.estado === "en_ejecucion" && plazo.iniciadaPor ? (
         <p className="font-texto text-meta text-texto-suave">
           Inició {inicial.iniciadaPor}
         </p>

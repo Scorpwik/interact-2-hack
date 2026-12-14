@@ -1,3 +1,4 @@
+import type { TareaConPlazo } from "@/lib/plazos";
 import type { EstadoTarea, TareaTarjeta, TotalesTablero } from "@/lib/tipos";
 
 export type OrdenTablero = "vencimiento" | "reciente" | "estado" | "lugar";
@@ -10,11 +11,7 @@ export type ClaveGrupo =
   | "sin_asignar"
   | "completada";
 
-export type TareaTablero = TareaTarjeta & {
-  venceEnIso: string;
-  completadaEnIso?: string | null;
-  editandoDesdeIso?: string | null;
-};
+export type TareaTablero = TareaConPlazo;
 
 export const ORDEN_GRUPOS: ClaveGrupo[] = [
   "pendiente",

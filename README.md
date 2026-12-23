@@ -2,7 +2,7 @@
 
 Herramienta de organización de staff del hackathon Interact2Hack. Resuelve quién hace qué y cuándo: el estudiante ve qué le toca ahora y el administrador ve el tablero de cumplimiento. Proyecto final de Desarrollo Web 2 (USFQ).
 
-[![Demo en vivo](https://img.shields.io/badge/Demo-en%20vivo-2ea44f?style=for-the-badge)](https://interact-2-hack.vercel.app) &nbsp; [interact-2-hack.vercel.app](https://interact-2-hack.vercel.app) (redirige a `/login`: **solo entra quien tiene una cuenta creada por un administrador**)
+[![Demo en vivo](https://img.shields.io/badge/Demo-en%20vivo-2ea44f?style=for-the-badge)](https://interact-2-hack.vercel.app) &nbsp; [interact-2-hack.vercel.app](https://interact-2-hack.vercel.app) (redirige a `/login`; puedes entrar con las [cuentas de prueba](#probar-la-demo))
 
 <table>
   <tr>
@@ -18,6 +18,20 @@ Herramienta de organización de staff del hackathon Interact2Hack. Resuelve qui�
 </table>
 
 <sub>La pantalla de inicio de sesión es la real. El tablero y "Mis tareas" salen del catálogo de pantallas de la app (`/catalogo`, público) con **datos de ejemplo**, no de personas reales. También hay [el login en el celular](docs/capturas/login-movil.png).</sub>
+
+## Probar la demo
+
+Puedes entrar a la [demo en vivo](https://interact-2-hack.vercel.app/login) con estas cuentas de prueba públicas:
+
+| Rol | Correo | Contraseña |
+| --- | --- | --- |
+| Estudiante | `demo.estudiante@example.com` | `InteractDemo2026!` |
+| Administrador | `demo.admin@example.com` | `InteractAdminDemo2026!` |
+
+- **Estudiante:** abre "Mis tareas" con tareas de ejemplo asignadas, marca pasos y completa tareas.
+- **Administrador:** ve el tablero de cumplimiento, crea y reasigna tareas, y administra estudiantes, lugares y usuarios.
+
+Las dos cuentas trabajan solo con **datos de ejemplo** (personas, lugares y tareas inventadas). Están separadas de los datos reales del hackathon: no los ven ni los pueden cambiar. Las cuentas de prueba no permiten cambiar su contraseña ni su correo, y no se pueden borrar. Si alguien cambia los datos de ejemplo, se restauran con [supabase/reiniciar-demo.sql](supabase/reiniciar-demo.sql).
 
 ## Equipo y mi rol
 

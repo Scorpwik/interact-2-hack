@@ -3,6 +3,7 @@
 import type { EmailOtpType } from "@supabase/supabase-js";
 
 import { crearClienteAdmin } from "@/lib/supabase/admin";
+import { esCorreoDemoPublico } from "@/lib/demo/ambito";
 import { crearClienteServidor } from "@/lib/supabase/servidor";
 import type { ResultadoAccion } from "@/lib/tipos";
 import {
@@ -58,7 +59,10 @@ export async function pedirRecuperacion(
   if (!recortado) {
     return { ok: false, error: "Escribe el correo." };
   }
-  await enviarEnlaceDeRecuperacion(recortado);
+  // Las cuentas públicas de prueba no cambian de contraseña.
+  if (!esCorreoDemoPublico(recortado)) {
+    await enviarEnlaceDeRecuperacion(recortado);
+  }
   return { ok: true, datos: undefined };
 }
 

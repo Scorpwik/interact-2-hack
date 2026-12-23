@@ -27,12 +27,21 @@ export async function GET(peticion: Request) {
 
   const { data: perfiles } = await admin
     .from("perfiles")
-    .select("id, rol");
+    .select("id, rol, es_demo");
   const rolDe = new Map((perfiles ?? []).map((p) => [p.id, p.rol]));
+  const demoDe = new Map(
+    (perfiles ?? []).map((p) => [p.id, Boolean((p as { es_demo?: boolean }).es_demo)]),
+  );
 
   const { data: responsables } = await admin
     .from("responsables")
     .select("tarea, perfil");
+
+  // Ámbito de cada tarea: los avisos no cruzan entre datos reales y de prueba.
+  const { data: ambitos } = await admin.from("tareas").select("id, es_demo");
+  const tareaDemo = new Map(
+    (ambitos ?? []).map((t) => [t.id, Boolean((t as { es_demo?: boolean }).es_demo)]),
+  );
   const porTarea = new Map<string, Set<string>>();
   for (const fila of responsables ?? []) {
     const set = porTarea.get(fila.tarea) ?? new Set();
@@ -53,7 +62,9 @@ export async function GET(peticion: Request) {
       continue;
     }
     const asignados = porTarea.get(tarea.id) ?? new Set();
+    const esDemo = tareaDemo.get(tarea.id) ?? false;
     for (const sub of suscripciones ?? []) {
+      if ((demoDe.get(sub.perfil) ?? false) !== esDemo) continue;
       const rol = rolDe.get(sub.perfil);
       const esAdmin = rol === "admin";
       const esResponsable = asignados.has(sub.perfil) || Boolean(tarea.urgente);

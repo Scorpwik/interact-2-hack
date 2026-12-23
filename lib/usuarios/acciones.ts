@@ -6,6 +6,7 @@ import { obtenerPerfilActual, requiereAdmin } from "@/lib/auth/sesion";
 import { crearClienteAdmin } from "@/lib/supabase/admin";
 import { crearClienteServidor } from "@/lib/supabase/servidor";
 import { enviarAccesoAlCrear } from "@/lib/usuarios/correo";
+import { esCorreoDemoPublico, mismoAmbitoQueActual } from "@/lib/demo/ambito";
 import { validarFormularioUsuario } from "@/lib/usuarios/validacion";
 import type { BloqueDisponibilidad, ResultadoAccion, Rol } from "@/lib/tipos";
 
@@ -68,11 +69,14 @@ export async function editarUsuario(
   usuarioId: string,
   formData: FormData,
 ): Promise<ResultadoAccion<void>> {
-  await requiereAdmin();
+  const actual = await requiereAdmin();
+  if (!(await mismoAmbitoQueActual(actual.id, usuarioId))) {
+    return { ok: false, error: "Ese usuario no existe." };
+  }
   const supabase = await crearClienteServidor();
   const { data: fila } = await supabase
     .from("perfiles")
-    .select("id, es_super_admin")
+    .select("id, correo, es_super_admin")
     .eq("id", usuarioId)
     .maybeSingle();
   if (!fila) return { ok: false, error: "Ese usuario no existe." };
@@ -80,6 +84,9 @@ export async function editarUsuario(
   const validado = validarFormularioUsuario(formData, "editar");
   if (!validado.ok) return validado;
   const { nombre, correo, telefono, rol, bloques } = validado.datos;
+  if (esCorreoDemoPublico(fila.correo) && correo.trim().toLowerCase() !== fila.correo.toLowerCase()) {
+    return { ok: false, error: "La cuenta de prueba no puede cambiar de correo." };
+  }
   if (fila.es_super_admin && rol !== "admin") {
     return { ok: false, error: "No se puede cambiar el perfil del super administrador." };
   }
@@ -107,7 +114,10 @@ export async function editarUsuario(
 export async function eliminarUsuario(
   usuarioId: string,
 ): Promise<ResultadoAccion<void>> {
-  await requiereAdmin();
+  const actual = await requiereAdmin();
+  if (!(await mismoAmbitoQueActual(actual.id, usuarioId))) {
+    return { ok: false, error: "Ese usuario no existe." };
+  }
   const supabase = await crearClienteServidor();
   const { data: fila } = await supabase
     .from("perfiles")
@@ -148,7 +158,10 @@ export async function cambiarContrasenaDe(
   usuarioId: string,
   formData: FormData,
 ): Promise<ResultadoAccion<void>> {
-  await requiereAdmin();
+  const actual = await requiereAdmin();
+  if (!(await mismoAmbitoQueActual(actual.id, usuarioId))) {
+    return { ok: false, error: "Ese usuario no existe." };
+  }
   const supabase = await crearClienteServidor();
   const { data: fila } = await supabase
     .from("perfiles")
@@ -179,6 +192,9 @@ export async function cambiarMiContrasena(
 ): Promise<ResultadoAccion<void>> {
   const perfil = await obtenerPerfilActual();
   if (!perfil) return { ok: false, error: "Inicia sesión." };
+  if (esCorreoDemoPublico(perfil.correo)) {
+    return { ok: false, error: "La cuenta de prueba no permite cambiar la contraseña." };
+  }
   const actual = String(formData.get("actual") ?? "");
   const nueva = String(formData.get("nueva") ?? "");
   if (!actual || nueva.length < 8) {
